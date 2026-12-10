@@ -29708,6 +29708,106 @@ Object.assign(KERN, {
 });
 if (typeof REGIE_L !== 'undefined') REGIE_L.blick = ['Vor Schritt 2 fragen: Was werden wir sehen, wenn die Kamera zur Seite fährt? Erst dann „Weiter“.', 'Im zweiten Schritt ein Paar aus Winkel und Tempo ansagen lassen, bevor geworfen wird.'];
 
+/* ================= Der Satz von Vieta ================= */
+const VXS = (i) => `${M('x')}<sub>${i}</sub>`;
+const vieSgn = v => v < 0 ? `(${fmt(v, 2)})` : fmt(v, 2);
+station({
+  id: 'vieta', part: 4, short: 'Der Satz von Vieta', title: 'Zwei Zahlen verraten die ganze Gleichung',
+  hook: { q: 'Welche Gleichung hat genau die Lösungen 2 und 5?', t: 'x² − 7x + 10 = 0. Die 7 ist die Summe der Lösungen, nur mit umgekehrtem Vorzeichen, und die 10 ist ihr Produkt. Das ist kein Zufall. Es klappt bei jeder Gleichung in Normalform und heißt Satz von Vieta.' },
+  regie: ['Vor dem Ziehen fragen: Welche Gleichung hat die Lösungen 2 und 5? Antworten sammeln, dann am Graphen prüfen.', 'Den Satz als Probe verkaufen: Wer mit der Formel gerechnet hat, kontrolliert in zehn Sekunden mit Summe und Produkt.'],
+  steps: [
+    {
+      t: 'Lösungen ziehen', kind: 'entdecke',
+      why: `Die beiden Punkte auf der waagrechten Achse sind die Lösungen ${VXS(1)} und ${VXS(2)}. Zieh sie herum. Die Parabel geht immer durch beide, und rechts steht die passende Gleichung in Normalform. Vergleiche ${M('p')} und ${M('q')} mit Summe und Produkt der Lösungen.`,
+      task: 'Probier mindestens drei Lagen aus und beantworte dann die Frage darunter.',
+      build(el, s) {
+        let x1 = 2, x2 = 5; const seen = new Set([`${x1}|${x2}`]);
+        const pl = qplot({ x0: -7, x1: 7, y0: -10, y1: 8, W: 560, H: 460, ax: { xt: 1, yt: 2 } }), cv = pl.path('curve', { stroke: 'var(--dx)', 'stroke-width': 3.5 });
+        const g1 = grip(pl, 'var(--gold)', 'x₁'), g2 = grip(pl, 'var(--dy)', 'x₂');
+        const box = h('div', { class: 'steps' }), say = h('div', { class: 'say' }), cnt = h('p', { class: 'hint' });
+        const upd = () => {
+          const p = -(x1 + x2), q = x1 * x2;
+          cv.f(x => (x - x1) * (x - x2)); g1.at(x1, 0); g2.at(x2, 0);
+          box.innerHTML = '';
+          [[`<b>${qt(1, p, q)} = 0</b>`, 'Normalform'],
+            [`${M('p')} = <span class="cdx">${fmt(p, 2)}</span>`, `${VXS(1)} + ${VXS(2)} = ${fmt(x1, 2)} + ${vieSgn(x2)} = <span class="cdx">${fmt(x1 + x2, 2)}</span>`],
+            [`${M('q')} = <span class="cgo">${fmt(q, 2)}</span>`, `${VXS(1)} · ${VXS(2)} = ${fmt(x1, 2)} · ${vieSgn(x2)} = <span class="cgo">${fmt(q, 2)}</span>`],
+            [`(${xx} ${x1 < 0 ? '+' : '−'} ${fmt(Math.abs(x1), 2)}) · (${xx} ${x2 < 0 ? '+' : '−'} ${fmt(Math.abs(x2), 2)})`, 'dieselbe Parabel in Faktoren']
+          ].forEach(([a, b]) => box.append(h('div', { class: 'eq' }, h('div', { class: 'e', html: a }), h('div', { class: 'w', html: b }))));
+          say.innerHTML = x1 === x2 ? `Beide Lösungen fallen zusammen: Die Parabel berührt die Achse nur.<small>Auch dann gilt es: ${M('p')} = −2 · ${fmt(x1, 2)}, ${M('q')} = ${fmt(x1, 2)}².</small>` : `Was haben ${M('p')} und die Summe gemeinsam? Und ${M('q')} und das Produkt?<small>Probier auch negative Lösungen und die 0.</small>`;
+          cnt.textContent = seen.size < 3 ? `Lagen ausprobiert: ${seen.size} von 3` : `Lagen ausprobiert: ${seen.size}. Jetzt die Frage unten.`;
+        };
+        handles(pl, [
+          { at: () => [x1, 0], move: x => { x1 = snap(x, 1, -6, 6); seen.add(`${x1}|${x2}`); upd(); } },
+          { at: () => [x2, 0], move: x => { x2 = snap(x, 1, -6, 6); seen.add(`${x1}|${x2}`); upd(); } }
+        ]);
+        el.append(h('div', { class: 'cols half' }, stage(pl.svg), h('div', {}, box, h('div', { class: 'block', style: 'margin:16px 0 6px' }, say), cnt))); upd();
+        el.append(numq(`Die Lösungen sind 3 und −4. Wie lauten ${M('p')} und ${M('q')} der Normalform, ohne zu ziehen?`, [{ l: 'p =', a: 1 }, { l: 'q =', a: -12 }],
+          `Summe 3 + (−4) = −1, also ${M('p')} = 1. Produkt 3 · (−4) = −12, also ${M('q')} = −12. Die Gleichung heißt ${qt(1, 1, -12)} = 0.`,
+          () => s.done(`<b>Richtig.</b> ${M('p')} ist die Summe der Lösungen mit umgekehrtem Vorzeichen, ${M('q')} ist ihr Produkt.`)));
+      }
+    },
+    {
+      t: 'Warum das immer stimmt', kind: 'verstehe',
+      why: 'Die kleine Lösungsformel liefert beide Lösungen. Zählt man sie zusammen oder multipliziert sie, fällt die Wurzel weg. Beim Produkt hilft die dritte binomische Formel.',
+      task: 'Geh die Rechnung durch und beantworte die Frage darunter.',
+      build(el, s) {
+        const W = wz('<i>D</i>');
+        el.append(stepper([
+          [`${VXS(1)} = −${P2()} + ${W}, &nbsp; ${VXS(2)} = −${P2()} − ${W}`, `kleine Lösungsformel, ${M('D')} = ${P2Q()} − ${M('q')}`],
+          [`${VXS(1)} + ${VXS(2)} = −${P2()} − ${P2()} = −${M('p')}`, 'Die Wurzeln heben sich auf.'],
+          [`${VXS(1)} · ${VXS(2)} = (−${P2()} + ${W}) · (−${P2()} − ${W})`, 'dritte binomische Formel: (u + v)(u − v) = u² − v²'],
+          [`= ${P2Q()} − ${M('D')} = ${P2Q()} − (${P2Q()} − ${M('q')}) = ${M('q')}`, 'Das Quadrat hebt sich weg, übrig bleibt q.']
+        ]));
+        el.append(merke(
+          rule('Satz von Vieta', `Hat ${xx}² + ${M('p')}${xx} + ${M('q')} = 0 die Lösungen ${VXS(1)} und ${VXS(2)}, dann gilt<br>${VXS(1)} + ${VXS(2)} = −${M('p')} &nbsp; und &nbsp; ${VXS(1)} · ${VXS(2)} = ${M('q')}`, 'gold'),
+          rule('Zerlegung in Linearfaktoren', `${xx}² + ${M('p')}${xx} + ${M('q')} = (${xx} − ${VXS(1)}) · (${xx} − ${VXS(2)})<br><small>Bei ${M('a')}${xx}² + ${M('b')}${xx} + ${M('c')} = 0: ${VXS(1)} + ${VXS(2)} = −${fr(M('b'), M('a'))}, ${VXS(1)} · ${VXS(2)} = ${fr(M('c'), M('a'))}</small>`, 'dx')));
+        el.append(mc('Welche Gleichung hat die Lösungen 2 und −5?', [[`${qt(1, 3, -10)} = 0`, true], [`${qt(1, -3, -10)} = 0`, false], [`${qt(1, 3, 10)} = 0`, false], [`${qt(1, -7, -10)} = 0`, false]], 1,
+          `Summe 2 + (−5) = −3, also ${M('p')} = 3. Produkt 2 · (−5) = −10, also ${M('q')} = −10.`, () => s.done('<b>Richtig.</b> Mit Summe und Produkt lässt sich die Gleichung aus den Lösungen bauen, und umgekehrt jede Lösung in Sekunden prüfen.')));
+      },
+      ext: [ext('geschichte', 'François Viète, Jurist und Codeknacker', { html: '<p>François Viète (1540–1603), lateinisch Vieta, war Jurist und Berater am französischen Königshof. Mathematik betrieb er nebenbei. Er rechnete als einer der Ersten mit Buchstaben auch für bekannte Zahlen und konnte so Zusammenhänge allgemein aufschreiben, etwa den zwischen Lösungen und Koeffizienten einer Gleichung.</p><p>Für König Heinrich IV. entschlüsselte er abgefangene spanische Geheimbriefe. Der spanische König soll sich darüber beim Papst beschwert haben: Die Franzosen kämen nur mit Zauberei hinter seine Codes.</p>' })]
+    },
+    {
+      t: 'Lösungen erraten und prüfen', kind: 'rechne',
+      why: `Bei ganzzahligen Lösungen geht es ohne Formel: Such zwei Zahlen, deren Produkt ${M('q')} ist und deren Summe −${M('p')}. Am besten zuerst die Zerlegungen von ${M('q')} durchgehen.`,
+      task: 'Löse mindestens vier der fünf Gleichungen ohne Lösungsformel.',
+      build(el, s) {
+        el.append(lsg('Löse in ℝ. Gib beide Lösungen durch Strichpunkt getrennt an.', [
+          { l: `${qt(1, -7, 12)} = 0`, r: [3, 4], ph: '3; 4', w: 'Produkt 12, Summe 7: 3 und 4.' },
+          { l: `${qt(1, 1, -6)} = 0`, r: [-3, 2], w: 'Produkt −6, Summe −1: −3 und 2. Ein negatives Produkt heißt verschiedene Vorzeichen.' },
+          { l: `${qt(1, 8, 15)} = 0`, r: [-5, -3], w: 'Produkt 15, Summe −8: beide negativ, −3 und −5.' },
+          { l: `${qt(1, -2, -24)} = 0`, r: [-4, 6], w: 'Produkt −24, Summe 2: −4 und 6.' },
+          { l: `${qt(1, -9, 14)} = 0`, r: [2, 7], w: 'Produkt 14, Summe 9: 2 und 7.' }
+        ], 4, () => s.done('<b>Geschafft.</b> Bei ganzen Lösungen ist Raten mit Vieta oft schneller als jede Formel. Geht es nicht auf, bleibt die Formel.')));
+        el.append(felix(`Die Lösungen von ${qt(1, 5, 6)} = 0 sind 2 und 3, denn 2 + 3 = 5 und 2 · 3 = 6.`, [`Die Summe muss −${M('p')} = −5 sein, nicht 5. Richtig sind −2 und −3: (−2) + (−3) = −5 und (−2) · (−3) = 6. Probe: 4 − 10 + 6 = 0.`]));
+      }
+    },
+    {
+      t: 'Gleichung aus den Lösungen', kind: 'rechne',
+      why: `Umgekehrt: Aus zwei Lösungen entsteht die Gleichung. ${M('p')} ist die Gegenzahl der Summe, ${M('q')} das Produkt.`,
+      task: 'Bestimme p und q für alle drei Lösungspaare.',
+      build(el, s) {
+        el.append(numq(`Gib ${M('p')} und ${M('q')} der Normalform ${xx}² + ${M('p')}${xx} + ${M('q')} = 0 an.`, [
+          { l: 'Lösungen 4 und −1: p =', a: -3 }, { l: 'q =', a: -4 },
+          { l: 'Lösungen −2 und −6: p =', a: 8 }, { l: 'q =', a: 12 },
+          { l: 'nur die Lösung 3 (doppelt): p =', a: -6 }, { l: 'q =', a: 9 }],
+          `${qt(1, -3, -4)} = 0, ${qt(1, 8, 12)} = 0 und ${qt(1, -6, 9)} = 0. Die letzte ist (${xx} − 3)², die Parabel berührt die Achse.`,
+          () => s.done('<b>Richtig.</b> So entstehen Gleichungen mit vorgegebenen Lösungen, etwa für eine Schularbeit.')));
+      }
+    }
+  ]
+});
+/* hinter die große Lösungsformel */
+(function () { const i = ST.findIndex(d => d.id === 'vieta'), j = ST.findIndex(d => d.id === 'gross'); if (i > -1 && j > -1) { const [d] = ST.splice(i, 1); ST.splice(ST.findIndex(d => d.id === 'gross') + 1, 0, d); ST.forEach((x, k) => x.nr = k + 1); } })();
+MODEMAP.vieta = { L: [0, 1], S: [0, 1, 2, 3] };
+Object.assign(KERN, {
+  'vieta:0': { h: `${V('p')} = −(${V('x')}<sub>1</sub> + ${V('x')}<sub>2</sub>), ${V('q')} = ${V('x')}<sub>1</sub> · ${V('x')}<sub>2</sub>`, s: 'Die Gleichung in Normalform ist durch ihre Lösungen festgelegt: Summe mit umgekehrtem Vorzeichen und Produkt.', v: 1 },
+  'vieta:1': { h: 'Satz von Vieta', s: `Folgt direkt aus der kleinen Lösungsformel. Dazu passt die Zerlegung ${V('x')}² + ${V('p')}${V('x')} + ${V('q')} = (${V('x')} − ${V('x')}<sub>1</sub>)(${V('x')} − ${V('x')}<sub>2</sub>).` },
+  'vieta:2': { h: 'Zwei Zahlen mit Produkt q und Summe −p.', s: 'Bei ganzzahligen Lösungen schneller als die Formel. Ein negatives q heißt: verschiedene Vorzeichen.' },
+  'vieta:3': { h: 'Aus den Lösungen die Gleichung bauen.', s: 'p ist die Gegenzahl der Summe, q das Produkt.' }
+});
+if (typeof REGIE_L !== 'undefined') REGIE_L.vieta = ['Vor dem Ziehen fragen: Welche Gleichung hat die Lösungen 2 und 5? Dann am Graphen prüfen.', 'Vieta als Probe nach jeder Lösungsformel einführen: Summe und Produkt im Kopf kontrollieren.'];
+
 boot();
 
 <\/script>
@@ -54289,6 +54389,37 @@ GV("tr.seite","1aus5",function(){
     tips:["a liegt α gegenüber.","sin α = a : c"],sol:{merk:"Kathete = Hypotenuse · sin (gegenüberliegender Winkel)",steps:["sin α = a : c, also a = c · sin α."]}};
 });
 
+/* ---- Satz von Vieta (Route 10) ---- */
+T("e14",10,"M","qg.vieta","Satz von Vieta",SRC_O,function(){ return {
+  fmt:"input", q:"Verwende den Satz von Vieta: Bei "+M("x^2 + p * x + q = 0")+" gilt "+M("x_1 + x_2 = -p")+" und "+M("x_1 * x_2 = q")+".",
+  fields:[{l:"Lösungen 3 und −5: &nbsp; "+M("p ="),r:2,w:"Summe −2, also "+M("p = 2")+"."},{l:M("q ="),r:-15,w:"Produkt "+M("3 * (-5) = -15")+"."},
+    {l:M("x^2 - 9x + 20 = 0")+": kleinere Lösung",r:4,w:"Produkt 20, Summe 9: 4 und 5."},{l:"größere Lösung",r:5,w:"Probe: "+M("25 - 45 + 20 = 0")+"."}],
+  tips:[M("p")+" ist die Summe der Lösungen mit umgekehrtem Vorzeichen, "+M("q")+" ihr Produkt.","Für die zweite Gleichung: Welche zwei Zahlen ergeben multipliziert 20 und addiert 9?"],
+  sol:{merk:"Satz von Vieta: "+M("x_1 + x_2 = -p")+", "+M("x_1 * x_2 = q")+".",steps:[
+    {t:"Summe und Produkt der Lösungen.",m:M("3 + (-5) = -2")+" &nbsp; "+M("3 * (-5) = -15")},
+    {t:"Gleichung.",m:M("x^2 + 2x - 15 = 0")},
+    {t:"Zwei Zahlen mit Produkt 20 und Summe 9.",m:M("4 * 5 = 20")+", "+M("4 + 5 = 9")}]}
+}; });
+G("qg.vieta",10,"M","Satz von Vieta",function(){
+  var a=nz(-6,6), b=nz(-6,6); while(a===b||a===-b) b=nz(-6,6);
+  var u=ri(1,6), v=ri(u+1,9), sg=Math.random()<.5?1:-1, r1=sg*u, r2=sg*v; if(Math.random()<.4){ r1=-u; r2=v; }
+  var lo=Math.min(r1,r2), hi=Math.max(r1,r2);
+  return {fmt:"input",q:"Verwende den Satz von Vieta: "+M("x_1 + x_2 = -p")+", "+M("x_1 * x_2 = q")+".",
+    fields:[{l:"Lösungen "+num(a)+" und "+num(b)+": &nbsp; "+M("p ="),r:-(a+b),w:"Summe "+num(a+b)+"."},{l:M("q ="),r:a*b,w:"Produkt "+num(a*b)+"."},
+      {l:M(qterm(1,-(r1+r2),r1*r2)+" = 0")+": kleinere Lösung",r:lo,w:"Produkt "+num(r1*r2)+", Summe "+num(r1+r2)+"."},{l:"größere Lösung",r:hi,w:"Lösungen "+num(lo)+" und "+num(hi)+"."}],
+    tips:[M("p")+" ist die Gegenzahl der Summe, "+M("q")+" das Produkt.","Ist "+M("q")+" negativ, haben die Lösungen verschiedene Vorzeichen."],
+    sol:{merk:"Satz von Vieta: "+M("x_1 + x_2 = -p")+", "+M("x_1 * x_2 = q")+".",steps:[
+      {t:"Gleichung aus den Lösungen.",m:M(qterm(1,-(a+b),a*b)+" = 0")},
+      {t:"Zwei Zahlen mit Produkt "+num(r1*r2)+" und Summe "+num(r1+r2)+".",m:M("x_1 = "+fk(lo))+", "+M("x_2 = "+fk(hi))}]}};
+});
+T("ex10",10,"X","qg.vieta","Lösungen und Koeffizienten",SRC_O,function(){ return {
+  fmt:"mc", pick:2, q:"Gegeben ist die Gleichung "+M("x^2 + p * x + q = 0")+" mit "+M("p, q ∈ ℝ")+". Sie hat die zwei Lösungen "+M("x_1")+" und "+M("x_2")+". Kreuzen Sie die beiden zutreffenden Aussagen an.",
+  items:[{s:M("x_1 + x_2 = -p"),r:1,w:"Satz von Vieta."},{s:M("x_1 * x_2 = q"),r:1,w:"Satz von Vieta."},{s:M("x_1 + x_2 = p"),r:0,w:"Das Vorzeichen fehlt."},{s:M("x_1 * x_2 = -q"),r:0,w:"Das Produkt ist "+M("q")+" selbst."},{s:M("x_1 - x_2 = q"),r:0,w:"Über die Differenz sagt der Satz nichts."}],
+  tips:["Probier ein Beispiel: "+M("x^2 - 5x + 6 = 0")+" hat die Lösungen 2 und 3.","Summe 5, Produkt 6. Vergleichen Sie mit "+M("p = -5")+" und "+M("q = 6")+"."],
+  sol:{merk:"Satz von Vieta: "+M("x_1 + x_2 = -p")+", "+M("x_1 * x_2 = q")+".",steps:[{t:"Beispiel.",m:M("2 + 3 = 5 = -p")+", "+M("2 * 3 = 6 = q")}]}
+}; });
+HELP["qg.vieta"]=helpLProbe;
+
 /* ============ Teil 2 · Gipfeltouren ============
    Lange, zusammenhängende Aufgaben über mehrere Kapitel (Tour 4 in 61-tour4.js). Jede Teilaufgabe ist eine gewöhnliche Aufgabenkarte;
    die nächste öffnet sich erst, wenn die vorige gelöst oder ihr Lösungsweg angesehen ist.
@@ -55775,7 +55906,7 @@ var EXPL={"tr.def":"t:seiten","tr.wert":"t:sinus","tr.seite":"t:seite","tr.winke
   "vk.ab":"v:spitze","vk.lin":"v:rechnen","vk.len":"v:laenge","vk.mitte":"v:mitte","vk.kontext":"v:liste","vk.par":"v:rechnen","vk.punkt":"v:spitze","vk.normal":"v:normal",
   "vk.winkel":"v:winkel","vk.einheit":"v:laenge","vk.gerade":"v:gerade","vk.schnitt":"v:lage","vk.para":"v:mitte","vk.kontextX":"v:liste","vk.luecke":"v:normal","vk.lage":"v:lage",
   "vk.viereck":"v:mitte","vk.halboffen":"v:normal","vk.offen":"v:gerade",
-  "zm.sort":"zahlenmengen:ringe","zm.element":"zahlenmengen:ringe","zm.aussagen":"zahlenmengen:ringe","zm.abschluss":"zahlenmengen:grenzen","zm.dezimal":"zahlenmengen:periode","zm.per2bruch":"zahlenmengen:periode","zm.zwischen":"zahlenmengen:dicht","zm.gerade":"zahlenmengen:wurzel2",
+  "qg.vieta":"quad:vieta","zm.sort":"zahlenmengen:ringe","zm.element":"zahlenmengen:ringe","zm.aussagen":"zahlenmengen:ringe","zm.abschluss":"zahlenmengen:grenzen","zm.dezimal":"zahlenmengen:periode","zm.per2bruch":"zahlenmengen:periode","zm.zwischen":"zahlenmengen:dicht","zm.gerade":"zahlenmengen:wurzel2",
   "te.text":"terme:satz","te.wert":"terme:maschine","te.begriff":"terme:maschine","te.formel":"terme:maschine","te.deuten":"terme:satz","te.definiert":"terme:maschine","te.zusammen":"terme:sortieren","te.aus":"terme:rechteck","te.binom":"terme:binom","te.heraus":"terme:rechteck","te.fehler":"terme:fehler",
   "fb.zuordnung":"funktionen:automat","fb.tabelle":"funktionen:automat","fb.wert":"funktionen:stelle","fb.ablesen":"funktionen:stelle","fb.graph":"funktionen:automat",
   "fb.sprache":"funktionen:stelle","fb.nullstelle":"funktionen:nullstelle","fb.deuten":"funktionen:deuten",
@@ -55814,7 +55945,7 @@ var KAT=[
     {id:"mengen-vn",t:"Venn-Diagramme",ik:"Ich kann Durchschnitt, Vereinigung und Differenz im Venn-Diagramm markieren und ablesen.",r:8,st:["felder"]}]},
   {id:"quad",t:"Quadratische Funktionen",r:[9,10],u:[
     {id:"quad-qf",t:"Quadratische Funktionen",ik:"Ich kann am Term ablesen, wie die Parabel aussieht, und umgekehrt.",r:9},
-    {id:"quad-qg",t:"Quadratische Gleichungen",ik:"Ich kann a·x² + c = 0 und a·x² + b·x = 0 ohne Lösungsformel lösen und die Anzahl der Lösungen begründen.",r:10}]},
+    {id:"quad-qg",t:"Quadratische Gleichungen",ik:"Ich kann a·x² + c = 0 und a·x² + b·x = 0 ohne Lösungsformel lösen, die Anzahl der Lösungen begründen und Lösungen mit dem Satz von Vieta finden und prüfen.",r:10}]},
   {id:"trig",t:"Trigonometrie",r:[11],u:[
     {id:"trig-rw",t:"Rechtwinkliges Dreieck",ik:"Ich kann im rechtwinkligen Dreieck fehlende Seiten und Winkel berechnen, auch mit Höhen- und Tiefenwinkeln.",
       k:["tr.def","tr.wert","tr.seite","tr.winkel","tr.hoehe","tr.tiefen","tr.formel","tr.zuord","tr.ortho"],st:["baum","seiten","verhaeltnis","tangens","sinus","seite","winkel","vermessen","zwei","figuren"]},
