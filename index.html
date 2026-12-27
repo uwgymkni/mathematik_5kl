@@ -136,6 +136,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .wz{border-top:2px solid;padding:.06em .1em 0;margin-inline-start:-.02em}.vp{position:relative;display:inline-block}.vp::before{content:"";position:absolute;left:.04em;right:-.02em;top:.02em;height:.09em;background:currentColor}.vp::after{content:"";position:absolute;right:-.05em;top:-.06em;border:.12em solid #0000;border-left:.2em solid currentColor;border-right:0}
 .sv{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.2;padding:.05em .4em;margin:0 .1em;position:relative}.sv::before,.sv::after{content:"";position:absolute;top:0;bottom:0;width:.34em;border:2px solid;border-width:0 0 0 2px;border-radius:100% 0 0 100%/50%}.sv::before{left:0}.sv::after{right:0;transform:scaleX(-1)}.sv>span{padding:.04em 0}
 .bild .ma{font-family:var(--m);font-style:italic;font-weight:700}.bild .tb{font-family:var(--m);font-weight:500}.fl{cursor:pointer}.fl:focus{outline:none}.fl:focus-visible{stroke:var(--marke);stroke-width:5}
+.einstieg{position:absolute;z-index:3;right:0;top:50%;transform:translateY(-54%);width:calc(100% - var(--bb,0px));display:grid;justify-items:center;gap:.7rem;text-align:center;pointer-events:none}.einstieg>*{pointer-events:auto}.einstieg[hidden]{display:none}.einstieg .schild small{display:block}.einstieg b{font-size:1.25rem;background:#fff;padding:.1rem .6rem}.einstieg .leise{background:#fff;min-height:44px;padding:0 .6rem}
+@media(min-width:900px){.tisch:has(>.bild:not([hidden])) .einstieg{width:56%}}
+@media(max-width:899px){.tisch:has(>.bild:not([hidden])) .einstieg{top:auto;bottom:.6rem;transform:none}.einstieg{gap:.35rem}.tisch:has(.einstieg:not([hidden])) .geraet{display:none}}
+@media(min-width:480px) and (max-width:899px) and (min-height:600px) and (max-height:899px){[data-e=szene]{display:none}.platz{height:100dvh;min-height:0}.tisch{height:auto}.bild{flex:0 0 57%;height:auto}.blatt{flex:1;height:auto;min-height:5rem}.bild.hoch{flex-basis:62%}.angabe{font-size:1.0625rem;line-height:1.3}.streifen{padding-block:.35rem .5rem;gap:.2rem}.tasten button{min-height:2.5rem}.blatt>.wort{display:none}}
 @media(min-width:600px) and (max-width:899px) and (min-height:900px){.platz{height:100dvh}.tisch{height:auto}.bild{flex:0 0 42%;height:auto}.blatt{flex:1;height:auto}.bild.hoch{flex-basis:52%}}
 @media(max-width:899px){.streifen.breit,.streifen.viel{grid-template-columns:minmax(0,1fr)}.viel .tasten.mit{margin:0}.viel .zus{position:static;grid-column:1/-1;grid-template-rows:none;grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(2.75rem,1fr))}.viel .zus button{height:2.75rem}.weg{justify-content:flex-start}}
 
@@ -169,6 +173,7 @@ body.inmod{overflow:hidden}
 <div class="tisch" id="tisch">
  <div class="bild" id="bild"><svg id="svg" role="group" aria-label="Bild zur Aufgabe"></svg></div>
  <div class="blatt" id="blatt" aria-label="Schreibblatt"><p class="wort" id="wort">Platz zum Rechnen. Schreib mit Stift oder Finger, mit dem Stift auch ins Bild.</p></div>
+ <div class="einstieg" id="einstieg" hidden><b>Kennst du das schon?</b><button type="button" class="schild" data-e="bsp">Zeig es mir zuerst<small>Ein Beispiel, Zeile für Zeile</small></button><button type="button" class="leise" data-e="los">Ich probiere es gleich</button><button type="button" class="leise" data-e="szene">Szene aus dem Unterricht</button></div>
  <div class="liste" id="liste" hidden></div>
  <canvas id="tinte" aria-hidden="true"></canvas>
  <div class="zettel" id="zettel" hidden></div>
@@ -21807,13 +21812,13 @@ function taskCard(sp,cx){
     if(R.twoStep&&phase===0&&!force){ R.reveal(); phase=1; evB.textContent="Selbstkontrolle abschließen"; return; }
     var rd=R.ready();
     if(rd!==true&&!force){ fb.hidden=false; fb.className="fb"; fb.innerHTML=rd; return; }
-    var zv=!cx.exam&&!cx.once&&!force&&!tries&&zvOK(sp)?zvSnap(R):null;
+    var zv=!cx.exam&&!cx.once&&!force&&!tries&&zvOK(sp)?zvSnap(R):null, dt=zv&&R.rows?zvDeut(R):"";
     if(zvB&&R.rows) R.rows.forEach(function(o){ if(o.el) o.el.classList.remove("ok","no"); });
     var res; try{ res=R.check(); }catch(err){ if(!force) throw err; res={ok:false,frac:0,blank:true,msg:""}; }
     tries++; lastRes=res;
     if(zv&&!res.ok){ var R0=R; R=zvBack(sp,zv); var zm=zvMsg(sp,R0,R); R0.el.replaceWith(R.el); card.api.R=R;
-      if(!tipN&&tips.length) tipB.click();
-      fb.hidden=false; fb.className="fb zv"; fb.innerHTML="<b class='v'>Noch nicht.</b> "+zm+" "+(tipN?"Der Tipp hilft dir weiter. ":"")+"Du hast noch einen Versuch.";
+      if(!dt&&!tipN&&tips.length) tipB.click();
+      fb.hidden=false; fb.className="fb zv"; fb.innerHTML="<b class='v'>Noch nicht.</b> "+(dt?dt+" ":"")+(dt&&zm.indexOf("Eingaben")<0?"":zm)+" "+(tipN&&!dt?"Der Tipp hilft dir weiter. ":"")+"Du hast noch einen Versuch.";
       evB.textContent="Noch einmal auswerten"; zvB=btn("Lösung zeigen",function(){ evaluate(true); },"ghost"); evB.before(zvB); tidy(card); return; }
     if(zvB) zvB.remove();
     evB.disabled=true; tipB.disabled=true;
@@ -21831,11 +21836,12 @@ function taskCard(sp,cx){
         if(solHost.firstChild){ clr(solHost); return; }
         var pl=solPlayer(sp.sol); solHost.append(pl);
         if(cx.onSol) cx.onSol();
+        if(!res.ok&&twB){ twB.className+=" prim"; twB.lastChild.textContent="Jetzt du: gleiche Art, andere Zahlen"; }
         try{ pl.scrollIntoView({block:"nearest",behavior:"smooth"}); }catch(x){}
       },res.ok?"":"prim");
       post.append(sb);
     }
-    if(cx.onMore) post.append(btn(IC.more+"<span>"+(cx.moreLabel||"Noch so eine")+"</span>",cx.onMore,""));
+    var twB=cx.onMore?btn(IC.more+"<span>"+(cx.moreLabel||"Noch so eine")+"</span>",cx.onMore,""):null; if(twB) post.append(twB);
     if(!res.ok&&cx.onRetry) post.append(btn("Nochmal versuchen",cx.onRetry,""));
     post.append(h("span",{class:"sp"}));
     if(cx.onNext) post.append(btn("<span>"+(cx.nextLabel||"Weiter")+"</span>"+IC.next,cx.onNext,res.ok?"prim":""));
@@ -28074,7 +28080,7 @@ function triSVG(o){ o=o||{}; var W=420,H=250, A=[40,210], B=[380,210], C=[o.flip
   s+="<circle cx='"+(rc[0]+e1[0]*q*.55+e2[0]*q*.55)+"' cy='"+(rc[1]+e1[1]*q*.55+e2[1]*q*.55)+"' r='2.2' fill='var(--ink)'/>";
   var T=function(P,t,col,dx,dy,it){ return "<text x='"+(P[0]+(dx||0))+"' y='"+(P[1]+(dy||0))+"' text-anchor='middle' font-size='20' font-weight='700' "+(it?"font-style='italic' font-family='serif' ":"")+"fill='var("+(col||"--ink")+")'>"+t+"</text>"; };
   s+=T(A,nm.A,0,-16,8)+T(B,nm.B,0,16,8)+T(C,nm.C,0,0,-12);
-  var ma=mid(B,C,18,0), mb=mid(A,C,-18,-2), mc=mid(A,B,0,28);
+  var lp=function(t){ return 18+Math.max(0,String(t||'a').replace(/<[^>]+>/g,'').length-1)*5.4; }, ma=mid(B,C,lp(lab.a||nm.a),0), mb=mid(A,C,-lp(lab.b||nm.b),-2), mc=mid(A,B,0,28);
   s+=T(ma,lab.a||nm.a,"--right",0,0,1)+T(mb,lab.b||nm.b,"--right",0,0,1)+T(mc,lab.c||nm.c,"--right",0,0,1);
   if(o.alpha) s+=T([A[0]+46,A[1]-12],o.alpha,"--dy",0,0,1);
   if(o.beta) s+=T([B[0]-46,B[1]-12],o.beta,"--dy",0,0,1);
@@ -30718,6 +30724,43 @@ function home(){
 
 /* ---------- Zweiter Versuch: nach dem ersten Fehler ein Hinweis, die Lösung erst danach ----------
    check() zeigt die Lösung sofort an. Darum wird das Antwortfeld im selben Atemzug neu gebaut und die Eingabe zurückgeholt. */
+/* Fehler beim Namen nennen: vergleicht eine falsche Zahl mit der richtigen und sagt, was vermutlich passiert ist.
+   deute(v, r) für ein Feld, deute([v1, v2], [r1, r2]) für mehrere. Leerer Text heißt: kein typischer Fehler erkannt.
+   Quelle: uwgymkni.github.io/quellen/deute.js, in jedes Modul eingesetzt. */
+function deute(v, r) {
+  if (Array.isArray(v)) {
+    if (v.length !== r.length) return '';
+    var n = function (a, b) { return Math.abs(a - b) <= 1e-6 + Math.abs(b) * .002; };
+    if (v.length === 2 && !n(r[0], r[1]) && n(v[0], r[1]) && n(v[1], r[0])) return 'Beide Zahlen stimmen, aber sie stehen im falschen Feld.';
+    var f = []; for (var i = 0; i < v.length; i++) if (!n(v[i], r[i])) f.push(i);
+    if (f.length === 1) { var t = deute(v[f[0]], r[f[0]]); return (v.length === 2 ? 'Eine der beiden Zahlen stimmt schon. ' : 'Nur eine Zahl stimmt noch nicht. ') + t; }
+    if (f.length === v.length && v.every(function (x, j) { return Math.abs(r[j]) > 1e-9 && n(-x, r[j]); })) return 'Die Beträge stimmen, die Vorzeichen sind umgekehrt.';
+    return '';
+  }
+  if (!isFinite(v) || !isFinite(r)) return '';
+  var a = Math.abs(v), b = Math.abs(r), g = function (x, y, p) { return Math.abs(x - y) <= Math.max(1e-9, Math.abs(y) * (p || .004)); };
+  if (b < 1e-9) return a < .5 && a > 0 ? 'Fast. Rechne ohne gerundete Zwischenergebnisse.' : '';
+  if (a > 1e-9 && g(-v, r)) return 'Der Betrag stimmt. Schau dir das Vorzeichen noch einmal an.';
+  if (g(v, r, .02)) return 'Ganz knapp. Rechne mit genauen Zwischenergebnissen und runde erst am Schluss.';
+  if (g(v, 100 * r) || g(v, r / 100)) return 'Die Ziffern stimmen. Hast du Prozent und Dezimalzahl verwechselt?';
+  if (b < 1 && r > 0 && g(v, 1 - r) && !g(r, .5)) return 'Das ist der Rest auf 1, also das Gegenteil von dem, was gefragt ist.';
+  if (r > 1 && r < 100 && g(v, 100 - r) && !g(r, 50)) return 'Das ist der Rest auf 100. Ist das Gegenteil gefragt?';
+  for (var k = -6; k <= 6; k++) if (k && g(v, r * Math.pow(10, k))) return 'Die Ziffern stimmen, das Komma sitzt falsch.';
+  if (!g(b, 1) && g(v, 1 / r)) return 'Das ist der Kehrwert. Zähler und Nenner sind vertauscht.';
+  if (g(v, 2 * r)) return 'Das ist genau doppelt so viel.';
+  if (g(v, r / 2)) return 'Das ist genau die Hälfte.';
+  if (b !== 1 && r > 0 && g(v, r * r) && !g(r, 2)) return 'Zum Schluss fehlt noch die Wurzel.';
+  if (b !== 1 && v > 0 && r > 0 && g(v * v, r)) return 'Eine Wurzel zu viel, oder ein Quadrat ist vergessen.';
+  if (b < 3 && b % 1 && g(v, r - 1)) return 'Genau 1 daneben. Änderungsfaktor und relative Änderung unterscheiden sich um 1.';
+  if (b < 1 && g(v, r + 1)) return 'Genau 1 daneben. Änderungsfaktor und relative Änderung unterscheiden sich um 1.';
+  if (b >= 1e3 ? g(v, r, .1) : g(v, r, .06)) return 'Die Größenordnung stimmt. Geh die Rechnung noch einmal Zeile für Zeile durch.';
+  if (a && (a > 20 * b || b > 20 * a)) return 'Überschlag: Kann das Ergebnis so ' + (a > b ? 'groß' : 'klein') + ' sein?';
+  return '';
+}
+/* Zahl falsch: sagen, was vermutlich passiert ist (deute, siehe quellen/deute.js) */
+function zvDeut(old){ var F=(old.rows||[]).filter(function(o){ return o.f&&typeof o.f.r==="number"; }); if(!F.length||F.length!==old.rows.length) return "";
+  var V=F.map(function(o){ return zvZahl(o.inp.value); }), R=F.map(function(o){ return o.f.r; }); return F.length>1?deute(V,R):deute(V[0],R[0]); }
+function zvZahl(s){ s=String(s).trim().replace(/\s/g,"").replace(/[−–]/g,"-").replace(",","."); var m=/^(-?[\d.]+)\/([\d.]+)$/.exec(s); return m?+m[1]/+m[2]:/^-?[\d.]+$/.test(s)?+s:NaN; }
 function zvOK(sp){ return {mc:1,luecke:1,zuord:1,tf:1,input:1}[sp.fmt]&&!(sp.fmt==="mc"&&sp.pick===1&&sp.items.length<3)&&!(sp.fmt==="tf"&&sp.items.length<2); }
 function zvSnap(R){ return {b:Array.prototype.map.call(R.el.querySelectorAll("button[aria-pressed]"),function(b){ return b.getAttribute("aria-pressed")==="true"; }),v:(R.rows||[]).map(function(o){ return o.inp.value; })}; }
 function zvBack(sp,snap){ var R=FMT[sp.fmt](sp), b=R.el.querySelectorAll("button[aria-pressed]"); snap.b.forEach(function(on,i){ if(on) b[i].click(); }); (R.rows||[]).forEach(function(o,i){ o.inp.value=snap.v[i]; }); return R; }
@@ -38138,9 +38181,31 @@ st('zahlenmengen', 'system', [system1, system2]);
 
 /* „zahl“ statt „ziel“ heißt Wiederholung mit einer Frage, ohne Bild */
 const WEG = {}; for (const [id, z] of Object.entries(STATION)) { WEG[id] = { ...z, id, ziel: 2 }; WEG[id + '-wieder'] = { ...z, id, t: 'Wieder dran', gen: z.wieder, zahl: 1 }; }
-const frisch = (weg, nr) => { const a = WEG[weg].gen(nr), s = { weg, nr, a, auf: {}, offen: null, v: {}, ok: {}, falsch: {}, sagt: null, dein: null, est: null, fehl: 0, tief: 0, str: [], ohne: a.art === 'frei' ? !a.b || (!!WEG[weg].zahl && !a.bn) : !!WEG[weg].zahl }; if (a.art === 'frei') lage0(a, s); return s; };
+/* Seit 27.12.2026: Jede Aufgabe entsteht aus einer Startzahl (sd). Damit bleibt sie samt Eingaben und Handschrift erhalten, wenn man die Seite neu lädt. */
+const ZUF = Math.random, zufall = n => () => { n = n + 0x6D2B79F5 | 0; let t = Math.imul(n ^ n >>> 15, 1 | n); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const wuerfle = (weg, nr, sd) => { Math.random = zufall(sd); try { return WEG[weg].gen(nr); } finally { Math.random = ZUF; } };
+const frisch = (weg, nr, sd = Math.floor(ZUF() * 2147483647)) => { const a = wuerfle(weg, nr, sd), s = { weg, nr, a, sd, auf: {}, offen: null, v: {}, ok: {}, falsch: {}, sagt: null, dein: null, est: null, fehl: 0, tief: 0, str: [], ohne: a.art === 'frei' ? !a.b || (!!WEG[weg].zahl && !a.bn) : !!WEG[weg].zahl }; if (a.art === 'frei') lage0(a, s); return s; };
 const L = {}; const lauf = weg => L[weg] || (L[weg] = { spur: [], serie: 0, fertig: [] });
 let S = null, SICHT = '', RAD = false, PEN = false;
+const kurz = str => str.map(z => z.filter((q, i) => i % 2 === 0 || i === z.length - 1).map(q => [Math.round(q[0]), Math.round(q[1]), Math.round(q[2] * 10) / 10]));
+let merkT = 0;
+function sichere() { clearTimeout(merkT); merkT = setTimeout(sichereJetzt, 250); }
+function sichereJetzt() {
+  if (!S || SICHT !== S.weg) return; const A = lies('om5-blatt', {}), l = lauf(S.weg);
+  if (S.ende) delete A[S.weg]; else { const { nr, sd, auf, offen, v, ok, fehl, tief, fertig, z, ohne, p, gez } = S;
+    A[S.weg] = { t: Date.now(), nr, sd, auf, offen, v, ok, fehl, tief, fertig, z, ohne, p, gez, fl: S.fl ? [...S.fl] : null, str: kurz(S.str), serie: l.serie, spur: l.spur, f: l.fertig.filter(q => q !== S).slice(-2).map(q => ({ nr: q.nr, sd: q.sd, z: q.z, tief: q.tief, str: kurz(q.str) })) }; }
+  Object.keys(A).sort((x, y) => A[y].t - A[x].t).slice(4).forEach(k => delete A[k]); if (JSON.stringify(A).length > 4e5) Object.values(A).forEach(q => { q.f.forEach(r => { r.str = []; }); }); merk('om5-blatt', A);
+}
+addEventListener('pagehide', sichereJetzt);
+/* Angefangenes Blatt wieder hinlegen, höchstens drei Tage alt */
+function hole(o) {
+  const q = lies('om5-blatt', {})[o]; if (!q || !q.sd || Date.now() - q.t > 3 * TAG || L[o]) return null;
+  try { const l = lauf(o); l.serie = q.serie; l.spur = q.spur || []; l.fertig = (q.f || []).map(r => Object.assign(frisch(o, r.nr, r.sd), { z: r.z, tief: r.tief, str: r.str, fertig: true }));
+    const s = frisch(o, q.nr, q.sd); for (const k of ['auf', 'offen', 'v', 'ok', 'fehl', 'tief', 'fertig', 'z', 'ohne', 'str']) if (q[k] !== undefined) s[k] = q[k]; if (q.p) s.p = q.p; if (q.gez) s.gez = q.gez; if (q.fl) s.fl = new Set(q.fl);
+    const P2 = s.a.paar; if (P2 && P2.some(id => s.ok[id] && !isNaN(zahl(s.v[id])) && wz(s.a.W[id]) !== null && !nah(zahl(s.v[id]), wz(s.a.W[id]), .01))) [s.a.W[P2[0]], s.a.W[P2[1]]] = [s.a.W[P2[1]], s.a.W[P2[0]]];
+    if (s.fertig) { l.fertig.push(s); s.sagt = [1, 'Stimmt. ' + (s.a.s ? s.a.s[0] : '')]; } return s;
+  } catch (_) { delete L[o]; return null; }
+}
 /* Lernstand: Ich-kann-Satz (ohne Hilfe zählt ganz, sonst halb), Schritte der Station im Kapitel, nächster Termin */
 const PROG = Object.fromEntries(Object.entries({ zahlenmengen: 'z', terme: 'e', funktionen: 'f', mengen: 'm', gleichungen: 'g', quad: 'q', trig: 't', vek: 'v' }).map(([k, b]) => [k, 'om5' + b + '-prog-S']));
 const termin = (id, t) => { const w = lies('om5-wieder', {}); w[id] = Date.now() + t * TAG; merk('om5-wieder', w); };
@@ -38160,6 +38225,13 @@ const TASTEN = (w, t) => '<div class="tasten">' + ['1', '2', '3', '4', '5', '−
 const weg = (...b) => '<div class="weg">' + b.map(([w, t, l]) => '<button class="' + (l ? 'leise' : 'schild') + '" ' + (w[0] === '#' ? 'data-ort="' + w.slice(1) : 'data-w="' + w) + '">' + t + '</button>').join('') + '</div>';
 const seil = l => { const Z = WEG[S.weg], offen = Z.ziel - l.serie, rest = Math.max(0, offen - 1); return '<ol class="seil" aria-hidden="true">' + l.spur.slice(-4).map(t => '<li class="fertig"></li><u style="--s:' + [2, 6, 10, 14][t.tief] + 'px"></u>').join('') + (S.fertig && offen <= 0 ? '' : '<li class="da"></li>') + '<u style="--s:2px"></u><li></li>'.repeat(rest) + '</ol><p class="seilwort">' + (l.serie >= Z.ziel ? 'Zwei in Folge ohne Hilfe' : l.serie ? 'Noch eine ohne Hilfe' : 'Ziel: zwei in Folge ohne Hilfe') + '</p>'; };
 
+/* Einstieg: Wer den Stoff noch nicht kennt, sieht zuerst ein Beispiel. Verschwindet, sobald man zu arbeiten beginnt. */
+function einstieg() {
+  const e = $('einstieg'), id = S.weg.split('-')[0], l = lauf(S.weg), da = !S.weg.includes('-') && !S.ende && !S.fertig && !$('blatt').hidden && $('zettel').hidden && !l.spur.length && !S.str.length && !S.fehl && !Object.keys(S.ok).length && !Object.values(S.v).some(x => String(x ?? '') !== '') && !lies('om5-ein', {})[id];
+  e.hidden = !da; if (da) $('wort').hidden = true;
+}
+function einAus() { const e = $('einstieg'); if (!e || e.hidden) return; e.hidden = true; const A = lies('om5-ein', {}); A[S.weg.split('-')[0]] = 1; merk('om5-ein', A); }
+$('einstieg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const id = S.weg.split('-')[0]; einAus(); if (b.dataset.e === 'bsp') { lauf(id).naechste = 0; location.hash = 'station/' + id + '-beispiel'; } else if (b.dataset.e === 'szene') $('erkl').click(); else { $('wort').hidden = false; const f1 = $('streifen').querySelector('.feld'); if (f1) f1.focus({ preventScroll: true }); } });
 function teile(o) { for (const id of ['bild', 'blatt', 'liste', 'zettel', 'geraet']) $(id).hidden = !o.includes(id); }
 function zeige() {
   const Z = WEG[S.weg], P = SPEC[S.a.art], a = S.a, l = lauf(S.weg), q = S.offen;
@@ -38180,7 +38252,7 @@ function zeige() {
   h += '</div>' + (S.fertig ? weg(['weiter', l.serie >= Z.ziel || S.nr + 1 >= Z.zahl ? 'Fertig' : 'Nächste Aufgabe']) : P.urteil || (P.frei && !hoechst(a)) ? weg(['pruef', 'Prüfen']) : P.frei ? tastatur(a) : TASTEN('pruef', 'Prüfen'));
   $('streifen').classList.toggle('breit', !!P.frei && (!hoechst(a) || S.fertig)); $('streifen').classList.toggle('viel', !!P.frei && hoechst(a) && !S.fertig && h.includes('tasten mit'));
   $('streifen').innerHTML = h; $('streifen').hidden = false;
-  if (bild) malBild(); male();
+  if (bild) malBild(); male(); einstieg(); sichere();
   const e = ($('zettel').hidden ? null : $('zettel').querySelector('.feld')) || $('streifen').querySelector('.feld'); if (e && !S.fertig && matchMedia('(min-width:900px)').matches) e.focus({ preventScroll: true });
 }
 const DATUM = () => new Date(lies('om5-wieder', {})[WEG[S.weg].id] || Date.now()).toLocaleDateString('de-AT', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -38266,16 +38338,16 @@ function malBild() { if (!$('bild').hidden) { const a = S.a, q = S.offen; if (a.
 /* ================= Schreiben: Stift, Finger, Maus ================= */
 const cv = $('tinte'), tisch = $('tisch'); let K = null, Z0 = null;
 function zug(x, z) { x.lineCap = x.lineJoin = 'round'; x.strokeStyle = '#14275A'; for (let i = 1; i < z.length; i++) { x.lineWidth = z[i][2]; x.beginPath(); x.moveTo(z[i - 1][0], z[i - 1][1]); x.lineTo(z[i][0], z[i][1]); x.stroke(); } }
-function male() { const r = tisch.getBoundingClientRect(), q = Math.min(2, devicePixelRatio || 1); if (!r.width) return; cv.width = r.width * q; cv.height = r.height * q; K = cv.getContext('2d'); K.scale(q, q); const an = S && !S.ende && !$('blatt').hidden; if (an) S.str.forEach(z => zug(K, z)); $('wort').hidden = !!(an && (S.str.length || !$('zettel').hidden)); }
+function male() { const r = tisch.getBoundingClientRect(), q = Math.min(2, devicePixelRatio || 1); if (!r.width) return; cv.width = r.width * q; cv.height = r.height * q; K = cv.getContext('2d'); K.scale(q, q); const an = S && !S.ende && !$('blatt').hidden; if (an) S.str.forEach(z => zug(K, z)); $('wort').hidden = !!(an && (S.str.length || !$('zettel').hidden || !$('einstieg').hidden)); }
 const ort = e => { const r = tisch.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top, e.pointerType === 'pen' ? 1.1 + (e.pressure || .4) * 3 : 2.5]; };
 const wisch = p => { const n = S.str.length; S.str = S.str.filter(z => !z.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 13)); if (S.str.length !== n) male(); };
 tisch.addEventListener('pointerdown', e => {
   if (!S || S.ende || $('blatt').hidden || e.target.closest('button,input,.zettel,.geraet,.griff,.fl')) return;
   if (e.pointerType === 'pen') PEN = true; if (e.pointerType === 'touch' && PEN) return; /* Handballen */
   if (e.pointerType !== 'pen' && !e.target.closest('.blatt')) return;
-  e.preventDefault(); tisch.setPointerCapture(e.pointerId); const p = ort(e); if (RAD) { Z0 = 'rad'; wisch(p); return; } Z0 = [p, [p[0] + .2, p[1], p[2]]]; S.str.push(Z0); zug(K, Z0); $('wort').hidden = true; });
+  e.preventDefault(); tisch.setPointerCapture(e.pointerId); const p = ort(e); if (RAD) { Z0 = 'rad'; wisch(p); return; } Z0 = [p, [p[0] + .2, p[1], p[2]]]; S.str.push(Z0); zug(K, Z0); $('wort').hidden = true; einAus(); });
 tisch.addEventListener('pointermove', e => { if (!Z0) return; if (Z0 === 'rad') return wisch(ort(e)); (e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).forEach(c => { const p = ort(c); Z0.push(p); zug(K, Z0.slice(-2)); }); });
-const aufhoeren = () => { Z0 = null; }; tisch.addEventListener('pointerup', aufhoeren); tisch.addEventListener('pointercancel', aufhoeren);
+const aufhoeren = () => { Z0 = null; sichere(); }; tisch.addEventListener('pointerup', aufhoeren); tisch.addEventListener('pointercancel', aufhoeren);
 $('blatt').addEventListener('touchmove', e => e.preventDefault(), { passive: false });
 
 /* Flächen im Bild antippen */
@@ -38285,7 +38357,7 @@ $('svg').addEventListener('keydown', e => { const g = e.target.closest('[data-f]
 /* Griffe im Bild */
 let zieht = null;
 const zw = (x, [u, v]) => Math.max(u, Math.min(v, x));
-const gezogen = () => { S.gezogen = true; malBild(); };
+const gezogen = () => { S.gezogen = true; malBild(); einAus(); sichere(); };
 $('svg').addEventListener('pointerdown', e => { const g = e.target.closest('[data-g]'); if (!g) return; zieht = +g.dataset.g; $('svg').setPointerCapture(e.pointerId); e.preventDefault(); });
 $('svg').addEventListener('pointermove', e => { if (zieht == null) return; const r = $('svg').getBoundingClientRect(), { X, Y } = G.a; SPEC[S.a.art].zieh(zieht, zw(X[0] + (e.clientX - r.left - G.x0) / (G.x1 - G.x0) * (X[1] - X[0]), X), zw(Y[0] + (G.y0 - (e.clientY - r.top)) / (G.y0 - G.y1) * (Y[1] - Y[0]), Y)); gezogen(); });
 $('svg').addEventListener('touchstart', e => { if (e.target.closest('[data-g]')) e.preventDefault(); }, { passive: false }); // touch-action wirkt auf Teile eines SVG nicht, im Hochformat scrollte sonst die Seite
@@ -38301,10 +38373,10 @@ const bsbild = () => { const P = BW().bsp; if (P.a.art === 'frei') { if (P.a.b) 
 
 /* ================= Steuerung ================= */
 let letzt = null; const feld = () => letzt && letzt.isConnected ? letzt : $('platz').querySelector('.feld');
-const tipp = i => { S.v[i.id] = i.value; if (S.falsch[i.id]) { delete S.falsch[i.id]; i.classList.remove('nein'); } const k = $('streifen').querySelector('[data-w=keine],[data-kein="' + i.id + '"]'); if (k) k.setAttribute('aria-pressed', false); };
+const tipp = i => { einAus(); sichere(); S.v[i.id] = i.value; if (S.falsch[i.id]) { delete S.falsch[i.id]; i.classList.remove('nein'); } const k = $('streifen').querySelector('[data-w=keine],[data-kein="' + i.id + '"]'); if (k) k.setAttribute('aria-pressed', false); };
 const WAS = { pruef, weg() { const i = feld(); if (i) { i.value = i.value.slice(0, -1); tipp(i); } }, mehr() { S.auf[S.offen]++; S.tief = Math.max(S.tief, S.auf[S.offen]); S.sagt = null; zeige(); }, zu() { S.offen = null; zeige(); },
   bsp() { const { id, zahl } = WEG[S.weg], l = lauf(id); l.spur.push({ tief: 3, z: false }); l.serie = 0; l.naechste = zahl ? 0 : S.nr + (WEG[id].n || 1); location.hash = 'station/' + id + '-beispiel'; }, jetztdu() { location.hash = 'station/' + SICHT.split('-')[0]; }, keine() { S.v.x = S.v.x === 'keine' ? '' : 'keine'; S.falsch = {}; zeige(); }, zeile() { B.an = B.z++; beispiel(); $('liste').scrollTop = 1e4; },
-  bild() { S.ohne = !S.ohne; zeige(); }, rad() { RAD = !RAD; zeige(); }, rueck() { S.str.pop(); male(); }, leer() { S.str = []; male(); },
+  bild() { S.ohne = !S.ohne; zeige(); }, rad() { RAD = !RAD; zeige(); }, rueck() { S.str.pop(); male(); sichere(); }, leer() { S.str = []; male(); sichere(); },
   weiter() { const Z = WEG[S.weg], l = lauf(S.weg); if (l.serie >= Z.ziel || S.nr + 1 >= Z.zahl) S.ende = true; else S = frisch(S.weg, S.nr + 1); zeige(); }, nochmal() { const l = lauf(S.weg); l.serie = 0; l.spur = []; l.fertig = []; S = frisch(S.weg, S.nr + 1); zeige(); } };
 $('platz').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.t) { const i = feld(); if (i) { i.value += b.dataset.t; tipp(i); } return; }
@@ -38314,6 +38386,7 @@ $('platz').addEventListener('click', e => { const b = e.target.closest('button')
   if (b.dataset.z != null) { B.an = +b.dataset.z; return beispiel(); }
   if (b.dataset.w) WAS[b.dataset.w](); });
 $('platz').addEventListener('pointerdown', e => { if (e.target.closest('.tasten')) e.preventDefault(); });
+$('platz').addEventListener('click', e => { if (e.target.closest('#streifen button,.zettel button')) einAus(); }, true);
 $('platz').addEventListener('focusin', e => { if (e.target.matches('.feld')) letzt = e.target; });
 $('platz').addEventListener('input', e => { if (e.target.matches('.feld')) tipp(e.target); });
 $('platz').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.feld')) { e.preventDefault(); if (!S.fertig) pruef(); } });
@@ -38325,7 +38398,7 @@ function station(o) {
   if (o.endsWith('-beispiel')) { if (vor !== o) B = { z: 1, an: 0 }; return beispiel(); }
   if (o === id) merk('om5-last-schueler', ['#' + Z.kap + '/schueler/' + (Z.st || id) + '/1', Z.t]);
   if (S && S.ende && S.weg === o) delete L[o];
-  const l = lauf(o); if (!S || S.weg !== o || S.ende || vor === id + '-beispiel') { S = frisch(o, l.naechste ?? l.fertig.length); l.naechste = undefined; }
+  const alt = !S || S.weg !== o ? hole(o) : null; const l = lauf(o); if (alt) S = alt; else if (!S || S.weg !== o || S.ende || vor === id + '-beispiel') { S = frisch(o, l.naechste ?? l.fertig.length); l.naechste = undefined; }
   zeige();
 }
 let rt = 0; const ro = new ResizeObserver(() => { cancelAnimationFrame(rt); rt = requestAnimationFrame(() => { if (SICHT.endsWith('-beispiel')) bsbild(); else if (S && !$('platz').hidden && !S.ende) { malBild(); male(); } }); }); ro.observe(tisch); ro.observe($('bild'));
