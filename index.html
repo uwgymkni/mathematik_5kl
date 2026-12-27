@@ -38233,6 +38233,13 @@ function einstieg() {
 function einAus() { const e = $('einstieg'); if (!e || e.hidden) return; e.hidden = true; const A = lies('om5-ein', {}); A[S.weg.split('-')[0]] = 1; merk('om5-ein', A); }
 $('einstieg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const id = S.weg.split('-')[0]; einAus(); if (b.dataset.e === 'bsp') { lauf(id).naechste = 0; location.hash = 'station/' + id + '-beispiel'; } else if (b.dataset.e === 'szene') $('erkl').click(); else { $('wort').hidden = false; const f1 = $('streifen').querySelector('.feld'); if (f1) f1.focus({ preventScroll: true }); } });
 function teile(o) { for (const id of ['bild', 'blatt', 'liste', 'zettel', 'geraet']) $(id).hidden = !o.includes(id); }
+/* Steht in der Angabe genau eine Gleichung oder Ungleichung in x, kann man sie im Labor mit eigenen Zeilen rechnen */
+const FADENST = ['waage', 'bruch', 'ungl', 'kurz', 'eckchen', 'klein', 'gross'];
+function fadenLink(id, t) {
+  if (!FADENST.includes(id)) return ''; const d = document.createElement('div'); d.innerHTML = t; d.querySelectorAll('.br').forEach(b => { const [z, n] = b.children; const k = e => /^\d+$/.test(e.textContent.trim()) ? e.textContent.trim() : '(' + e.textContent + ')'; b.replaceWith(k(z) + '/' + k(n)); });
+  const g = (d.textContent.replace(/\u00a0/g, ' ').match(/[-−\d(x√][-−+·*/()\d,x²³√ ]*[=<>≤≥][-−+·*/()\d,x²³√ ]*/g) || []).map(s => s.trim()).filter(s => s.includes('x')); if (g.length !== 1) return '';
+  return '<a class="leise" style="color:inherit" target="' + (/github\.io$|^127\.|^localhost$/.test(location.hostname) ? '_self' : '_blank') + '" href="' + (/^127\.|^localhost$/.test(location.hostname) ? '' : 'https://uwgymkni.github.io') + '/labor/#faden/g/' + id + '/' + encodeURIComponent(g[0]) + '">Mit eigenen Zeilen rechnen</a>';
+}
 function zeige() {
   const Z = WEG[S.weg], P = SPEC[S.a.art], a = S.a, l = lauf(S.weg), q = S.offen;
   $('titel').textContent = Z.t; $('mehr').dataset.ort = 'uebung/st-' + Z.kap + '-' + (Z.st || Z.id);
@@ -38248,7 +38255,7 @@ function zeige() {
   $('geraet').innerHTML = (Z.zahl || (P.frei && !a.b) ? '' : '<button class="leise" data-w="bild">' + (S.ohne ? 'Bild zeigen' : 'Nur Blatt') + '</button>') + '<button class="leise" data-w="rad" aria-pressed="' + RAD + '">Radieren</button><button class="leise" data-w="rueck">Rückgängig</button><button class="leise" data-w="leer">Neues Blatt</button>';
   let h = '<div><div class="formel">' + P.kopf(a) + '</div>';
   if (S.sagt) h += '<p class="sagt ' + (S.sagt[0] ? 'ja' : '') + '" role="status">' + mal(S.sagt[1]) + '</p>';
-  if (!S.fertig) { const hl = P.hilfen ? P.hilfen(a) : P.haupt.filter(x => !S.ok[x]), kn = P.frei && !a.hn && hl.length > 1; h += '<div class="hilfen' + (kn ? ' knapp' : '') + '">' + (kn ? '<span>Wie komme ich auf</span>' : '') + hl.map(x => '<button class="leise c' + P.farbe[x] + '" data-h="' + x + '" aria-expanded="' + (q === x) + '">' + (kn ? M(NAM(a, x)) + '?' : P.frage ? P.frage(x) : 'Wie komme ich auf ' + x + '?') + '</button>').join('') + (S.fehl > 1 && !q ? '<button class="leise" data-w="bsp">Ganzes Beispiel zeigen</button>' : '') + '</div>'; }
+  if (!S.fertig) { const hl = P.hilfen ? P.hilfen(a) : P.haupt.filter(x => !S.ok[x]), kn = P.frei && !a.hn && hl.length > 1; h += '<div class="hilfen' + (kn ? ' knapp' : '') + '">' + (kn ? '<span>Wie komme ich auf</span>' : '') + hl.map(x => '<button class="leise c' + P.farbe[x] + '" data-h="' + x + '" aria-expanded="' + (q === x) + '">' + (kn ? M(NAM(a, x)) + '?' : P.frage ? P.frage(x) : 'Wie komme ich auf ' + x + '?') + '</button>').join('') + (S.fehl > 1 && !q ? '<button class="leise" data-w="bsp">Ganzes Beispiel zeigen</button>' : '') + fadenLink(S.weg, a.t) + '</div>'; }
   h += '</div>' + (S.fertig ? weg(['weiter', l.serie >= Z.ziel || S.nr + 1 >= Z.zahl ? 'Fertig' : 'Nächste Aufgabe']) : P.urteil || (P.frei && !hoechst(a)) ? weg(['pruef', 'Prüfen']) : P.frei ? tastatur(a) : TASTEN('pruef', 'Prüfen'));
   $('streifen').classList.toggle('breit', !!P.frei && (!hoechst(a) || S.fertig)); $('streifen').classList.toggle('viel', !!P.frei && hoechst(a) && !S.fertig && h.includes('tasten mit'));
   $('streifen').innerHTML = h; $('streifen').hidden = false;
@@ -38519,6 +38526,7 @@ function route() {
   if (mod === "uebung") return showModule("uebung", null, p.slice(1).join("/"));
   if (!KAPS[mod]) return showHome();
   var mode = p[1] === "lehrer" || p[1] === "schueler" ? p[1] : who, inner = (p[1] === mode ? p.slice(2) : p.slice(1)).join("/");
+  var ip = inner.split("/"); if (mode === "schueler" && (+ip[1] > 1 || ip[2] === "szene")) { ERKL = ip[0]; inner = ip.slice(0, 2).join("/"); }
   var zs = mode === "schueler" && zurStation(mod, inner); if (zs) { location.replace("#station/" + zs); return; }
   showModule(mod, mode, inner);
 }
