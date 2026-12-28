@@ -17217,6 +17217,18 @@ body.exbeam .exkh select{font:inherit;padding:8px 10px;border-radius:10px}
 .hmfold>summary{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:13px 16px;min-height:44px;cursor:pointer}
 .hmfold>summary b{font:700 calc(16.5px*var(--z)) var(--ff-ui)}.hmfold>summary span{color:var(--ink-3);font-size:calc(14.5px*var(--z))}
 .hmfold>.tours,.hmfold>.how{padding:0 16px 16px;margin-top:4px}
+/* Deine Antwort im Bild */
+.abild{--ab-dein:#C22A74;--ab-geg:#1B6FA8;--ab-ziel:#A97400;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;margin:14px 0 0;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--panel)}
+.abb{flex:1 1 290px;max-width:470px;overflow:hidden;border-radius:9px}.abb svg{display:block;width:100%;height:auto}.abild figcaption{flex:1 1 210px;font:500 1.02rem/1.48 var(--ui,inherit);color:var(--ink)}.abild .dein{color:var(--ab-dein);font-weight:750}
+.ab-g path{stroke:var(--line-2);stroke-width:1;fill:none}.ab-g text{fill:var(--ink-3);font:500 14px var(--ui,sans-serif)}.ab-ax{stroke:var(--ink-3);stroke-width:1.8;fill:none}
+.ab-l{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.ab-l.ab-dein{stroke:var(--ab-dein)}.ab-l.ab-geg{stroke:var(--ab-geg)}.ab-l.ab-geg2{stroke:#2E8B57}.ab-l.ab-ziel{stroke:var(--ab-ziel);stroke-width:3.4}.ab-l.ab-hilf{stroke:var(--ink-3);stroke-width:2.4;stroke-dasharray:7 7}.ab-l.ab-hilf.ab-v{stroke-dasharray:none;stroke-width:2}.ab-l.ab-st{stroke:var(--ink-2);stroke-width:3.4}.ab-d{fill:none;stroke:var(--ink-3);stroke-width:1.6}
+.ab-f.ab-dein,.ab-p.ab-dein,.ab-t.ab-dein{fill:var(--ab-dein)}.ab-f.ab-geg,.ab-p.ab-geg,.ab-t.ab-geg{fill:var(--ab-geg)}.ab-t.ab-geg2,.ab-f.ab-geg2,.ab-p.ab-geg2{fill:#2E8B57}.ab-p.ab-ziel,.ab-t.ab-ziel{fill:var(--ab-ziel)}.ab-p.ab-st{fill:var(--ink-2)}.ab-t.ab-ink{fill:var(--ink)}.ab-p{stroke:var(--panel);stroke-width:2.4}
+.ab-t{font:700 18px var(--ui,sans-serif);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}.ab-gr{font-size:26px}
+.ab-r{stroke-width:2.4}.ab-r.ab-geg{fill:var(--ab-geg);fill-opacity:.15;stroke:var(--ab-geg)}.ab-r.ab-dein{fill:var(--ab-dein);fill-opacity:.1;stroke:var(--ab-dein)}.ab-r.ab-ziel{fill:var(--ab-ziel);fill-opacity:.16;stroke:var(--ab-ziel);stroke-dasharray:7 6}.ab-r.ab-st{fill:none;stroke:var(--ink-3);stroke-width:1.6}.ab-r.ab-an{fill-opacity:.34}
+.ab-l.ab-hohl{fill:var(--panel)}.ab-l.ab-voll.ab-dein{fill:var(--ab-dein)}.ab-l.ab-voll.ab-geg{fill:var(--ab-geg)}.ab-l.ab-voll.ab-geg2{fill:#2E8B57}
+:root[data-theme="dark"] .ab-l.ab-voll.ab-geg2{fill:#6FD39B}
+:root[data-theme="dark"] .abild{--ab-dein:#FF86B4;--ab-geg:#7CC4F0;--ab-ziel:#F2C14E}:root[data-theme="dark"] .ab-l.ab-geg2{stroke:#6FD39B}:root[data-theme="dark"] :is(.ab-t,.ab-f,.ab-p).ab-geg2{fill:#6FD39B}
+.abb>svg{animation:abauf .8s ease-out both}@keyframes abauf{from{opacity:0;transform:translateY(8px)}}@media (prefers-reduced-motion:reduce){.abb>svg{animation:none}}
 .fb.zv{border-color:var(--lvM);background:color-mix(in srgb,var(--lvM) 9%,var(--panel))}
 @media (max-width:1000px){ .exrow{grid-template-columns:repeat(3,minmax(0,1fr))} }
 @media (max-width:700px){ .hmnext{grid-template-columns:1fr}.hn-p{display:none}.exrow,.hmkap{grid-template-columns:repeat(2,minmax(0,1fr))} }
@@ -21828,6 +21840,321 @@ function wegSpaeter(name,kind,ch,frueh){
   function auf(){ if(el.classList.contains("auf")) return; el.classList.add("auf"); b.remove(); a.removeAttribute("tabindex"); a.removeAttribute("aria-hidden"); v.setAttribute("aria-hidden","true"); }
   return {el:el,auf:auf};
 }
+/* Deine Antwort im Bild (28.12.2026): Eine falsche Eingabe wird gezeichnet oder eingesetzt, statt nur abgelehnt zu werden. Die Lösung steht nicht dabei.
+   Eigenständig, eingesetzt in die Übungsteile der 5., 6. und 8. Klasse. Jede Funktion liefert {b: Bild oder null, s: Satz}. „dein“ ist rosa, die Angabe blau, das Ziel gold. */
+var AB=(function(){
+  "use strict";
+  var NS="http://www.w3.org/2000/svg", min=Math.min, max=Math.max, abs=Math.abs, G=Math.PI/180;
+  function E(n,a,p,t){ var e=document.createElementNS(NS,n); for(var k in a) if(a[k]!=null) e.setAttribute(k,a[k]); if(t!=null) e.textContent=t; if(p) p.appendChild(e); return e; }
+  function z(v,d){ var s=abs(v).toFixed(d==null?2:d); if(s.indexOf(".")>=0) s=s.replace(/0+$/,"").replace(/\.$/,""); var q=s.split("."); if(q[0].length>4) q[0]=q[0].replace(/\B(?=(\d{3})+$)/g,"\u202f"); s=q.join("."); return (v<0&&parseFloat(s)?"−":"")+s.replace(".",","); }
+  function nah(a,b,e){ return abs(a-b)<=(e==null?.006:e)+abs(b)*.002; }
+  function D(s){ return "<b class='dein'>"+s+"</b>"; }
+  function geld(v){ var s=z(v); return /,\d$/.test(s)?s+"0":s; }
+  function P2(p){ return "("+z(p[0])+" | "+z(p[1])+")"; }
+  function schritt(w){ var p=Math.pow(10,Math.floor(Math.log(w)/Math.LN10+1e-9)), m=w/p; return p*(m<=1.001?1:m<=2.001?2:m<=5.001?5:10); }
+  /* ---------- Zeichenfläche ---------- */
+  function feld(x0,x1,y0,y1,o){
+    o=o||{}; var W=520, H=o.H||300, F={}, s=E("svg",{viewBox:"0 0 "+W+" "+H,role:"img"});
+    if(o.gleich){ var u=min(W/(x1-x0),H/(y1-y0)), cx=(x0+x1)/2, cy=(y0+y1)/2; x0=cx-W/u/2; x1=cx+W/u/2; y0=cy-H/u/2; y1=cy+H/u/2; }
+    var X=function(x){ return (x-x0)/(x1-x0)*W; }, Y=function(y){ return H-(y-y0)/(y1-y0)*H; }; F.svg=s; F.X=X; F.Y=Y; F.W=W; F.H=H; var B=[H,0]; if(o.nackt) s.__h=B;
+    function m(y,r){ y=max(0,min(H,y)); B[0]=min(B[0],y-(r||0)); B[1]=max(B[1],y+(r||0)); } F.merk=m; F.x0=x0; F.x1=x1; F.y0=y0; F.y1=y1;
+    if(!o.leer){ var g=E("g",{class:"ab-g"},s), sx=schritt((x1-x0)/8.5), sy=o.gleich?sx:schritt((y1-y0)/6), x, y, ax=y0<0&&y1>0?Y(0):H-1, ay=x0<0&&x1>0?X(0):1;
+      for(x=Math.ceil(x0/sx)*sx;x<=x1;x+=sx){ E("path",{d:"M"+X(x)+" 0V"+H},g); if(abs(x)>1e-9&&X(x)>14&&X(x)<W-14) E("text",{x:X(x),y:min(H-6,ax+19),"text-anchor":"middle"},g,z(x)); }
+      for(y=Math.ceil(y0/sy)*sy;y<=y1;y+=sy){ E("path",{d:"M0 "+Y(y)+"H"+W},g); if(abs(y)>1e-9&&Y(y)>14&&Y(y)<H-14) E("text",{x:max(30,ay-7),y:Y(y)+5,"text-anchor":"end"},g,z(y)); } }
+    if(!o.nackt){ if(y0<0&&y1>0) E("path",{class:"ab-ax",d:"M0 "+Y(0)+"H"+W},s); if(x0<0&&x1>0) E("path",{class:"ab-ax",d:"M"+X(0)+" 0V"+H},s); }
+    F.strecke=function(A,B,c,w){ m(Y(A[1]),3); m(Y(B[1]),3); return E("path",{class:"ab-l ab-"+c,"stroke-width":w||null,d:"M"+X(A[0]).toFixed(1)+" "+Y(A[1]).toFixed(1)+"L"+X(B[0]).toFixed(1)+" "+Y(B[1]).toFixed(1)},s); };
+    F.gerade=function(k,d,c){ return F.strecke([x0,k*x0+d],[x1,k*x1+d],c); };
+    F.kurve=function(f,c,a,b){ var d="", an=0, i, x, y; a=a==null?x0:a; b=b==null?x1:b; for(i=0;i<=240;i++){ x=a+(b-a)*i/240; y=f(x); if(!isFinite(y)||y>y1+(y1-y0)||y<y0-(y1-y0)){ an=0; continue; } d+=(an?"L":"M")+X(x).toFixed(1)+" "+Y(y).toFixed(1); an=1; } return E("path",{class:"ab-l ab-"+c,d:d},s); };
+    F.text=function(P,t,c,dx,dy,an){ m(Y(P[1])+(dy||0)-7,12); return E("text",{class:"ab-t ab-"+c,x:X(P[0])+(dx||0),y:Y(P[1])+(dy||0),"text-anchor":an||"middle"},s,t); };
+    F.punkt=function(P,c,t,dx,dy,an){ m(Y(P[1]),10); E("circle",{class:"ab-p ab-"+c,cx:X(P[0]),cy:Y(P[1]),r:8},s); if(t) F.text(P,t,c,dx==null?0:dx,dy==null?-16:dy,an); };
+    F.pfeil=function(A,B,c,t,q){ q=25*(q||1); var a=X(A[0]), b=Y(A[1]), e=X(B[0]), f=Y(B[1]), l=Math.hypot(e-a,f-b)||1, _=(m(b,4),m(f,8)), u=(e-a)/l, v=(f-b)/l, h=min(17,l*.6); E("path",{class:"ab-l ab-"+c,d:"M"+a+" "+b+"L"+(e-u*h*.8)+" "+(f-v*h*.8)},s); E("path",{class:"ab-f ab-"+c,d:"M"+e+" "+f+"L"+(e-u*h-v*h*.45)+" "+(f-v*h+u*h*.45)+"L"+(e-u*h+v*h*.45)+" "+(f-v*h-u*h*.45)+"Z"},s); if(t) E("text",{class:"ab-t ab-"+c,x:(a+e)/2+v*q,y:(b+f)/2-u*q+6,"text-anchor":"middle"},s,t); };
+    F.bogen=function(M,r,w1,w2,c,t){ var d="", i, w; for(i=0;i<=40;i++){ w=(w1+(w2-w1)*i/40)*G; m(Y(M[1])-r*Math.sin(w),t?14:3); d+=(i?"L":"M")+(X(M[0])+r*Math.cos(w)).toFixed(1)+" "+(Y(M[1])-r*Math.sin(w)).toFixed(1); } E("path",{class:"ab-l ab-"+c,"stroke-width":2.6,d:d},s); if(t){ w=(w1+w2)/2*G; E("text",{class:"ab-t ab-"+c,x:X(M[0])+(r+20)*Math.cos(w),y:Y(M[1])-(r+20)*Math.sin(w)+6,"text-anchor":"middle"},s,t); } };
+    return F;
+  }
+  function rand(a,f){ var lo=min.apply(0,a), hi=max.apply(0,a), r=(hi-lo)*(f||.18)||1; return [lo-r,hi+r]; }
+  var ueb=function(a,b){ return a>b?"über":"unter"; };
+
+  /* ---------- Geraden und Parabeln ---------- */
+  /* P: zwei Punkte [x, y, Beschriftung, Name im 4. Fall, Name im 3. Fall] */
+  function gerade(k,d,P){
+    var xs=rand(P.map(function(p){ return p[0]; }).concat(0)), ys=P.map(function(p){ return p[1]; }).concat(0), sp=max.apply(0,ys)-min.apply(0,ys)||4, w=P.map(function(p){ return k*p[0]+d; });
+    w.concat(d).forEach(function(v){ if(v>min.apply(0,ys)-sp*.9&&v<max.apply(0,ys)+sp*.9) ys.push(v); }); var yr=rand(ys), F=feld(xs[0],xs[1],yr[0],yr[1]), L=P.map(function(p,i){ return nah(w[i],p[1],sp*.004); }), n=L.filter(Boolean).length, kr=(P[1][1]-P[0][1])/(P[1][0]-P[0][0]);
+    F.gerade(k,d,"dein"); P.forEach(function(p,i){ F.punkt(p,"ziel",p[2],0,w[i]>p[1]?30:-16); });
+    var ge=D("Deine Gerade"), a=L.indexOf(true), b=L.indexOf(false), s=n===P.length?"Jetzt geht "+D("deine Gerade")+" durch beide Punkte.":n?ge+" geht durch "+(P[a][3]||P[a][2])+", läuft aber "+ueb(w[b],P[b][1])+" "+(P[b][4]||P[b][2])+" vorbei."
+      :nah(k,kr)?"Die Steigung passt. "+ge+" liegt nur zu "+(w[0]>P[0][1]?"hoch":"tief")+", es fehlt also am d.":k*kr<0?(P[0][4]?"Von "+P[0][4]+" zu "+P[1][4]:"Von "+P[0][2]+" nach "+P[1][2])+" geht es "+(kr>0?"hinauf":"hinunter")+", "+D("deine Gerade")+" "+(k>0?"steigt":"fällt")+" aber."
+      :kr&&nah(k,1/kr)?"Hier sind waagrecht und senkrecht vertauscht. "+ge+" ist deshalb zu "+(abs(k)>abs(kr)?"steil":"flach")+".":ge+" geht an beiden Punkten vorbei.";
+    return {b:F.svg,s:s};
+  }
+  /* abgelesene Gerade neben der gezeichneten */
+  function abgelesen(k,d,kr,dr){
+    var F=feld(-5,5,-5,5,{H:360,gleich:true}), ko=nah(k,kr), dq=nah(d,dr), ge=D("Deine Gerade"); F.gerade(kr,dr,"geg"); F.gerade(k,d,"dein");
+    return {b:F.svg,s:ko&&dq?"Beide Geraden liegen aufeinander.":dq?ge+" beginnt auf der senkrechten Achse richtig. "+(k*kr<0?"Sie "+(k>0?"steigt":"fällt")+" aber, wo die blaue "+(kr>0?"steigt":"fällt")+".":"Sie ist aber zu "+(abs(k)>abs(kr)?"steil":"flach")+"."):ko?"Die Steigung stimmt. "+ge+" läuft parallel und liegt zu "+(d>dr?"hoch":"tief")+".":nah(k,dr)&&nah(d,kr)?"Beide Zahlen hast du gefunden, k und d sind aber vertauscht.":ge+" beginnt auf der senkrechten Achse an der falschen Stelle, und die Steigung passt auch noch nicht."};
+  }
+  function nullst(k,d,x,name){
+    var x0=-d/k, y=k*x+d, xs=rand([x0,x,0],.25), yr=rand([0,y,k*xs[0]*.5+d*.5,-y*.6],.2), F=feld(xs[0],xs[1],yr[0],yr[1],{leer:true}); F.gerade(k,d,"geg"); if(!nah(y,0)) F.strecke([x,0],[x,y],"dein"); F.punkt([x,0],"dein",z(x),0,y>0?30:-16);
+    return {b:F.svg,s:nah(y,0)?"Hier trifft die Gerade die Achse.":"An "+D("deiner Stelle "+z(x))+" ist "+(name||"f")+"("+z(x)+") = "+z(y)+". An der Nullstelle müsste 0 herauskommen, die Gerade also genau auf der Achse liegen."};
+  }
+  function parabel(a,c,ar,cr){
+    var F=feld(-4,4,min(c,cr,ar>0?cr:cr-5,ar>0?cr:cr-5)-1,max(c,cr,ar>0?cr+5:cr)+1,{H:360}), ao=nah(a,ar), co=nah(c,cr), ge=D("Deine Parabel"); F.kurve(function(x){ return ar*x*x+cr; },"geg"); F.kurve(function(x){ return a*x*x+c; },"dein");
+    return {b:F.svg,s:ao&&co?"Beide Parabeln liegen aufeinander.":co?"Der Scheitel sitzt. "+ge+(a*ar<0?" ist aber nach der falschen Seite offen.":a===0?" ist mit a = 0 gar keine Parabel mehr.":" ist aber zu "+(abs(a)>abs(ar)?"schmal":"breit")+"."):ao?"Die Öffnung stimmt. "+ge+" liegt aber zu "+(c>cr?"hoch":"tief")+".":ge+" hat ihren Scheitel an der falschen Stelle, und die Öffnung passt auch noch nicht."};
+  }
+
+  /* ---------- Gleichungen ---------- */
+  /* Balkenwaage: links und rechts steht, was beim Einsetzen herauskommt */
+  function waage(l,r,lt,rt,x,v){
+    var W=520,H=270,s=E("svg",{viewBox:"0 0 "+W+" "+H,role:"img"}), gl=nah(l,r,1e-6), w=gl?0:(r>l?1:-1)*min(13,4+4*Math.log(1+abs(l-r))/Math.LN10), a=w*G, bx=150, my=70, wo=function(q){ return [W/2+q*bx*Math.cos(a),my+q*bx*Math.sin(a)]; };
+    E("path",{class:"ab-l ab-st",d:"M"+W/2+" "+my+"V246M"+(W/2-54)+" 248H"+(W/2+54)},s); var A=wo(-1), B=wo(1); E("path",{class:"ab-l ab-st",d:"M"+A+"L"+B},s); E("circle",{class:"ab-p ab-st",cx:W/2,cy:my,r:7},s);
+    [[A,l,lt],[B,r,rt]].forEach(function(q){ var p=q[0]; E("path",{class:"ab-d ab-st",d:"M"+p[0]+" "+p[1]+"l-52 74h104z"},s); E("path",{class:"ab-l ab-st",d:"M"+(p[0]-66)+" "+(p[1]+74)+"q66 26 132 0"},s); E("text",{class:"ab-t ab-gr ab-dein",x:p[0],y:p[1]+64,"text-anchor":"middle"},s,z(q[1])); E("text",{class:"ab-t ab-geg",x:p[0],y:p[1]+116,"text-anchor":"middle"},s,q[2]); });
+    return {b:s,s:gl?"Links und rechts steht "+z(l)+". Die Waage ist im Gleichgewicht.":"Setz "+D((v||"x")+" = "+z(x))+" ein: Links kommt "+z(l)+" heraus, rechts "+z(r)+". Bei einer Lösung ist die Waage im Gleichgewicht."};
+  }
+  /* Zwei Geraden a·x + b·y = c und der eigene Punkt, ohne Gitter, damit man den Schnittpunkt nicht abliest */
+  /* ks: bei der Form y = k · x + d die Paare [k, d] */
+  function system(I,II,p,S,ks){
+    var q=function(g){ return g[0]*p[0]+g[1]*p[1]; }, a=nah(q(I),I[2]), b=nah(q(II),II[2]), r=max(2.5,min(9,max(abs(p[0]-S[0]),abs(p[1]-S[1]))))*1.25, F=feld(S[0]-r*1.5,S[0]+r*1.5,S[1]-r,S[1]+r,{leer:true,gleich:true,nackt:true}), L=function(g,n){ if(abs(g[1])<1e-9) F.strecke([g[2]/g[0],F.y0],[g[2]/g[0],F.y1],"geg"); else F.gerade(-g[0]/g[1],g[2]/g[1],n?"geg2":"geg"); }; L(I); L(II,1);
+    var drin=abs(p[0]-S[0])<r*1.6&&abs(p[1]-S[1])<r*1.1; if(drin) F.punkt(p,"dein","dein Punkt",0,p[1]>S[1]?-16:30); var fe=function(g,n){ return n+" ergibt "+z(q(g))+" statt "+z(g[2]); };
+    if(ks&&!(a&&b)){ var y1=ks[0][0]*p[0]+ks[0][1], y2=ks[1][0]*p[0]+ks[1][1], xn=D("x = "+z(p[0]));
+      return {b:drin?F.svg:null,s:nah(y1,y2,.02)?"Bei "+xn+" treffen sich die beiden Geraden. Nur die Höhe passt noch nicht: Setz x in eine der beiden Gleichungen ein.":a||b?D("Dein Punkt")+" liegt auf Gerade "+(a?"I, aber nicht auf II":"II, aber nicht auf I")+". Bei "+xn+" liefert "+(a?"II":"I")+" den Wert y = "+z(a?y2:y1)+".":"Setz "+xn+" ein: I liefert y = "+z(y1)+", II liefert y = "+z(y2)+". Im Schnittpunkt müsste beide Male dasselbe herauskommen."}; }
+    return {b:drin?F.svg:null,s:a&&b?D("Dein Punkt")+" liegt auf beiden Geraden.":D("Setz "+P2(p)+" ein:")+" "+(a?"Gleichung I stimmt, aber "+fe(II,"II")+". Der Punkt liegt nur auf einer der beiden Geraden.":b?"Gleichung II stimmt, aber "+fe(I,"I")+". Der Punkt liegt nur auf einer der beiden Geraden.":fe(I,"I")+", "+fe(II,"II")+". Der Punkt liegt auf keiner der beiden Geraden.")};
+  }
+
+  /* ---------- Dreiecke ---------- */
+  var RAD="Dein Taschenrechner rechnet gerade im Bogenmaß. Stell ihn auf Grad um (DEG oder D) und tipp noch einmal.";
+  /* rechtwinklige Dreiecke in der Lage der Angabe: Hypotenuse c unten, rechter Winkel C oben */
+  function kathete(k,al,c,v){
+    var w=al*G, a=c*Math.sin(w), b=c*Math.cos(w), ri=k==="a"?a:b, q=min(v,1.7*ri), R=k==="b"?[Math.cos(w),Math.sin(w)]:[Math.cos(w+Math.PI/2),Math.sin(w+Math.PI/2)], O=k==="b"?[0,0]:[c,0], Z=[O[0]+q*R[0],O[1]+q*R[1]], C=[b*Math.cos(w),b*Math.sin(w)], T=[q/Math.cos(w),0], m=1.12*max(b,k==="b"?q:0), xs=rand([0,c,Z[0],k==="b"?min(T[0],1.8*c):c],.12), ys=rand([0,C[1],Z[1]],.2), F=feld(xs[0],xs[1],ys[0],ys[1],{leer:true,nackt:true,gleich:true});
+    F.strecke([0,0],[c,0],"geg"); F.bogen([0,0],46,0,al,"geg",al+"°"); F.text([c/2,0],"c = "+z(c),"geg",0,28);
+    if(k==="b"){ F.strecke(Z,[Z[0]+(T[0]-Z[0])*1.12,Z[1]-Z[1]*1.12],"hilf"); F.strecke(O,Z,"dein"); F.text([Z[0]/2,Z[1]/2],"b = "+z(v),"dein",-12,-8,"end"); } else { F.strecke([0,0],[m*Math.cos(w),m*Math.sin(w)],"hilf"); F.strecke(O,Z,"dein"); F.text([(O[0]+Z[0])/2,Z[1]/2],"a = "+z(v),"dein",12,-8,"start"); }
+    F.punkt([0,0],"geg","A",-6,30); F.punkt([c,0],"geg","B",8,30);
+    return {b:F.svg,s:nah(v,ri,.02)?"Das Dreieck schließt sich.":nah(abs(v),abs(k==="a"?c*Math.sin(al):c*Math.cos(al)),.02)?RAD:v>=c?D("Deine Kathete")+" wäre länger als die Hypotenuse mit "+z(c)+" cm. Das geht in keinem rechtwinkligen Dreieck.":nah(v,k==="a"?b:a,.02)?"Das ist die Länge der anderen Kathete. Schau, welche Seite an α anliegt und welche gegenüber.":"Mit "+D(k+" = "+z(v)+" cm")+" schließt sich das Dreieck nicht: "+(k==="b"?"Geht man am Ende im rechten Winkel weiter, kommt man "+(v<b?"vor":"hinter")+" B an.":"Die Seite "+(v<a?"erreicht den anderen Schenkel nicht.":"geht über den anderen Schenkel hinaus."))};
+  }
+  function winkel(a,b,v){
+    var ri=Math.atan(a/b)/G, c=Math.hypot(a,b), C=[b*Math.cos(ri*G),b*Math.sin(ri*G)], F=feld(-c*.1,c*1.12,-C[1]*.26,C[1]*1.34,{leer:true,nackt:true,gleich:true}); F.strecke([0,0],[c,0],"hilf"); F.strecke([c,0],C,"geg"); F.strecke([0,0],C,"geg"); if(v>0&&v<180) F.strecke([0,0],[3*c*Math.cos(v*G),3*c*Math.sin(v*G)],"dein");
+    F.text([C[0]*.76,C[1]*.76],"b = "+z(b),"geg",v>ri?16:-12,v>ri?20:-4,v>ri?"start":"end"); F.text([(c+C[0])/2,C[1]/2],"a = "+z(a),"geg",12,-8,"start"); F.punkt(C,"geg","C",0,-16); F.punkt([0,0],"geg","A",-6,30); F.punkt([c,0],"geg","B",8,30); if(v>8&&v<180) F.bogen([0,0],62,0,v,"dein",z(v,1)+"°");
+    return {b:F.svg,s:nah(v,ri,.06)?"Der Strahl geht genau durch C.":nah(v,ri*G,.02)?RAD:nah(v,90-ri,.2)?"Das ist der Winkel bei B. Du hast b durch a dividiert.":v>=90?"Neben dem rechten Winkel bleiben für α weniger als 90°.":D("Dein Strahl")+" mit "+z(v,1)+"° läuft "+ueb(v,ri)+" der Ecke C vorbei."};
+  }
+  function hoehe(d,al,aug,v){
+    var h=d*Math.tan(al*G)+aug, m=min(max(h,v),h*1.7), F=feld(-d*.14,d*1.22,-m*.22,m*1.14,{leer:true,nackt:true,gleich:true}); F.strecke([-d*.1,0],[d*1.16,0],"st"); F.strecke([0,aug],[d,aug],"hilf"); F.strecke([0,aug],[d,h],"geg"); F.bogen([0,aug],58,0,al,"geg",al+"°"); F.strecke([d,0],[d,min(v,m*1.12)],"dein",9); F.strecke([0,0],[0,aug],"st",5); F.text([d,min(v,m)/2],z(v)+" m","dein",14,6,"start"); F.text([d/2,0],z(d)+" m","geg",0,24);
+    return {b:F.svg,s:nah(v,h,.03)?"Der Blick trifft genau die Spitze.":nah(v,h-aug,.03)?"So hoch ist die Spitze über den Augen. Vom Boden aus fehlen noch "+z(aug)+" m.":nah(v,d*Math.tan(al)+aug,.05)||nah(v,d*Math.tan(al),.05)?RAD:nah(v,d*Math.sin(al*G)+aug,.05)||nah(v,d*Math.cos(al*G)+aug,.05)?"Die "+z(d)+" m sind die Ankathete, gesucht ist die Gegenkathete. Welche Winkelfunktion verbindet die beiden?":"Mit "+D("deinen "+z(v)+" m")+" geht der Blick unter "+al+"° "+(v<h?"über die Spitze hinweg":"mitten ins Objekt, die Spitze wäre noch höher")+"."};
+  }
+  function tiefe(h,de,v){
+    var ri=h/Math.tan(de*G), m=min(max(v,ri),ri*1.8), F=feld(-m*.1,m*1.14,-h*.22,h*1.3,{leer:true,nackt:true,gleich:true}); F.strecke([-m*.08,0],[m*1.1,0],"st"); F.strecke([0,0],[0,h],"st",9); F.strecke([0,h],[ri,0],"geg"); F.strecke([0,h],[m*.35,h],"hilf"); F.bogen([0,h],70,0,-de,"geg",de+"°"); F.text([0,h/2],z(h)+" m","geg",14,6,"start"); if(v<=m*1.05) F.punkt([v,0],"dein","dein Boot",0,30);
+    return {b:F.svg,s:nah(v,ri,1.1)?"Der Blick trifft genau das Boot.":nah(v,h*Math.tan(de*G),1)?"Du hast mit dem Tangens multipliziert. Die "+z(h)+" m sind aber die Gegenkathete, gesucht ist die Ankathete.":nah(v,abs(h/Math.tan(de)),1)?RAD:D("Dein Boot")+" liegt bei "+z(v,0)+" m "+(v<ri?"zu nah am Turm: Der Blick geht darüber hinweg.":"zu weit draußen: Der Blick trifft das Wasser schon davor.")};
+  }
+  function sinus(a,al,be,v){
+    var ga=180-al-be, c=a*Math.sin(ga*G)/Math.sin(al*G), b=a*Math.sin(be*G)/Math.sin(al*G), C=[b*Math.cos(al*G),b*Math.sin(al*G)], q=min(v,b*1.6), V=[q*Math.cos(al*G),q*Math.sin(al*G)], F=(function(){ var x=rand([0,c,C[0],V[0]],.14), y=rand([0,C[1],V[1]],.18); return feld(x[0],x[1],y[0],y[1],{leer:true,nackt:true,gleich:true}); })();
+    F.strecke([0,0],[c,0],"hilf"); F.strecke([c,0],C,"geg"); F.strecke([0,0],V,"dein"); F.bogen([0,0],44,0,al,"geg",al+"°"); F.bogen([c,0],44,180-be,180,"geg",be+"°"); F.text([(c+C[0])/2,C[1]/2],"a = "+z(a),"geg",14,-6,"start"); F.punkt(C,"geg"); F.text([V[0]/2,V[1]/2],"b = "+z(v),"dein",-14,-6,"end");
+    return {b:F.svg,s:nah(v,b,.02)?"Das Dreieck schließt sich.":nah(v,a*Math.sin(al*G)/Math.sin(be*G),.02)?"Die beiden Sinuswerte sind vertauscht. "+(be<al?"β ist der kleinere Winkel, also muss b die kürzere Seite sein.":"β ist der größere Winkel, also muss b die längere Seite sein."):nah(abs(v),abs(a*Math.sin(be)/Math.sin(al)),.02)?RAD:nah(v,a*be/al,.02)?"Die Seiten verhalten sich wie die Sinuswerte der Winkel. Die Winkel selbst darfst du nicht ins Verhältnis setzen.":D("Deine Seite b")+" ist zu "+(v<b?"kurz, sie erreicht die dritte Ecke nicht.":"lang, sie geht über die dritte Ecke hinaus.")};
+  }
+  function cosinus(a,b,g,v){
+    var B=[b*Math.cos(g*G),b*Math.sin(g*G)], c=Math.hypot(a-B[0],B[1]), q=min(v,c*1.7), u=[(B[0]-a)/c,B[1]/c], V=[a+u[0]*q,u[1]*q], x=rand([0,a,B[0],V[0]],.16), y=rand([0,B[1],V[1]],.22), F=feld(x[0],x[1],y[0],y[1],{leer:true,nackt:true,gleich:true}); F.strecke([0,0],[a,0],"geg"); F.strecke([0,0],B,"geg"); F.bogen([0,0],g>100?28:42,0,g,"geg",g+"°"); F.strecke([a,0],V,"dein"); F.punkt([a,0],"geg","Anna",0,28); F.punkt(B,"geg","Ben",15,-4,"start");
+    return {b:F.svg,s:nah(v,c,.02)?"Der Abstand passt.":nah(v,Math.hypot(a,b),.02)?"Das ist die Rechnung nach Pythagoras. Sie gilt nur bei 90°, hier sind es "+g+"°.":nah(v,Math.sqrt(max(0,a*a+b*b-2*a*b*Math.cos(g))),.02)?RAD:nah(v,Math.sqrt(a*a+b*b+2*a*b*Math.cos(g*G)),.02)?"Im Cosinussatz wird 2ab · cos γ abgezogen. Du hast addiert."+(g>90?" Der Cosinus ist hier schon selbst negativ.":""):v>a+b?"So weit können sie nicht auseinander sein: Zusammen sind beide nur "+z(a+b)+" km gegangen.":v<abs(a-b)?"So nah können sie nicht beisammen sein: Der eine Weg ist "+z(abs(a-b))+" km länger als der andere.":D("Deine Strecke")+" von Anna in Richtung Ben ist zu "+(v<c?"kurz.":"lang.")};
+  }
+  /* sin α = s oder cos α = s: Der Zeiger muss auf der goldenen Linie enden */
+  function kreis(f,s,V,R){
+    var F=feld(-1.75,1.75,-1.25,1.25,{leer:true,gleich:true,H:330}), fn=f==="sin"?Math.sin:Math.cos, i; E("circle",{class:"ab-l ab-hilf ab-v",cx:F.X(0),cy:F.Y(0),r:F.X(1)-F.X(0)},F.svg); if(f==="sin") F.strecke([-1.45,s],[1.45,s],"ziel"); else F.strecke([s,-1.2],[s,1.2],"ziel"); if(f==="sin") F.text([1.08,s],f+" α = "+z(s),"ziel",0,s>0?21:-9,"start"); else F.text([1.02,-1.14],f+" α = "+z(s),"ziel",0,0,"start");
+    var X=[], ok=V.map(function(v){ var w=((v%360)+360)%360, o=R.some(function(r){ return nah(w,r,.12); }), P=[Math.cos(v*G),Math.sin(v*G)]; F.pfeil([0,0],P,"dein"); F.text([P[0]*1.17,P[1]*1.17],z(v,1)+"°","dein",0,6); if(!o) X.push(v); return o; });
+    var neg=V.some(function(v,i){ return ok[i]&&(v<0||v>=360); });
+    return {b:F.svg,s:X.some(function(v){ return nah(v,(f==="sin"?Math.asin(s):Math.acos(s)),.02); })?RAD:X.length?X.map(function(v){ return D(f+" "+z(v,1)+"°")+" ist "+z(fn(v*G))+", gesucht ist "+z(s)+"."; }).join(" ")+" Der Zeiger muss auf der goldenen Linie enden.":neg?"Der Zeiger steht richtig. Gefragt ist aber ein Winkel zwischen 0° und 360°, also zähl 360° dazu.":nah(V[0],V[1],.1)?"Beide Zeiger liegen aufeinander. Die goldene Linie trifft den Kreis aber zweimal.":"Beide Zeiger enden auf der goldenen Linie."};
+  }
+  function tasten(V,A){ var fs=["sin","cos","tan"]; var r=A.filter(function(a,i){ return nah(V[i],Math[fs[i]](a),.0016); }); return r.length?{b:null,s:RAD}:null; }
+
+  /* ---------- Vektoren ---------- */
+  function vfeld(P,o){ var x=rand(P.map(function(p){ return p[0]; }),.16), y=rand(P.map(function(p){ return p[1]; }),.2); return feld(x[0]-.6,x[1]+.6,y[0]-.6,y[1]+.6,Object.assign({gleich:true,H:330},o||{})); }
+  var kl=function(v,l){ var h=Math.hypot(v[0],v[1]); return h>l?[v[0]*l/h,v[1]*l/h]:v; };
+  function vAB(A,B,V){
+    var d=[B[0]-A[0],B[1]-A[1]], W=kl(V,2.6*Math.hypot(d[0],d[1])+4), Z=[A[0]+W[0],A[1]+W[1]], F=vfeld([A,B,Z,[0,0]]); F.punkt(A,"geg","A"); F.punkt(B,"geg","B"); F.pfeil(A,Z,"dein");
+    return {b:F.svg,s:nah(V[0],d[0])&&nah(V[1],d[1])?D("Dein Pfeil")+" führt genau von A nach B.":nah(V[0],-d[0])&&nah(V[1],-d[1])?D("Dein Pfeil")+" zeigt genau in die Gegenrichtung. Er führt von B nach A.":nah(V[0],A[0]+B[0])&&nah(V[1],A[1]+B[1])?"Du hast die Koordinaten addiert. "+D("Dein Pfeil")+" beginnt in A, endet aber nicht in B.":D("Dein Pfeil")+" beginnt in A und endet bei "+P2([A[0]+V[0],A[1]+V[1]])+". Dort liegt B nicht."};
+  }
+  function vMitte(A,B,V){
+    var d=[B[0]-A[0],B[1]-A[1]], l=Math.hypot(d[0],d[1]), q=[V[0]-A[0],V[1]-A[1]], auf=abs(d[0]*q[1]-d[1]*q[0])/l<.02&&d[0]*q[0]+d[1]*q[1]>=0&&Math.hypot(q[0],q[1])<=l, da=Math.hypot(q[0],q[1]), db=Math.hypot(V[0]-B[0],V[1]-B[1]), F=vfeld([A,B,V,[0,0]]); F.strecke(A,B,"geg"); F.punkt(A,"geg","A"); F.punkt(B,"geg","B"); F.punkt(V,"dein","dein Punkt",0,abs(d[0])>1e-9&&V[1]>A[1]+d[1]/d[0]*(V[0]-A[0])?-16:30);
+    return {b:F.svg,s:nah(V[0],(A[0]+B[0])/2)&&nah(V[1],(A[1]+B[1])/2)?D("Dein Punkt")+" ist von A und B gleich weit entfernt.":nah(V[0],d[0]/2)&&nah(V[1],d[1]/2)?"Das ist der halbe Weg von A nach B, vom Ursprung aus gezeichnet. Er muss noch in A beginnen.":nah(V[0],A[0]+B[0])&&nah(V[1],A[1]+B[1])?"Du hast addiert. Für den Mittelwert fehlt noch das Halbieren.":D("Dein Punkt")+(auf?" liegt auf der Strecke, aber näher bei "+(da<db?"A":"B")+".":" liegt gar nicht auf der Strecke AB.")};
+  }
+  var win=function(a,b){ return Math.acos(max(-1,min(1,(a[0]*b[0]+a[1]*b[1])/Math.hypot(a[0],a[1])/Math.hypot(b[0],b[1]))))/G; };
+  function vNormal(a,b,an,bn){
+    var l=Math.hypot(b[0],b[1]), F=vfeld([[0,0],a,b]); F.pfeil([0,0],a,"geg",an||"a"); if(l) F.pfeil([0,0],b,"dein",bn||null); var w=l?win(a,b):0, n=nah(w,90,.05), w1=Math.atan2(a[1],a[0])/G, w2=Math.atan2(b[1],b[0])/G; while(w2-w1>180) w2-=360; while(w2-w1<-180) w2+=360; if(l) F.bogen([0,0],38,w1,w2,"dein");
+    return {b:F.svg,s:n?"Die beiden Pfeile stehen im rechten Winkel.":l?D("Dein Vektor")+" schließt mit dem blauen "+z(w,0)+"° ein. Normal wären 90°.":"Der Nullvektor hat keine Richtung."};
+  }
+  function vWinkel(a,b,v){
+    var ri=win(a,b), w1=Math.atan2(a[1],a[0])/G, w2=Math.atan2(b[1],b[0])/G; while(w2-w1>180) w2-=360; while(w2-w1<-180) w2+=360; var si=w2>w1?1:-1, L=max(Math.hypot(a[0],a[1]),Math.hypot(b[0],b[1])), e=(w1+si*v)*G, Z=[L*Math.cos(e),L*Math.sin(e)], F=vfeld([[0,0],a,b,Z],{leer:true}); F.pfeil([0,0],a,"geg","a"); F.pfeil([0,0],b,"geg","b"); if(v>0&&v<=360){ F.strecke([0,0],Z,"dein"); F.bogen([0,0],46,w1,w1+si*v,"dein"); }
+    return {b:F.svg,s:nah(v,ri,.15)?"Der Winkel passt.":nah(v,ri*G,.02)?RAD:nah(v,180-ri,.15)?"Das ist der Nebenwinkel, 180° minus φ. Schau dir das Vorzeichen des Skalarprodukts noch einmal an.":D("Dein Winkel")+" ist zu "+(v<ri?"klein":"groß")+": Von a aus endet er "+(v<ri?"vor":"hinter")+" b."};
+  }
+  function vLaenge(a,L,V){
+    var l=Math.hypot(V[0],V[1]), g=l&&abs(a[0]*V[1]-a[1]*V[0])/l/Math.hypot(a[0],a[1])<.01, vor=a[0]*V[0]+a[1]*V[1]>0, W=kl(V,3*max(L,Math.hypot(a[0],a[1]))), F=vfeld([[0,0],a,W]); F.pfeil([0,0],W,"dein"); F.pfeil([0,0],a,"geg","a");
+    return {b:F.svg,s:g&&vor&&nah(l,L,.02)?"Richtung und Länge passen.":g&&vor?"Die Richtung stimmt. "+D("Dein Vektor")+" ist aber "+z(l)+" lang, verlangt sind "+z(L)+".":g?D("Dein Vektor")+" zeigt genau in die Gegenrichtung.":D("Dein Vektor")+" zeigt in eine andere Richtung als a. Beide Komponenten müssen mit derselben Zahl multipliziert werden."};
+  }
+  /* zwei Geraden in Parameterform und der eigene Punkt */
+  function vSchnitt(P,a,Q,b,V,S){
+    var ab=function(P,a){ return abs(a[0]*(V[1]-P[1])-a[1]*(V[0]-P[0]))/Math.hypot(a[0],a[1]); }, g=ab(P,a)<.02, k=ab(Q,b)<.02, r=max(3,min(9,max(abs(V[0]-S[0]),abs(V[1]-S[1]))))*1.2, F=feld(S[0]-r*1.5,S[0]+r*1.5,S[1]-r,S[1]+r,{leer:true,nackt:true,gleich:true}), li=function(P,a,c){ var m=60/Math.hypot(a[0],a[1]); F.strecke([P[0]-a[0]*m,P[1]-a[1]*m],[P[0]+a[0]*m,P[1]+a[1]*m],c); }; li(S,a,"geg"); li(S,b,"geg2"); var n=function(a,t,c){ var m=r*.82/Math.hypot(a[0],a[1]); var h=Math.hypot(a[0],a[1]); F.text([S[0]+a[0]*m,S[1]+a[1]*m],t,c,20*a[1]/h,20*a[0]/h+6); }; n(a,"g","geg"); n(b,"h","geg2");
+    var drin=abs(V[0]-S[0])<r*1.5&&abs(V[1]-S[1])<r; if(drin) F.punkt(V,"dein","dein Punkt",0,30);
+    return {b:drin?F.svg:null,s:g&&k?D("Dein Punkt")+" liegt auf beiden Geraden.":g||k?D("Dein Punkt")+" liegt auf "+(g?"g, aber nicht auf h":"h, aber nicht auf g")+".":D("Dein Punkt")+" liegt auf keiner der beiden Geraden."};
+  }
+  function vNormalLang(A,B,L,V){
+    var d=[B[0]-A[0],B[1]-A[1]], l=Math.hypot(V[0],V[1]), W=kl(V,2*Math.hypot(d[0],d[1])), F=vfeld([A,B,[A[0]+W[0],A[1]+W[1]]]), n=l&&nah(win(d,V),90,.3), T=[]; F.punkt(A,"geg","A",-14,-10); F.punkt(B,"geg","B"); F.pfeil(A,B,"geg"); F.pfeil(A,[A[0]+W[0],A[1]+W[1]],"dein"); if(!n) T.push("steht nicht normal auf AB (der Winkel ist "+z(l?win(d,V):0,0)+"°)"); if(!nah(l,L,.02)) T.push("ist "+z(l)+" lang statt "+z(L)); if(V[0]<=0) T.push("hat keine positive erste Komponente");
+    return {b:F.svg,s:T.length?D("Dein Vektor")+" "+T.join(" und ")+".":"Alle drei Bedingungen sind erfüllt."};
+  }
+
+  /* ---------- Prozent: vorwärts nachrechnen ---------- */
+  function balken(R){ var W=520, h=44, H=R.length*(h+22)+10, s=E("svg",{viewBox:"0 0 "+W+" "+H,role:"img"}), m=max.apply(0,R.map(function(r){ return r[0]; })); R.forEach(function(r,i){ var y=12+i*(h+22), w=max(4,r[0]/m*330); E("rect",{class:"ab-f ab-"+r[2],x:0,y:y,width:w,height:h,rx:5},s); E("text",{class:"ab-t ab-ink",x:w+12,y:y+h/2-3},s,r[1]); E("text",{class:"ab-t ab-"+r[2],x:w+12,y:y+h/2+18},s,geld(r[0])+" €"); }); return s; }
+  function grundwert(v,p,up,neu,wort){
+    var n=v*(up?1+p/100:1-p/100), f=nah(v,neu*(up?1-p/100:1+p/100),.011);
+    return {b:v>0&&v<neu*6?balken([[v,"dein "+(wort||"alter Preis"),"dein"],[n,(up?"plus ":"minus ")+p+" %","dein"],[neu,"laut Angabe","geg"]]):null,s:nah(n,neu,.011)?"Die Probe geht auf.":"Rechne nach: "+D(geld(v)+" €")+" um "+p+" % "+(up?"erhöht":"gesenkt")+" sind "+geld(n)+" €. Laut Angabe müssten es "+geld(neu)+" € sein."+(f?" Die "+p+" % gehören zum alten Betrag, du hast sie vom neuen genommen.":"")};
+  }
+  /* Lösungsmengen: Was fehlt, was ist zu viel? f(x) ist die linke Seite, wenn rechts 0 steht */
+  function menge(V,R,f){
+    var L=V.filter(function(v){ return !R.some(function(r){ return nah(v,r); }); }), fe=R.filter(function(r){ return !V.some(function(v){ return nah(v,r); }); });
+    if(L.length) return {b:null,s:L.slice(0,2).map(function(v){ return "Setz "+D("x = "+z(v))+" ein: Links und rechts unterscheiden sich um "+z(abs(f(v)))+"."; }).join(" ")+(R.length?"":" Kann ein Quadrat negativ sein?")};
+    if(!fe.length) return {b:null,s:"Alle Lösungen sind dabei."};
+    return {b:null,s:!V.length?(R.some(function(r){ return nah(r,0); })?"Setz einmal 0 ein. Die Lösungsmenge ist nicht leer.":"Die Lösungsmenge ist nicht leer. Form zuerst so um, dass x² allein steht."):fe.some(function(r){ return nah(r,0); })?"Diese Lösung stimmt, eine ist aber verloren gegangen. Hast du durch x dividiert?":"Diese Lösung stimmt, es gibt aber noch eine zweite. Welche andere Zahl hat dasselbe Quadrat?"};
+  }
+  /* Formelquelltext wie 3x - 1 als lesbarer Text */
+  function klar(s){ return String(s).replace(/<[^>]+>/g,"").replace(/\s*\*\s*/g," · ").replace(/-/g,"−").replace(/\^2/g,"²").replace(/(^|[^\d,])1(?=[a-z])/g,"$1"); }
+  function el(r){ if(!r||!(r.b||r.s)) return null; var f=document.createElement("figure"), c=document.createElement("figcaption"); f.className="abild"+(r.b?"":" nur"); if(r.b){ var h=r.b.__h, d=document.createElement("div"); d.className="abb";
+    if(h){ var H=+r.b.getAttribute("viewBox").split(" ")[3], o=max(0,h[0]-12), u=min(H,h[1]+12); if(u-o>90&&u-o<H-20) r.b.setAttribute("viewBox","0 "+o.toFixed(0)+" 520 "+(u-o).toFixed(0)); }
+    d.appendChild(r.b); f.appendChild(d); } c.innerHTML=r.s.replace(/(\d) (cm|m|km|€|%|°)(?![\wäöü])/g,"$1\u00a0$2").replace(/([a-zα-ω]) = (?=[−\d])/g,"$1\u00a0=\u00a0").replace(/…\./g,"…"); f.appendChild(c); return f; }
+  return {E:E,schritt:schritt,geld:geld,streifen:balken,vfeld:vfeld,kurz:kl,el:el,klar:klar,nah:nah,z:z,D:D,feld:feld,rand:rand,gerade:gerade,abgelesen:abgelesen,nullst:nullst,parabel:parabel,waage:waage,system:system,kathete:kathete,winkel:winkel,hoehe:hoehe,tiefe:tiefe,sinus:sinus,cosinus:cosinus,kreis:kreis,tasten:tasten,vAB:vAB,vMitte:vMitte,vNormal:vNormal,vWinkel:vWinkel,vLaenge:vLaenge,vSchnitt:vSchnitt,vNormalLang:vNormalLang,grundwert:grundwert,menge:menge,RAD:RAD};
+})();
+/* Deine Antwort im Bild, zweiter Teil (28.12.2026): Intervalle, Terme, Zahlen, Prozente, Texte. Ergänzt AB aus antwortbild.js, derzeit nur in der 5. Klasse. */
+(function(AB){
+  "use strict";
+  var z=AB.z, D=AB.D, nah=AB.nah, feld=AB.feld, rand=AB.rand, E=AB.E, abs=Math.abs, min=Math.min, max=Math.max, ue=function(a,b){ return a>b?"über":"unter"; };
+  function mz(n){ return n<0?"("+z(n)+")":z(n); }
+  /* Term aus der Eingabe, nur mit den erlaubten Variablen; TE steht im Übungsteil */
+  AB.lies=function(s,al){ try{ var r=TE.parse(s); return r.vars.every(function(v){ return al.indexOf(v)>=0; })?r.f:null; }catch(e){ return null; } };
+  /* erstes falsches Feld, F sind die Felder der Aufgabe */
+  AB.erste=function(V,F){ for(var i=0;i<F.length;i++) if(!isNaN(V[i])&&abs(V[i]-F[i].r)>(F[i].tol||1e-6)) return i; return -1; };
+
+  /* ---------- Intervalle: eine Zahl herausgreifen, an der sich die Antwort entscheidet ---------- */
+  var drin=function(o,x){ return (x>o.a||(!o.ao&&nah(x,o.a,1e-9)&&abs(x-o.a)<1e-9))&&(x<o.b||(!o.bo&&abs(x-o.b)<1e-9)); };
+  function streit(V,R){
+    var g=[V.a,V.b,R.a,R.b].filter(isFinite).sort(function(a,b){ return a-b; }), K=g.slice(), i, x; if(!g.length) return null;
+    for(x=Math.ceil(g[0])-3;x<=g[g.length-1]+3;x++) K.push(x);
+    for(i=1;i<g.length;i++) K.push(+((g[i-1]+g[i])/2).toFixed(6));
+    var rang=function(x){ return (x===R.a||x===R.b?4:0)+(x===V.a||x===V.b?2:0)+(Math.round(x)===x?0:1)+abs(x-(isFinite(R.a)?R.a:R.b))*.01; };
+    K=K.filter(function(x){ return drin(V,x)!==drin(R,x); }).sort(function(a,b){ return rang(a)-rang(b); }); return K.length?K[0]:null;
+  }
+  /* o: {reihen:[[Intervall, Beschriftung, Farbe]], mitte:[x, Text], satz:function(t, inDeinem)} */
+  AB.intervall=function(V,R,o){
+    if(!V||!(V.a<=V.b)) return null; var t=streit(V,R); if(t==null) return null;
+    var B=(o.reihen||[]).concat([[V,"dein Intervall","dein"]]), g=[t]; B.forEach(function(r){ g.push(r[0].a,r[0].b); }); if(o.mitte) g.push(o.mitte[0]); g=g.filter(isFinite);
+    var lo=min.apply(0,g), hi=max.apply(0,g), w=hi-lo, p=w<1e-9?3:max(w*.22,w<.5?w*.3:.8), n=B.length, u=o.mitte?.45:0, F=feld(lo-p,hi+p,-1.05,n+.75+u,{leer:true,nackt:true,H:92+58*(n+u)}), st=AB.schritt((hi-lo+2*p)/8.5), x, y;
+    F.strecke([F.x0,0],[F.x1,0],"st",2.4); for(x=Math.ceil(F.x0/st)*st;x<=F.x1;x+=st) if(F.X(x)>16&&F.X(x)<F.W-16){ E("path",{class:"ab-l ab-st","stroke-width":2,d:"M"+F.X(x)+" "+(F.Y(0)-6)+"v12"},F.svg); F.text([x,0],z(x,4),"ink",0,30).setAttribute("font-weight",500); }
+    F.strecke([t,-.08],[t,n+.2+u],"ziel"); F.text([t,n+.2+u],z(t,4),"ziel",0,-8);
+    if(o.mitte) F.punkt([o.mitte[0],0],"geg",o.mitte[1],0,-15);
+    B.forEach(function(r,i){ var q=r[0], c=r[2], h=n-i-.42+u, a=max(q.a,F.x0-1), b=min(q.b,F.x1+1); E("path",{class:"ab-l ab-"+c,"stroke-width":7,d:"M"+max(8,F.X(a))+" "+F.Y(h)+"H"+min(F.W-8,F.X(b))},F.svg);
+      [[q.a,q.ao],[q.b,q.bo]].forEach(function(e,k){ if(isFinite(e[0])) E("circle",{class:"ab-l ab-"+c+(e[1]?" ab-hohl":" ab-voll"),cx:F.X(e[0]),cy:F.Y(h),r:8},F.svg); else E("path",{class:"ab-l ab-"+c,d:k?"M"+(F.W-20)+" "+(F.Y(h)-11)+"l14 11l-14 11":"M20 "+(F.Y(h)-11)+"l-14 11l14 11"},F.svg); });
+      var li=isFinite(q.a)?F.X(q.a):16, re=isFinite(q.b)?F.X(q.b):F.W-16; E("text",{class:"ab-t ab-"+c,x:(max(16,li)+min(F.W-16,re))/2,y:F.Y(h)-13,"text-anchor":"middle"},F.svg,r[1]); });
+    return {b:F.svg,s:o.satz(t,drin(V,t))};
+  };
+
+  /* ---------- Terme: eine Zahl einsetzen ---------- */
+  /* links: Text der Angabe, P: Funktion der Angabe, Q: Funktion der Antwort, y: kommt y vor? */
+  AB.term=function(P,Q,y,li,re){
+    var W=[2,3,1,-1,4,5], i, e, l, r; for(i=0;i<W.length;i++){ e={x:W[i],y:1}; l=P(e); r=Q(e); if(isFinite(l)&&isFinite(r)&&abs(l-r)>1e-9) break; } if(i===W.length) return null;
+    return {b:AB.waage(l,r,li||"Angabe",re||"dein Term",W[i]).b,s:"Mach die Probe mit "+D("x = "+W[i]+(y?" und y = 1":""))+": "+(li||"Die Angabe")+" ergibt "+z(l)+", "+(re||"dein Term")+" ergibt "+z(r)+". Gleichwertige Terme liefern immer dasselbe."};
+  };
+  /* (A + B)² oder (A + B)(C + D) als Fläche: die gemischten Teilprodukte fehlen */
+  AB.flaeche=function(A,B,C,D2,ac,bd,ad,bc,satz){
+    var F=feld(0,5.2,-.15,3.35,{leer:true,nackt:true,gleich:true}), x0=1.1, a=1.9, b=.95, k=function(x,y,w,h,c,t){ E("rect",{class:"ab-r ab-"+c,x:F.X(x),y:F.Y(y+h),width:F.X(x+w)-F.X(x),height:F.Y(y)-F.Y(y+h),rx:4},F.svg); F.merk(F.Y(y),4); F.merk(F.Y(y+h),4); F.text([x+w/2,y+h/2],t,c,0,6); };
+    k(x0,b+.06,a,a,"geg",ac); k(x0+a+.06,0,b,b,"geg",bd); k(x0+a+.06,b+.06,b,a,"ziel",bc); k(x0,0,a,b,"ziel",ad); F.text([x0+a/2,a+b+.06],A,"ink",0,-9); F.text([x0+a+.06+b/2,a+b+.06],B,"ink",0,-9); F.text([x0,b+.06+a/2],C,"ink",-12,6,"end"); F.text([x0,b/2],D2,"ink",-12,6,"end");
+    return {b:F.svg,s:satz};
+  };
+
+  /* ---------- Zahlen ---------- */
+  function kasten(s,x,y,t,c,o){ E("rect",{class:"ab-r ab-"+c+(o?" ab-an":""),x:x,y:y,width:44,height:44,rx:7},s); E("text",{class:"ab-t ab-"+c,x:x+22,y:y+29,"text-anchor":"middle"},s,t); }
+  AB.dual=function(roh,ziel){
+    var t=String(roh).replace(/\s/g,""); if(!/^\d+$/.test(t)) return null; if(/[2-9]/.test(t)) return {b:null,s:"Im Dualsystem gibt es nur die Ziffern 0 und 1."};
+    t=t.replace(/^0+(?=\d)/,""); if(t.length>8) return {b:null,s:"Das sind "+t.length+" Stellen. Die vorderste ist dann schon "+Math.pow(2,t.length-1)+" wert, gesucht ist aber nur "+ziel+"."};
+    var s=E("svg",{viewBox:"0 0 520 120",role:"img"}), n=t.length, x0=260-n*27, W=[], v=0; t.split("").forEach(function(c,i){ var w=Math.pow(2,n-1-i); E("text",{class:"ab-t ab-ink",x:x0+i*54+27,y:30,"text-anchor":"middle"},s,w); kasten(s,x0+i*54+5,46,c,"dein",c==="1"); if(c==="1"){ W.push(w); v+=w; } }); if(v===ziel) return null;
+    return {b:s,s:D("Deine Dualzahl")+" bedeutet "+(W.length>1?W.join(" + ")+" = ":"")+v+". Gesucht ist "+ziel+"."};
+  };
+  AB.dezimal=function(v,ziel){
+    if(!(v>=0&&v<256&&Math.round(v)===v)||v.toString(2)===ziel) return null; var a=ziel, b=v.toString(2), n=max(a.length,b.length), s=E("svg",{viewBox:"0 0 520 176",role:"img"}), x0=300-n*24, i, R=[[a,46,"geg","Angabe"],[b,110,"dein","deine Zahl"]];
+    for(i=0;i<n;i++) E("text",{class:"ab-t ab-ink",x:x0+i*50+27,y:30,"text-anchor":"middle"},s,Math.pow(2,n-1-i)); R.forEach(function(r){ E("text",{class:"ab-t ab-"+r[2],x:x0-8,y:r[1]+29,"text-anchor":"end"},s,r[3]); r[0].split("").forEach(function(c,i){ kasten(s,x0+(n-r[0].length+i)*50+5,r[1],c,r[2],c==="1"); }); });
+    return {b:s,s:D(z(v))+" wäre im Dualsystem "+b+". Gegeben ist "+a+"."};
+  };
+  function dez(v){ var g=Math.floor(abs(v)*1e6)/1e6*(v<0?-1:1); return abs(+v.toFixed(6)-v)>1e-9?(g<0?"−":"")+abs(g).toFixed(6).replace(".",",")+"…":z(v,6); }
+  AB.dez=dez;
+  AB.zwischen=function(v,L,H,lt,ht){
+    if(!isFinite(v)||(v>L+1e-9&&v<H-1e-9)) return null; var a=max(min(L,H)-1.2,min(H+1.2,v)), w=a===v, x=rand([L,H,a],.22), F=feld(x[0],x[1],-1,1,{leer:true,nackt:true,H:120}); F.strecke([F.x0,0],[F.x1,0],"st",2.4); F.strecke([L,0],[H,0],"geg",7); F.punkt([L,0],"geg",lt,0,-18); F.punkt([H,0],"geg",ht,0,-18); if(w) F.punkt([v,0],"dein",z(v,3),0,32);
+    return {b:F.svg,s:nah(v,L,1e-9)||nah(v,H,1e-9)?"Das ist eine der beiden Zahlen selbst. Gesucht ist eine, die dazwischen liegt.":D("Deine Zahl")+" ist "+dez3(v)+". Die Grenzen sind "+dez3(L)+" und "+dez3(H)+", sie liegt also "+(v>H?"rechts":"links")+" davon."};
+  };
+  function dez3(v){ return (abs(+v.toFixed(3)-v)>1e-9?"ungefähr ":"")+z(v,3); }
+
+  /* ---------- Prozente ---------- */
+  AB.faktor=function(v,p,up){
+    if(!(v>0)) return null; var q=(v-1)*100;
+    return {b:v<4?AB.streifen([[100,"vorher","geg"],[100*v,"mal "+z(v,4),"dein"]]):null,s:"Mit dem Faktor "+D(z(v,4))+" werden aus 100 € "+(v<1?"nur ":"")+AB.geld(100*v)+" €. Das sind "+(abs(q)<1e-9?"genau gleich viele":z(abs(q),2)+" % "+(q>0?"mehr":"weniger"))+", verlangt sind "+p+" % "+(up?"mehr":"weniger")+"."};
+  };
+  AB.neuwert=function(v,g,p,up){
+    var d=g*p/100, q=(v-g)/g*100; if(!(v>=0)) return null;
+    return {b:v>0&&v<g*3?AB.streifen([[g,"vorher","geg"],[v,"dein neuer Wert","dein"]]):null,s:nah(v,d,.011)?"Das ist erst die Änderung. Sie muss noch "+(up?"zu den "+z(g)+" € dazu":"von den "+z(g)+" € weg")+".":(q>0)!==up&&abs(q)>1e-9?D(AB.geld(v)+" €")+" sind "+(q>0?"mehr":"weniger")+" als "+z(g)+" €. "+(up?"Erhöht heißt, es wird mehr.":"Gesenkt heißt, es wird weniger."):"Von "+z(g)+" € auf "+D(AB.geld(v)+" €")+" sind es "+z(abs(q),1)+" % "+(q>0?"mehr":"weniger")+", verlangt sind "+p+" %."};
+  };
+
+  /* ---------- Funktionen ---------- */
+  /* typische Rechenfehler bei a·x² + b·x + c */
+  AB.quadrat=function(v,a,b,c,x){
+    var r=b*x+c, q=x*x, t=function(w){ return nah(v,w,1e-6)&&!nah(v,a*q+r,1e-6); };
+    return t(-a*q+r)&&x<0?{b:null,s:mz(x)+"² ist "+z(q)+", weil minus mal minus plus ergibt. "+D("Du hast")+" mit −"+z(q)+" gerechnet."}:t(a*a*q+r)&&a!==1?{b:null,s:"Das Quadrat gehört nur zu x. Rechne zuerst "+mz(x)+"² = "+z(q)+" und multipliziere dann mit "+mz(a)+"."}:t(a*2*x+r)?{b:null,s:mz(x)+"² heißt "+mz(x)+" · "+mz(x)+". Du hast stattdessen mit 2 multipliziert."}:t(a*x+r)?{b:null,s:"Hier fehlt das Quadrat: "+mz(x)+"² ist "+z(q)+"."}:c&&t(a*q+b*x-c)?{b:null,s:"Schau auf das Vorzeichen bei "+z(abs(c))+". Alles andere passt."}:b&&t(a*q-b*x+c)?{b:null,s:"Der erste Teil stimmt. Bei "+mz(b)+" · "+mz(x)+" ist das Vorzeichen verloren gegangen."}:null;
+  };
+  /* n Schritte nach rechts, bei jedem k hinauf oder hinunter */
+  AB.stufen=function(k,d,n,v){
+    var h=n*k, m=max(abs(h),min(abs(v),abs(h)*1.6)), y=rand([0,h,abs(v)<=abs(h)*1.6?v:0],.16), F=feld(-.7,n+1.1,y[0],y[1],{leer:true,nackt:true,H:290}), i; void m;
+    F.strecke([-.6,-.6*k],[n+.6,(n+.6)*k],"geg"); for(i=0;i<n;i++){ F.strecke([i,i*k],[i+1,i*k],"hilf"); F.strecke([i+1,i*k],[i+1,(i+1)*k],"hilf"); } F.text([.5,0],"1","ink",0,k>0?22:-9); F.punkt([0,0],"geg"); if(v&&abs(v)<=abs(h)*1.6) F.pfeil([n+.45,0],[n+.45,v],"dein");
+    return {b:F.svg,s:nah(v,k)?"Das ist die Änderung bei einem Schritt. x + "+n+" liegt aber "+n+" Schritte weiter rechts.":nah(v,h+d)?"Du hast f("+n+") ausgerechnet. Gefragt ist, um wie viel sich der Funktionswert ändert.":nah(v,-h)?"Die Größe passt. Der Graph "+(k>0?"steigt":"fällt")+" aber, schau auf das Vorzeichen.":"Du gehst "+n+" Schritte nach rechts. Bei jedem geht es um "+z(abs(k))+" "+(k>0?"hinauf":"hinunter")+"."};
+  };
+  /* abgelesener Wert als Punkt neben dem Streckenzug */
+  AB.stelle=function(P,x,y,v){
+    var F=feld(-5.4,5.4,-3,5.2,{H:330}), i; for(i=1;i<P.length;i++) F.strecke(P[i-1],P[i],"geg"); F.strecke([x,F.y0],[x,F.y1],"hilf"); if(v>-3&&v<5.2) F.punkt([x,v],"dein","("+z(x)+" | "+z(v)+")",x>2?-12:12,v>y?-12:24,x>2?"end":"start");
+    var w=P.filter(function(p){ return p[1]===x; }); return {b:F.svg,s:D("Dein Punkt")+" liegt "+ue(v,y)+" dem Graphen."+(w.some(function(p){ return p[0]===v; })?" Du hast die Achsen vertauscht: "+z(x)+" ist die Stelle auf der x-Achse.":" Geh von der Stelle "+z(x)+" senkrecht bis zum Graphen.")};
+  };
+  AB.hoehenlinie=function(P,v,ex,oben){
+    var F=feld(-5.4,5.4,-3.4,5.2,{H:330}), i, st=P.some(function(p){ return p[1]===ex&&p[0]===v; }); for(i=1;i<P.length;i++) F.strecke(P[i-1],P[i],"geg"); if(v>-3.4&&v<5.2) F.strecke([F.x0,v],[F.x1,v],"dein");
+    return {b:F.svg,s:st?"Das ist die Stelle auf der x-Achse. Gefragt ist die Höhe, die der Graph dort erreicht.":(oben?v>ex:v<ex)?"So "+(oben?"hoch":"tief")+" kommt der Graph nie. "+D("Deine Linie")+" berührt ihn nirgends.":"Der Graph reicht noch "+(oben?"höher":"tiefer")+" als "+D("deine Linie")+"."};
+  };
+
+  /* ---------- Vektoren und Flächen ---------- */
+  AB.vLang=function(a,v){
+    var x=abs(a[0]), y=abs(a[1]), l=Math.hypot(x,y), F=AB.vfeld([[0,0],a,[a[0],0]],{leer:true}), ecke=nah(v,x+y,.011), q=nah(v,x*x+y*y,.011); if(ecke){ F.strecke([0,0],[a[0],0],"dein"); F.strecke([a[0],0],a,"dein"); } F.pfeil([0,0],a,"geg","a");
+    return ecke?{b:F.svg,s:D("Dein Weg")+" geht um die Ecke: "+z(x)+" + "+z(y)+" = "+z(x+y)+". Gesucht ist die direkte Strecke, und die ist kürzer."}:q?{b:null,s:z(v)+" ist das Quadrat der Länge. Die Wurzel fehlt noch."}:nah(v,Math.sqrt(abs(x*x-y*y)),.011)?{b:null,s:"Du hast die Quadrate subtrahiert. Beim Quadrieren fällt das Vorzeichen weg, also werden sie addiert."}:v>x+y?{b:null,s:"So lang kann der Vektor nicht sein: Sogar der Umweg um die Ecke misst nur "+z(x)+" + "+z(y)+" = "+z(x+y)+"."}:v<max(x,y)?{b:null,s:"So kurz kann der Vektor nicht sein: Schon eine Komponente allein ist "+z(max(x,y))+" lang."}:null;
+  };
+  AB.vSumme=function(a,b,k,m,V){
+    var A=[k*a[0],k*a[1]], R=[A[0]+m*b[0],A[1]+m*b[1]], w=Math.hypot(V[0],V[1]), W=AB.kurz(V,2.2*max(Math.hypot(A[0],A[1]),Math.hypot(R[0],R[1]),4)), F=AB.vfeld([[0,0],A,R,W],{leer:true}), g=function(x,y){ return nah(V[0],x)&&nah(V[1],y); };
+    F.pfeil([0,0],A,"geg",(k===-1?"−":z(k)+" · ")+"a",A[0]*W[1]-A[1]*W[0]>0?-1:1); F.pfeil(A,R,"geg2",(m<0?"−":"")+"b",-(R[0]-A[0])*A[1]+(R[1]-A[1])*A[0]>0?-1:1); if(w) F.pfeil([0,0],W,"dein");
+    return {b:F.svg,s:g(R[0],R[1])?D("Dein Pfeil")+" führt genau dorthin, wo auch der Weg über die beiden anderen endet.":g(A[0]-m*b[0],A[1]-m*b[1])?"Hier ist b mit dem falschen Vorzeichen dazugekommen. Nach "+z(k)+" · a geht es um "+(m<0?"−b":"b")+" weiter.":g(k*(a[0]+m*b[0]),k*(a[1]+m*b[1]))?"Die "+z(k)+" gehört nur zu a. Du hast auch b damit multipliziert.":g(a[0]+m*b[0],a[1]+m*b[1])?"Die "+z(k)+" vor a fehlt noch.":(nah(V[0],R[0])||nah(V[1],R[1])?"Eine Komponente stimmt. ":"")+D("Dein Pfeil")+" endet nicht dort, wo der Weg über "+z(k)+" · a und "+(m<0?"−b":"b")+" hinführt."};
+  };
+  AB.vPunkt=function(P,g,Q,t,v){
+    var m=max(-6,min(7,v)), N=[P[0]+v*g[0],P[1]+v*g[1]], Z=[P[0]+m*g[0],P[1]+m*g[1]], F=AB.vfeld([P,Q,Z,[P[0]+g[0],P[1]+g[1]]],{leer:true}), i, s=v<0?-1:1;
+    F.strecke([P[0]-40*g[0],P[1]-40*g[1]],[P[0]+40*g[0],P[1]+40*g[1]],"hilf"); for(i=0;i<Math.floor(abs(m)+1e-9);i++) F.pfeil([P[0]+s*i*g[0],P[1]+s*i*g[1]],[P[0]+s*(i+1)*g[0],P[1]+s*(i+1)*g[1]],"dein"); F.punkt(P,"geg","t = 0",0,-16); F.punkt(Q,"ziel","Q",0,-16); if(m===v&&!nah(v,t)) F.punkt(Z,"dein");
+    return {b:F.svg,s:"Mit "+D("t = "+z(v))+" landest du bei ("+z(N[0])+" | "+z(N[1])+"). "+(v*t<0?"Q liegt von t = 0 aus auf der anderen Seite.":abs(v)>abs(t)?"Q liegt schon vorher.":"Bis Q ist es noch weiter.")};
+  };
+  AB.dreiecksflaeche=function(a,b,g,v){
+    var G=Math.PI/180, r=a*b*Math.sin(g*G)/2, B=[b*Math.cos(g*G),b*Math.sin(g*G)], pa=nah(v,2*r,.02), re=nah(v,a*b/2,.011), co=nah(v,abs(a*b*Math.cos(g*G)/2),.02), x=rand([0,a,B[0],a+B[0]],.1), F=feld(x[0],x[1],-B[1]*.3,B[1]*1.2,{leer:true,nackt:true,gleich:true}), poly=function(P,c){ E("path",{class:"ab-r ab-"+c,d:"M"+P.map(function(p){ return F.X(p[0]).toFixed(1)+" "+F.Y(p[1]).toFixed(1); }).join("L")+"Z"},F.svg); };
+    if(nah(v,r,.02)) return null; if(!pa&&!re&&!co) return nah(v,abs(a*b*Math.sin(g)/2),.02)?{b:null,s:AB.RAD}:null;
+    if(pa) poly([[0,0],[a,0],[a+B[0],B[1]],B],"dein"); poly([[0,0],[a,0],B],"geg"); F.strecke(B,[B[0],0],"hilf"); if(B[0]<0||B[0]>a) F.strecke([min(0,B[0]),0],[max(a,B[0]),0],"hilf"); F.bogen([0,0],34,0,g,"geg",g+"°"); F.text([a/2,0],"a = "+a,"geg",0,26);
+    return {b:F.svg,s:pa?"a · b · sin γ ist die Fläche des ganzen Parallelogramms. Das Dreieck ist die Hälfte davon.":re?"½ · a · b gilt nur, wenn b senkrecht auf a steht. Hier ist die Höhe kürzer als b.":"Du hast mit dem Cosinus gerechnet. Die Höhe liegt dem Winkel γ gegenüber, dazu gehört der Sinus."};
+  };
+  AB.punktBild=function(L,x0,y0,V){
+    var F=feld(-4.6,4.6,-4.6,4.6,{H:360,gleich:true}); F.gerade(L[0][0],L[0][1],"geg"); F.gerade(L[1][0],L[1][1],"geg2"); if(abs(V[0])<=6&&abs(V[1])<=4.6) F.punkt(V,"dein","("+z(V[0])+" | "+z(V[1])+")",0,V[1]>y0?-16:30);
+    var a=nah(L[0][0]*V[0]+L[0][1],V[1]), b=nah(L[1][0]*V[0]+L[1][1],V[1]); return {b:F.svg,s:a&&b?D("Dein Punkt")+" liegt auf beiden Geraden.":nah(V[0],y0)&&nah(V[1],x0)?"x und y sind vertauscht. "+D("Dein Punkt")+" liegt deshalb woanders.":a||b?D("Dein Punkt")+" liegt nur auf einer der beiden Geraden.":D("Dein Punkt")+" liegt auf keiner der beiden Geraden."};
+  };
+
+  /* ---------- Mengen ---------- */
+  /* zwei Kreise, eine Zahl in ihrem Feld; reg: "10" heißt in A, aber nicht in B */
+  AB.kreise=function(reg,txt,s,o){
+    o=o||{}; var g=E("svg",{viewBox:"0 0 520 230",role:"img"}); E("rect",{class:"ab-r ab-st",x:30,y:8,width:460,height:214,rx:12},g); if(o.mitte) E("path",{class:"ab-r ab-ziel",d:"M260 51.6A78 78 0 0 1 260 178.4A78 78 0 0 1 260 51.6Z"},g);
+    E("circle",{class:"ab-l ab-geg",cx:214.5,cy:115,r:78},g); E("circle",{class:"ab-l ab-geg2",cx:305.5,cy:115,r:78},g); E("text",{class:"ab-t ab-geg",x:142,y:52,"text-anchor":"end"},g,o.a||"A"); E("text",{class:"ab-t ab-geg2",x:378,y:52},g,o.b||"B");
+    var X={"11":260,"10":182,"01":338,"00":448}; if(reg) E("text",{class:"ab-t ab-gr ab-"+(o.f||"dein"),x:X[reg],y:reg==="00"?196:124,"text-anchor":"middle"},g,txt); return {b:g,s:s};
+  };
+  var WO={"11":"liegt in A und in B","10":"liegt in A, aber nicht in B","01":"liegt in B, aber nicht in A","00":"liegt weder in A noch in B"};
+  AB.mengen=function(W,L,A,B,name){
+    var zuviel=W.filter(function(x){ return L.indexOf(x)<0; }), f=L.filter(function(x){ return W.indexOf(x)<0; }), x=zuviel.length?zuviel[0]:f.length?f[0]:null; if(x==null) return null;
+    var r=(A.indexOf(x)>=0?"1":"0")+(B.indexOf(x)>=0?"1":"0"); return AB.kreise(r,z(x),"Nimm die "+D(z(x))+": Sie "+WO[r]+". Zu "+name+" gehört sie "+(zuviel.length?"also nicht, bei dir steht sie aber dabei.":"also dazu, bei dir fehlt sie."));
+  };
+  AB.element=function(W,R){
+    var x=W.filter(function(x){ return !R.some(function(y){ return nah(x,y,1e-9); }); }), f=R.length-W.length+x.length;
+    return x.length?{b:null,s:"Prüf die "+D(z(x[0]))+" noch einmal: Sie steht in deiner Menge, erfüllt aber nicht alle Bedingungen."+(f>0?" Dafür fehlt "+(f>1?"noch etwas anderes.":"eine andere Zahl."):"")}:f>0?{b:null,s:(W.length?"Was da steht, stimmt alles. Es "+(f>1?"fehlen noch "+f+" Zahlen.":"fehlt noch eine Zahl."):"Die Menge ist nicht leer.")}:null;
+  };
+})(AB);
 function taskCard(sp,cx){
   var R=FMT[sp.fmt](sp), tipN=0, tries=0, solved=false;
   var card=h("article",{class:"task lv"+cx.lv});
@@ -21877,7 +22204,10 @@ function taskCard(sp,cx){
   var evB=btn(R.twoStep?"Musterlösung zeigen":"Auswerten",function(){ evaluate(); },"prim");
   if(cx.exam&&!cx.instant) evB.hidden=true;
   var acts=h("div",{class:"acts"},tipB,h("span",{class:"sp"}),evB);
-  right.append(acts,hints,fb);
+  var bildb=h("div",{});
+  /* sp.bild(V, roh): V sind die eingegebenen Zahlen, roh die Eingaben als Text */
+  function zeigBild(roh){ var r=null, V; if(sp.bild&&roh&&roh.length){ V=roh.map(zvZahl); try{ r=AB.el(sp.bild(V,roh)); }catch(e){ if(window.console) console.error(cx.kind,e); } } clr(bildb); if(r) bildb.append(r); return !!r; }
+  right.append(acts,hints,fb,bildb);
   card.append(post,solHost);
   var phase=0, lastRes=null, zvB=null;
   function evaluate(force){
@@ -21889,11 +22219,11 @@ function taskCard(sp,cx){
     var res; try{ res=R.check(); }catch(err){ if(!force) throw err; res={ok:false,frac:0,blank:true,msg:""}; }
     tries++; lastRes=res;
     if(zv&&!res.ok){ var R0=R; R=zvBack(sp,zv); var zm=zvMsg(sp,R0,R); R0.el.replaceWith(R.el); card.api.R=R;
-      if(!dt&&!tipN&&tips.length) tipB.click();
-      fb.hidden=false; fb.className="fb zv"; fb.innerHTML="<b class='v'>Noch nicht.</b> "+(dt?dt+" ":"")+(dt&&zm.indexOf("Eingaben")<0?"":zm)+" "+(tipN&&!dt?"Der Tipp hilft dir weiter. ":"")+"Du hast noch einen Versuch.";
+      var mb=zeigBild(zv.v); if(mb) dt=dtKurz(dt); if(!dt&&!tipN&&tips.length&&!mb) tipB.click();
+      fb.hidden=false; fb.className="fb zv"; fb.innerHTML="<b class='v'>Noch nicht.</b> "+(dt?dt+" ":"")+(dt&&(zm.indexOf("Eingaben")<0||/^(Eine der beiden|Nur eine Zahl)/.test(dt))?"":zm)+" "+(tipN&&!dt?"Der Tipp hilft dir weiter. ":"")+"Du hast noch einen Versuch.";
       evB.textContent="Noch einmal auswerten"; zvB=btn("Lösung zeigen",function(){ evaluate(true); },"ghost"); evB.before(zvB); tidy(card); return; }
     if(zvB) zvB.remove();
-    evB.disabled=true; tipB.disabled=true; if(spaet) spaet.auf();
+    evB.disabled=true; tipB.disabled=true; if(spaet) spaet.auf(); if(R.rows&&!res.blank&&(!res.ok||bildb.firstChild)) zeigBild(R.rows.map(function(o){ return o.inp.value; }));
     solved=res.ok;
     try{ if(!cx.exam&&typeof IK5!=="undefined") IK5.log(cx.kind||null,cx.uk||null,res.ok?(tipN||tries>1?.5:1):(res.frac||0)*.5,"hm",0,cx.ik||null); }catch(e){}
     try{ if(!cx.exam&&cx.kind&&typeof BAU!=="undefined") BAU.note(cx.kind,!!res.ok&&tries<2,!!cx.bau); }catch(e){}
@@ -22899,7 +23229,7 @@ G("zm.dezimal",1,"L","Bruch und Dezimalzahl",function(){
   var fs=[], seen={};
   while(fs.length<3){ var q=pick([2,4,5,8,10,20,25,40,50]), p=ri(1,q*2-1); if(p%q===0||gcd(p,q)!==1||seen[p+"/"+q]) continue; seen[p+"/"+q]=1; fs.push([p,q]); }
   var rev=Math.random()<.4;
-  return {fmt:"input",q:rev?"Schreib als Bruch. Der Bruch muss nicht gekürzt sein.":"Schreib als Dezimalzahl.",
+  return {bild:function(V,roh){ var i=AB.erste(V,this.fields); if(i<0||(rev&&!/\//.test(roh[i]))) return null; var F=fs[i]; return {b:null,s:rev?"Rechne nach: "+AB.D(AB.klar(roh[i]))+" ist "+AB.dez(V[i])+". Gesucht ist "+num(F[0]/F[1])+".":"Mach die Probe: Nenner mal Ergebnis muss den Zähler geben. "+F[1]+" · "+AB.D(pz(V[i]))+" ist "+num(F[1]*V[i])+", im Zähler steht "+F[0]+"."}; },fmt:"input",q:rev?"Schreib als Bruch. Der Bruch muss nicht gekürzt sein.":"Schreib als Dezimalzahl.",
     fields:fs.map(function(f){ return rev?{l:M(num(f[0]/f[1])+" ="),r:f[0]/f[1],tol:1e-9,show:M("{"+f[0]+"/"+f[1]+"}"),ex:f[0]+"/"+f[1],ph:"z. B. 3/8",w:""}
       :{l:M("{"+f[0]+"/"+f[1]+"} ="),r:f[0]/f[1],tol:1e-9,w:f[0]+" : "+f[1]+" = "+num(f[0]/f[1])+"."}; }),
     tips:rev?["Zähl die Nachkommastellen: Bei zwei Stellen ist der Nenner 100, bei drei Stellen 1000.","Danach kannst du kürzen, musst aber nicht."]
@@ -22913,7 +23243,7 @@ G("zm.dezimal",1,"L","Bruch und Dezimalzahl",function(){
 G("zm.per2bruch",1,"M","Periode in Bruch umwandeln",function(){
   var d=ri(1,8), two; do{ two=ri(12,97); }while(two%11===0);
   var g=gcd(two,99);
-  return {fmt:"input",q:"Schreib die periodische Dezimalzahl als Bruch. Der Bruch muss nicht gekürzt sein.",
+  return {bild:function(V,roh){ var i=AB.erste(V,this.fields); return i<0||!/\//.test(roh[i])?null:{b:null,s:"Rechne nach: "+AB.D(AB.klar(roh[i]))+" ist "+AB.dez(V[i])+". Gesucht ist "+AB.dez(this.fields[i].r)+"."}; },fmt:"input",q:"Schreib die periodische Dezimalzahl als Bruch. Der Bruch muss nicht gekürzt sein.",
     fields:[{l:M("0,"+per(d)+" ="),r:d/9,tol:1e-9,show:M("{"+d+"/9}"+(gcd(d,9)>1?" = {"+d/gcd(d,9)+"/"+9/gcd(d,9)+"}":"")),ex:d+"/9",ph:"z. B. 2/7",w:"Eine Periodenstelle, also Neuntel."},
       {l:M("0,"+per(two)+" ="),r:two/99,tol:1e-9,show:M("{"+two+"/99}"+(g>1?" = {"+two/g+"/"+99/g+"}":"")),ex:two+"/99",ph:"z. B. 2/7",w:"Zwei Periodenstellen, also Neunundneunzigstel."}],
     tips:["Nenn die Zahl "+M("x")+" und multipliziere mit 10, bei zwei Periodenstellen mit 100.","Zieh "+M("x")+" ab. Die Periode fällt weg."],
@@ -22927,7 +23257,7 @@ G("zm.zwischen",1,"M","Eine Zahl dazwischen finden",function(){
   do{ q2=pick([2,3,4,5,6,8,10]); p2=ri(1,q2-1); b=p2/q2; }while(Math.abs(a-b)<.04||Math.abs(a-b)>.35);
   var lo=a<b?[p,q]:[p2,q2], hi=a<b?[p2,q2]:[p,q], L=Math.min(a,b), H=Math.max(a,b), mid=(L+H)/2;
   var mn=lo[0]*hi[1]+hi[0]*lo[1], md=2*lo[1]*hi[1], gg=gcd(mn,md);
-  return {fmt:"input",lupe:[L,H,lo[0]+"/"+lo[1],hi[0]+"/"+hi[1]],q:"Gib eine rationale Zahl an, die zwischen "+M("{"+lo[0]+"/"+lo[1]+"}")+" und "+M("{"+hi[0]+"/"+hi[1]+"}")+" liegt. Bruch oder Dezimalzahl, beides zählt.",
+  return {bild:function(V,roh){ return AB.zwischen(V[0],L,H,lo[0]+"/"+lo[1],hi[0]+"/"+hi[1]); },fmt:"input",lupe:[L,H,lo[0]+"/"+lo[1],hi[0]+"/"+hi[1]],q:"Gib eine rationale Zahl an, die zwischen "+M("{"+lo[0]+"/"+lo[1]+"}")+" und "+M("{"+hi[0]+"/"+hi[1]+"}")+" liegt. Bruch oder Dezimalzahl, beides zählt.",
     fields:[{l:"Eine Zahl dazwischen",test:function(v){ return v>L+1e-12&&v<H-1e-12; },show:"zum Beispiel der Mittelwert "+M("{"+mn/gg+"/"+md/gg+"}"),ex:String(Math.round(mid*1e5)/1e5).replace(".",","),ph:"z. B. 3/7",w:"Es gibt unendlich viele passende Antworten."}],
     tips:["Wandle beide Brüche in Dezimalzahlen um.","Oder bring beide auf denselben Nenner. Wenn dazwischen kein Zähler frei ist, erweitere noch einmal mit 2."],
     sol:{viz:vLine(0,1,.25,.05),steps:[
@@ -23286,7 +23616,7 @@ G("te.wert",2,"L","Term auswerten",function(){
   var a=nz(-3,4), b=nz(-6,6), c=ri(-5,5), src=(a===1?"":a===-1?"-":a)+"x^2"+(b<0?" - ":" + ")+(Math.abs(b)===1?"":Math.abs(b))+"x"+(c?(c<0?" - ":" + ")+Math.abs(c):"");
   function f(x){ return a*x*x+b*x+c; }
   var xs=[0,nz(-4,-1),ri(1,4)], xn=xs[1];
-  return {fmt:"input",q:"Gegeben ist der Term "+M("T(x) = "+src)+". Berechne die Werte.",
+  return {bild:function(V,roh){ var i=AB.erste(V,this.fields); return i<0?null:AB.quadrat(V[i],a,b,c,xs[i]); },fmt:"input",q:"Gegeben ist der Term "+M("T(x) = "+src)+". Berechne die Werte.",
     fields:xs.map(function(x){ return {l:M("T("+x+") ="),r:f(x),w:M(a+" * "+(x<0?"("+x+")":x)+"^2 "+(b<0?"- ":"+ ")+Math.abs(b)+" * "+(x<0?"("+x+")":x)+(c?(c<0?" - ":" + ")+Math.abs(c):"")+" = "+f(x))+"."}; }),
     tips:["Ersetze jedes "+M("x")+" durch die Zahl. Negative Zahlen kommen in Klammern.","Erst quadrieren, dann multiplizieren, dann addieren. Das Quadrat einer negativen Zahl ist positiv."],
     sol:{steps:[{t:"Setze "+xn+" in Klammern ein.",m:M("T("+xn+") = "+a+" * ("+xn+")^2 "+(b<0?"- ":"+ ")+Math.abs(b)+" * ("+xn+")"+(c?(c<0?" - ":" + ")+Math.abs(c):""))},
@@ -23299,7 +23629,7 @@ G("te.zusammen",2,"L","Klammern auflösen",function(){
   if(K===0&&D===0) return GEN["te.zusammen"].make();
   var t="("+lin(a,b)+") - ("+lin(c,d)+")"+(s3>0?" + ":" - ")+"("+lin(e,f)+")";
   var open=lin(a,b)+" "+(lin(-c,-d).charAt(0)==="-"?"- "+lin(-c,-d).slice(1):"+ "+lin(-c,-d))+" "+(lin(s3*e,s3*f).charAt(0)==="-"?"- "+lin(s3*e,s3*f).slice(1):"+ "+lin(s3*e,s3*f));
-  return {fmt:"input",q:"Vereinfache so weit wie möglich.",
+  return {bild:function(V,roh){ var P=AB.lies(t,["x"]), Q=AB.lies(roh[0],["x"]), r=P&&Q&&AB.term(P,Q); if(r&&d&&TE.same(roh[0],lin(K,b+d+s3*f)).ok) r.s="Das Minus vor der zweiten Klammer gilt für alles, was darin steht, also auch für "+num(d)+". "+r.s; return r||null; },fmt:"input",q:"Vereinfache so weit wie möglich.",
     fields:[{l:M(t+" ="),kind:"term",r:lin(K,D),form:"sum",w:M("x")+"-Glieder: "+num(K)+". Zahlen: "+num(D)+"."}],
     tips:["Ein Minus vor der Klammer dreht jedes Vorzeichen in der Klammer um.","Zähl dann getrennt: die "+M("x")+"-Glieder und die Zahlen."],
     sol:{steps:[{t:"Klammern auflösen. Nach einem Minus wechseln alle Vorzeichen in der Klammer.",m:M(open)},
@@ -23319,7 +23649,7 @@ G("te.aus",2,"M","Ausmultiplizieren",function(){
     sol.viz=vArea(cols,rows);
     sol.steps[0].a=function(V){ V.cell(0,0,(A===1?"":A)+X2,"--dx"); V.cell(1,0,(b*c)+XI,"--right",.3); V.cell(0,1,(a*d)+XI,"--right",.6); V.cell(1,1,String(C),"--dy",.9); };
   }
-  return {fmt:"input",q:"Schreib als Summe ohne Klammern.",
+  return {bild:function(V,roh){ var P=AB.lies("("+lin(a,b)+")("+lin(c,d)+")",["x"]), Q=AB.lies(roh[0],["x"]), r=P&&Q&&AB.term(P,Q); if(!r) return null; if(B&&TE.same(roh[0],q(A,0,C)).ok){ var x="Klammer mal Klammer ergibt vier Teilprodukte. Die beiden gemischten fehlen bei dir."; if(pos) return AB.flaeche((a===1?"":a)+"x",b,(c===1?"":c)+"x",d,(A===1?"":A)+"x²",C,"fehlt","fehlt",x); r.s=x+" "+r.s; } return r; },fmt:"input",q:"Schreib als Summe ohne Klammern.",
     fields:[{l:M("("+lin(a,b)+")("+lin(c,d)+") ="),kind:"term",r:q(A,B,C),form:"sum",w:"Die mittleren Glieder: "+M(a*d+"x")+" und "+M(b*c+"x")+"."}],
     tips:["Vier Teilprodukte: erstes mal erstes, erstes mal zweites, zweites mal erstes, zweites mal zweites.","Nimm die Vorzeichen mit. Minus mal Minus gibt Plus."],sol:sol};
 });
@@ -23333,14 +23663,14 @@ G("te.binom",2,"M","Binomische Formeln",function(){
   } else { t="("+A+" + "+B+")("+A+" - "+B+")"; r=(a*a===1?"":a*a)+"x^2 - "+(b*b)+(two?"y^2":"");
     steps=[{t:"Summe mal Differenz derselben beiden Glieder: Die gemischten Produkte heben einander auf.",m:M("+"+a*b+"x"+y+" - "+a*b+"x"+y+" = 0")},
       {t:"Es bleibt die Differenz der Quadrate.",m:M(t+" = "+r)}]; }
-  return {fmt:"input",q:"Schreib als Summe ohne Klammern.",fields:[{l:M(t+" ="),kind:"term",r:r,vars:two?["x","y"]:["x"],form:"sum",w:""}],
+  return {bild:function(V,roh){ var al=two?["x","y"]:["x"], P=AB.lies(t,al), Q=AB.lies(roh[0],al), r=P&&Q&&AB.term(P,Q,two); if(!r) return null; var q=(a*a===1?"":a*a)+"x^2", u=b*b+(two?"y^2":""); if(typ<2&&(TE.same(roh[0],q+" + "+u,al).ok||TE.same(roh[0],q+" - "+u,al).ok)){ if(!typ&&TE.same(roh[0],q+" + "+u,al).ok) return AB.flaeche(AB.klar(A),AB.klar(B),AB.klar(A),AB.klar(B),AB.klar(q),AB.klar(u),"fehlt","fehlt",AB.klar("("+A+" + "+B+")^2 ist die Fläche eines Quadrats mit der Seite "+A+" + "+B)+". Deine beiden Teile sind die blauen Felder, die goldenen fehlen."); var bi="("+A+(typ?" - ":" + ")+B+")"; r.s=AB.klar(bi+"^2 heißt "+bi+" * "+bi)+". Dabei entstehen auch gemischte Produkte. "+r.s; } return r; },fmt:"input",q:"Schreib als Summe ohne Klammern.",fields:[{l:M(t+" ="),kind:"term",r:r,vars:two?["x","y"]:["x"],form:"sum",w:""}],
     tips:[M("(A + B)^2 = A^2 + 2AB + B^2")+", "+M("(A - B)^2 = A^2 - 2AB + B^2")+", "+M("(A + B)(A - B) = A^2 - B^2")+".","Hier ist "+M("A = "+A)+" und "+M("B = "+B)+"."],
     sol:{steps:steps,merk:"Quadrat einer Summe oder Differenz hat drei Glieder. Summe mal Differenz hat zwei."}};
 });
 G("te.heraus",2,"M","Herausheben",function(){
   var g=ri(2,6), a=ri(1,4), b=nz(-5,5); if(gcd(a,b)!==1) return GEN["te.heraus"].make();
   var gx=g+"x", full=(g*a)+"x^2"+(b<0?" - ":" + ")+Math.abs(g*b)+"x", inner=lin(a,b);
-  return {fmt:"input",q:"Heb den größten gemeinsamen Faktor heraus. Trag ein, was in der Klammer steht.",
+  return {bild:function(V,roh){ var P=AB.lies(full,["x"]), Q=AB.lies(roh[0],["x"]); return P&&Q&&AB.term(P,function(e){ return g*e.x*Q(e); },0,null,gx+" · Klammer")||null; },fmt:"input",q:"Heb den größten gemeinsamen Faktor heraus. Trag ein, was in der Klammer steht.",
     fields:[{l:M(full+" = "+gx+" * ( □ )"),kind:"term",r:inner,w:"Probe: "+M(gx+" * ("+inner+")")+" ausmultiplizieren."}],
     tips:["Dividiere jedes Glied durch "+M(gx)+".",M((g*a)+"x^2 : "+gx+" = "+(a===1?"":a)+"x")+"."],
     sol:{steps:[{t:"Beide Glieder enthalten den Faktor "+M(gx)+".",m:M((g*a)+"x^2 = "+gx+" * "+(a===1?"":a)+"x")+" &nbsp; und &nbsp; "+M(Math.abs(g*b)+"x = "+gx+" * "+Math.abs(b))},
@@ -23712,7 +24042,7 @@ T("px10",3,"X","pz.kette","Endpreis auf dem Prozentstreifen",SRC_O,function(){ r
 var PCT=[5,8,10,12,15,20,25,30,35,40,50,60,75];
 G("pz.faktor",3,"L","Prozentsatz und Faktor",function(){
   var a=pick(PCT), b=pick(PCT), c=pick([3,4,6,12,15,18,24,35,45]), up=Math.random()<.5, f=up?1+c/100:1-c/100;
-  return {fmt:"input",q:"Gib jeweils den Faktor oder den Prozentsatz an.",
+  return {bild:function(V,roh){ var i=AB.erste(V,this.fields); return i<0?null:i<2?AB.faktor(V[i],i?b:a,!i):{b:null,s:AB.nah(V[2],100*f)?"Das ist, was am Ende da ist: "+num(100*f)+" % vom alten Wert. Gefragt ist nur die Änderung.":"Nimm 100 €: Mit dem Faktor "+num(f)+" werden daraus "+AB.geld(100*f)+" €. Wie viel ist "+(up?"dazugekommen":"weggefallen")+"?"}; },fmt:"input",q:"Gib jeweils den Faktor oder den Prozentsatz an.",
     fields:[{l:"Ein Wert wird um "+a+" % erhöht. Faktor:",r:1+a/100,tol:1e-9,w:"100 % + "+a+" % = "+(100+a)+" %."},
       {l:"Ein Wert wird um "+b+" % vermindert. Faktor:",r:1-b/100,tol:1e-9,w:"100 % − "+b+" % = "+(100-b)+" %."},
       {l:"Der Faktor "+num(f)+" bedeutet eine "+(up?"Zunahme":"Abnahme")+" um",r:c,tol:1e-9,u:"%",w:(up?num(f)+" − 1 = ":"1 − "+num(f)+" = ")+num(c/100)+"."}],
@@ -23727,7 +24057,7 @@ G("pz.aendern",3,"L","Neuen Wert berechnen",function(){
   var rows=[];
   while(rows.length<3){ var g=pick([40,60,80,120,150,200,250,400,500,640,800,1200,2500]), p=pick([5,10,15,20,25,30,40,50]), up=Math.random()<.5, f=up?1+p/100:1-p/100, v=g*f;
     if(Math.abs(v*100-Math.round(v*100))>1e-6) continue; rows.push({g:g,p:p,up:up,f:f,v:Math.round(v*100)/100}); }
-  return {fmt:"input",q:"Berechne den neuen Wert.",
+  return {bild:function(V,roh){ var i=AB.erste(V,this.fields); return i<0?null:AB.neuwert(V[i],rows[i].g,rows[i].p,rows[i].up); },fmt:"input",q:"Berechne den neuen Wert.",
     fields:rows.map(function(r){ return {l:num(r.g)+" €, um "+r.p+" % "+(r.up?"erhöht":"gesenkt"),r:r.v,u:"€",w:num(r.g)+" · "+num(r.f)+"."}; }),
     tips:["Bestimme zuerst den Faktor: um "+rows[0].p+" % "+(rows[0].up?"erhöht":"gesenkt")+" heißt "+(rows[0].up?100+rows[0].p:100-rows[0].p)+" %.","Dann den alten Wert mit dem Faktor multiplizieren."],
     sol:{viz:vBars(Math.max(rows[0].g,rows[0].v)*1.25,2),steps:[
@@ -23742,7 +24072,7 @@ G("pz.grundwert",3,"M","Zurück zum Ausgangswert",function(){
   v=Math.round(v*100)/100;
   var ding=pick(["Ein Fahrrad","Ein Anzug","Ein Skateboard","Eine Jacke","Ein Monitor","Ein Zelt"]);
   var wrong=up?v*(1-p/100):v*(1+p/100);
-  return {fmt:"input",q:ding+" kostet nach einer "+(up?"Preiserhöhung":"Preisermäßigung")+" um "+p+" % nun "+num(v,2).replace(",00","")+" €.",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.grundwert(V[0],p,up,v); },fmt:"input",q:ding+" kostet nach einer "+(up?"Preiserhöhung":"Preisermäßigung")+" um "+p+" % nun "+num(v,2).replace(",00","")+" €.",
     fields:[{l:"Ursprünglicher Preis:",r:g,u:"€",w:num(v)+" : "+num(f)+"."}],
     tips:["Der alte Preis mal "+num(f)+" ergibt den neuen. Was ist die Umkehrung?","Der neue Preis entspricht "+(up?100+p:100-p)+" % des alten."],
     sol:{viz:vBars(Math.max(130,100+p+25),2),steps:[
@@ -23756,7 +24086,7 @@ G("pz.kette",3,"M","Zwei Änderungen hintereinander",function(){
   if(u1===u2&&Math.random()<.6) u2=!u1;
   var f1=u1?1+p1/100:1-p1/100, f2=u2?1+p2/100:1-p2/100, F=Math.round(f1*f2*1e6)/1e6, ch=Math.round((F-1)*1e4)/100;
   var w1=u1?"erhöht":"gesenkt", w2=u2?"erhöht":"gesenkt";
-  return {fmt:"input",q:"Ein Preis wird zuerst um "+p1+" % "+w1+" und danach um "+p2+" % "+w2+".",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.erste(V,this.fields)<0?null:AB.nah(V[1],(u1?p1:-p1)+(u2?p2:-p2))&&!AB.nah(V[1],ch)?{b:null,s:"Die Prozente darf man nicht zusammenzählen. Nimm 100 €: Nach der ersten Änderung sind es "+AB.z(100*f1)+" €, und die "+p2+" % beziehen sich jetzt auf diesen Betrag."}:AB.nah(V[0],F)?{b:null,s:"Der Faktor stimmt. Wie weit ist er von 1 entfernt?"}:null; },fmt:"input",q:"Ein Preis wird zuerst um "+p1+" % "+w1+" und danach um "+p2+" % "+w2+".",
     fields:[{l:"Mit welchem Faktor wird der Ausgangspreis insgesamt multipliziert?",r:F,tol:1e-6,w:num(f1)+" · "+num(f2)+"."},
       {l:"Gesamtänderung in Prozent (mit Minus, wenn der Preis sinkt):",r:ch,tol:.011,u:"%",w:"Faktor minus 1."}],
     tips:["Jede Änderung ist ein Faktor. Hintereinander ausgeführt werden die Faktoren multipliziert.","Die zweite Änderung bezieht sich auf den schon veränderten Preis."],
@@ -23783,7 +24113,7 @@ G("pz.term",3,"X","Term zur Preisänderung",function(){
 G("pz.mwst",3,"M","Netto und brutto",function(){
   var st=pick([20,10]), f=1+st/100, n=pick([15,25,40,60,85,120,150,250,400,650]), br=Math.round(n*f*100)/100;
   var n2=pick([30,50,75,90,110,200,350]);
-  return {fmt:"input",q:"Rechne mit "+st+" % Mehrwertsteuer.",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.nah(V[0],n)?null:AB.grundwert(V[0],st,true,br,"Nettopreis"); },fmt:"input",q:"Rechne mit "+st+" % Mehrwertsteuer.",
     fields:[{l:"Bruttopreis "+num(br)+" €. Nettopreis:",r:n,u:"€",w:num(br)+" : "+num(f)+"."},
       {l:"Darin enthaltene Steuer:",r:Math.round((br-n)*100)/100,u:"€",w:"Brutto minus netto."},
       {l:"Nettopreis "+num(n2)+" €. Bruttopreis:",r:Math.round(n2*f*100)/100,u:"€",w:num(n2)+" · "+num(f)+"."}],
@@ -23798,7 +24128,7 @@ G("pz.mwst",3,"M","Netto und brutto",function(){
 G("pz.anteil",3,"L","Anteile berechnen",function(){
   var g=pick([20,25,40,50,80,120,200,250,400]), p=pick([5,10,20,25,40,50,60,75]), w=g*p/100;
   var g2=pick([30,60,150,300,600,1500]), p2=pick([10,15,30,35,45,70]);
-  return {fmt:"input",q:"Berechne.",
+  return {bild:function(V,roh){ var i=AB.erste(V,this.fields); return i<0?null:{b:null,s:i?"Mach die Probe: "+AB.D(num(V[1]))+" sind "+AB.z(V[1]/g2*100,1)+" % von "+num(g2)+", verlangt sind "+p2+" %.":AB.nah(V[0],p/100)?"Das ist der Anteil als Dezimalzahl. In Prozent wird er noch mit 100 multipliziert.":"Mach die Probe: "+AB.D(num(V[0])+" %")+" von "+num(g)+" sind "+num(g*V[0]/100)+", es sollen "+num(w)+" sein."}; },fmt:"input",q:"Berechne.",
     fields:[{l:num(w)+" von "+num(g)+" sind",r:p,tol:1e-6,u:"%",w:num(w)+" : "+num(g)+" = "+num(p/100)+"."},
       {l:p2+" % von "+num(g2)+" sind",r:g2*p2/100,tol:1e-6,w:num(g2)+" · "+num(p2/100)+"."}],
     tips:["Anteil gleich Teil durch Ganzes. Als Dezimalzahl, dann mal 100.","Prozent von einer Menge: Menge mal Prozentsatz durch 100."],
@@ -24184,7 +24514,7 @@ G("fb.wert",4,"L","Funktionswerte berechnen",function(){
   if(k===.5){ x1*=2; x2*=2; xr*=2; }
   function f(x){ return k*x+d; }
   var src=lin(k,d);
-  return {fmt:"input",q:"Gegeben ist die Funktion "+M("f")+" mit "+M("f(x) = "+src)+". Ergänze die fehlenden Werte.",
+  return {bild:function(V,roh){ var i=AB.erste(V,this.fields), y=f(xr); return i!==2?null:{b:null,s:AB.nah(V[2],f(y))?"Du hast "+num(y)+" für x eingesetzt. "+num(y)+" ist aber schon der Funktionswert, gesucht ist das x dazu.":"Mach die Probe: f("+num(V[2])+") ist "+num(f(V[2]))+". Herauskommen soll "+num(y)+"."}; },fmt:"input",q:"Gegeben ist die Funktion "+M("f")+" mit "+M("f(x) = "+src)+". Ergänze die fehlenden Werte.",
     fields:[{l:M("f("+x1+") ="),r:f(x1),w:M(fk(k)+" * ("+x1+")"+(d<0?" - ":" + ")+Math.abs(d))+"."},{l:M("f("+x2+") ="),r:f(x2),w:M(fk(k)+" * "+x2+(d<0?" - ":" + ")+Math.abs(d))+"."},
       {l:M("f(x) = "+fk(f(xr)))+" gilt für "+M("x ="),r:xr,w:"Gleichung "+M(src+" = "+fk(f(xr)))+" lösen."}],
     tips:["Setz die Zahl an die Stelle von "+M("x")+". Negative Zahlen kommen in Klammern.","Beim letzten Feld ist der Funktionswert gegeben. Stell die Gleichung auf und löse sie."],
@@ -24199,7 +24529,7 @@ G("fb.ablesen",4,"L","Aus dem Graphen ablesen",function(){
   var pts=xs.map(function(x,i){ return [x,ys[i]]; }), ia=ri(0,4), ib; do{ ib=ri(0,4); }while(ib===ia);
   var mx=Math.max.apply(null,ys), mn=Math.min.apply(null,ys);
   function dr(P){ P.poly(pts,"--dx",3); }
-  return {fmt:"input",q:"Die Abbildung zeigt den Graphen einer Funktion "+M("f")+" für "+M("-4 <= x <= 4")+". Lies ab.",
+  return {bild:function(V,roh){ var i=AB.erste(V,this.fields); return i<0?null:i<2?AB.stelle(pts,i?xs[ib]:xs[ia],i?ys[ib]:ys[ia],V[i]):AB.hoehenlinie(pts,V[i],i===2?mx:mn,i===2); },fmt:"input",q:"Die Abbildung zeigt den Graphen einer Funktion "+M("f")+" für "+M("-4 <= x <= 4")+". Lies ab.",
     fig:gfig(560,420,[-5,5],[-3,5],"x","f(x)",1,1,dr), fx:[polyF(pts)],
     fields:[{l:M("f("+xs[ia]+") ="),r:ys[ia],w:"Über der Stelle "+num(xs[ia])+" liegt der Graph auf der Höhe "+num(ys[ia])+"."},{l:M("f("+xs[ib]+") ="),r:ys[ib],w:"Über der Stelle "+num(xs[ib])+" liegt der Graph auf der Höhe "+num(ys[ib])+"."},
       {l:"Größter Funktionswert im Bild:",r:mx,w:"Der höchste Punkt des Graphen."},{l:"Kleinster Funktionswert im Bild:",r:mn,w:"Der tiefste Punkt des Graphen."}],
@@ -24237,7 +24567,7 @@ G("fb.sprache",4,"M","Schreibweise lesen",function(){
 G("fb.nullstelle",4,"M","Nullstelle berechnen",function(){
   var x0=nz(-5,6), k=pick([-3,-2,-1,-.5,.5,2,3,4]), d=-k*x0;
   var src=lin(k,d), lo=Math.min(-2,x0-2), hi=Math.max(2,x0+2), yy=Math.max(4,Math.min(10,Math.abs(d)+2));
-  return {fmt:"input",q:"Bestimme die Nullstelle der Funktion "+M("f")+" mit "+M("f(x) = "+src)+".",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.nullst(k,d,V[0]); },fmt:"input",q:"Bestimme die Nullstelle der Funktion "+M("f")+" mit "+M("f(x) = "+src)+".",
     fields:[{l:"Nullstelle "+M("x ="),r:x0,w:"Probe: "+M("f("+x0+") = 0")+"."}],
     tips:["An der Nullstelle ist der Funktionswert 0. Setz den Funktionsterm gleich 0.",M(src+" = 0")+" nach "+M("x")+" auflösen."],
     sol:{viz:vPlane([lo,hi],[-yy,yy],{W:600,H:400,yl:"f(x)",sy:yy>6?2:1}),steps:[
@@ -24707,7 +25037,7 @@ G("lf.steigung",5,"L","Steigung ablesen",function(){
   var g, c; do{ g=lfLine(); c=lattice(g.k,g.d,-4,4,-4,4); }while(c.length<2);
   var dx=Math.abs(g.k*2%2)===1?2:1, dy=g.k*dx, fwd=Math.abs(g.d+dy)<=4, p0=fwd?[0,g.d]:[-dx,g.d-dy];
   function dr(P){ P.line(g.k,g.d,"--dx",3); }
-  return {fmt:"input",q:"Die Abbildung zeigt den Graphen einer linearen Funktion "+M("f")+" mit "+M("f(x) = k * x + d")+". Lies "+M("k")+" und "+M("d")+" ab.",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.abgelesen(V[0],V[1],g.k,g.d); },fmt:"input",q:"Die Abbildung zeigt den Graphen einer linearen Funktion "+M("f")+" mit "+M("f(x) = k * x + d")+". Lies "+M("k")+" und "+M("d")+" ab.",
     fig:gfig(520,420,[-5,5],[-5,5],"x","y",1,1,dr),
     fields:[{l:M("k ="),r:g.k,w:dx+" nach rechts, "+num(Math.abs(dy))+(dy>0?" hinauf.":" hinunter.")},{l:M("d ="),r:g.d,w:"Schnittpunkt mit der "+M("y")+"-Achse."}],
     tips:["Such zwei Gitterpunkte, durch die die Gerade genau geht.",M("d")+" steht auf der "+M("y")+"-Achse. Für "+M("k")+": nach rechts gehen und zählen, wie weit es hinauf oder hinunter geht."],
@@ -24722,7 +25052,7 @@ G("lf.kd",5,"L","k und d aus der Gleichung",function(){
   var forms=[function(k,d){ return {s:String(d)+(k<0?" - ":" + ")+(Math.abs(k)===1?"":fk(Math.abs(k)))+"x",k:k,d:d,w:"Die Reihenfolge ist vertauscht."}; },
     function(k,d){ return {s:lin(k,d),k:k,d:d,w:""}; }];
   var a=pick(forms)(k1,d1), b=Math.random()<.5?{s:"{x/"+n+"}"+(d2?(d2<0?" - ":" + ")+Math.abs(d2):""),k:1/n,d:d2,w:M("{x/"+n+"} = "+fk(1/n)+" * x")+"."}:forms[1](k2,d2);
-  return {fmt:"input",q:"Gib für jede lineare Funktion die Steigung "+M("k")+" und den Wert "+M("d")+" an.",
+  return {bild:function(V,roh){ for(var i=0;i<4;i+=2){ var o=i?b:a; if(AB.nah(V[i],o.d)&&AB.nah(V[i+1],o.k)&&!AB.nah(o.k,o.d)) return {b:null,s:"Die beiden Zahlen von "+(i?"g":"f")+" sind vertauscht. k ist die Zahl, die mit x multipliziert wird."}; } if(/\//.test(b.s)&&AB.nah(V[2],n)) return {b:null,s:"x durch "+n+" ist dasselbe wie x mal ein "+(n===2?"halb":n===4?"Viertel":"Fünftel")+". Diese Zahl ist k."}; return null; },fmt:"input",q:"Gib für jede lineare Funktion die Steigung "+M("k")+" und den Wert "+M("d")+" an.",
     fields:[{l:M("f(x) = "+a.s)+": &nbsp; "+M("k ="),r:a.k,tol:1e-9,w:a.w},{l:M("f(x) = "+a.s)+": &nbsp; "+M("d ="),r:a.d,tol:1e-9,w:""},
       {l:M("g(x) = "+b.s)+": &nbsp; "+M("k ="),r:b.k,tol:1e-9,w:b.w},{l:M("g(x) = "+b.s)+": &nbsp; "+M("d ="),r:b.d,tol:1e-9,w:b.d===0?"Es wird nichts addiert.":""}],
     tips:[M("k")+" ist der Faktor bei "+M("x")+", samt Vorzeichen.",M("d")+" ist die Zahl ohne "+M("x")+". Fehlt sie, ist "+M("d = 0")+"."],
@@ -24776,7 +25106,7 @@ G("lf.zweipunkte",5,"M","Gerade durch zwei Punkte",function(){
   var x1=ri(-5,2), dx=pick([1,2,4]), dy=nz(-6,6), y1=ri(-4,4), x2=x1+dx, y2=y1+dy, k=dy/dx, d=y1-k*x1;
   if(Math.abs(d)>9||Math.abs(y2)>7) return GEN["lf.zweipunkte"].make();
   var lo=Math.min(x1,0)-1, hi=Math.max(x2,0)+1, ylo=Math.min(y1,y2,d,0)-1, yhi=Math.max(y1,y2,d,0)+1;
-  return {fmt:"input",q:"Die Punkte "+M("A = ("+x1+" | "+y1+")")+" und "+M("B = ("+x2+" | "+y2+")")+" liegen auf dem Graphen einer linearen Funktion "+M("f")+" mit "+M("f(x) = k * x + d")+".",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.gerade(V[0],V[1],[[x1,y1,"A"],[x2,y2,"B"]]); },fmt:"input",q:"Die Punkte "+M("A = ("+x1+" | "+y1+")")+" und "+M("B = ("+x2+" | "+y2+")")+" liegen auf dem Graphen einer linearen Funktion "+M("f")+" mit "+M("f(x) = k * x + d")+".",
     fields:[{l:M("k ="),r:k,tol:1e-9,w:M("{"+y2+" - "+(y1<0?"("+y1+")":y1)+"/"+x2+" - "+(x1<0?"("+x1+")":x1)+"} = {"+dy+"/"+dx+"}")+"."},{l:M("d ="),r:d,tol:1e-9,w:"Punkt "+M("A")+" einsetzen."}],
     tips:[M("k = {y_2 - y_1/x_2 - x_1}")+". In Zähler und Nenner in derselben Reihenfolge abziehen.","Für "+M("d")+": "+M("k")+" und einen Punkt in "+M("y = k * x + d")+" einsetzen."],
     sol:{viz:vPlane([lo,hi],[ylo,yhi],{W:560,H:420}),steps:[
@@ -24787,7 +25117,7 @@ G("lf.zweipunkte",5,"M","Gerade durch zwei Punkte",function(){
 });
 G("lf.aenderung",5,"M","Änderung pro Schritt",function(){
   var k=pick([-4,-3,-2,-1.5,-.5,.5,1.5,2,3,5]), d=ri(-6,6), a=ri(2,6), a2=pick([2,4,5]), c2=nz(-5,5)*a2;
-  return {fmt:"input",q:"Rechne mit der Eigenschaft linearer Funktionen: Gleiche Schritte bei "+M("x")+" bewirken gleiche Änderungen bei "+M("f(x)")+".",
+  return {bild:function(V,roh){ var i=AB.erste(V,this.fields); return i<0?null:i?{b:null,s:"Mach die Probe: Mit "+AB.D("k = "+num(V[1]))+" ändert sich g bei "+a2+" Schritten um "+num(a2*V[1])+". Angegeben ist "+num(c2)+"."}:AB.stufen(k,d,a,V[0]); },fmt:"input",q:"Rechne mit der Eigenschaft linearer Funktionen: Gleiche Schritte bei "+M("x")+" bewirken gleiche Änderungen bei "+M("f(x)")+".",
     fields:[{l:"Für "+M("f(x) = "+lin(k,d))+" gilt "+M("f(x + "+a+") = f(x) +"),r:k*a,tol:1e-9,w:M(fk(k)+" * "+a)+". Bei einer Abnahme ist die Zahl negativ."},
       {l:"Für eine lineare Funktion "+M("g")+" gilt "+M("g(x + "+a2+") = g(x) "+(c2<0?"- "+(-c2):"+ "+c2))+". Steigung "+M("k ="),r:c2/a2,tol:1e-9,w:M("{"+c2+"/"+a2+"}")+"."}],
     tips:["Pro Schritt 1 ändert sich der Funktionswert um "+M("k")+". Bei einem Schritt der Länge "+M("a")+" um "+M("k * a")+".","Umgekehrt: Änderung des Funktionswerts geteilt durch die Schrittlänge ergibt "+M("k")+"."],
@@ -24798,7 +25128,7 @@ G("lf.aenderung",5,"M","Änderung pro Schritt",function(){
 G("lf.nullstelle",5,"M","Nullstelle und Achsenabschnitt",function(){
   var x0=nz(-6,6), k=pick([-2,-1,-.5,.5,2,3,.25,-.25]), d=-k*x0, src=lin(k,d);
   var lo=Math.min(-2,x0-2), hi=Math.max(2,x0+2), yy=Math.max(3,Math.min(9,Math.abs(d)+2));
-  return {fmt:"input",q:"Gegeben ist die Funktion "+M("f")+" mit "+M("f(x) = "+src)+".",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.nah(V[1],x0)?AB.nah(V[0],d)?null:{b:null,s:"Die Nullstelle stimmt. Auf der senkrechten Achse ist x = 0: Setz 0 in den Funktionsterm ein."}:AB.nullst(k,d,V[1]); },fmt:"input",q:"Gegeben ist die Funktion "+M("f")+" mit "+M("f(x) = "+src)+".",
     fields:[{l:"Schnittpunkt mit der "+M("y")+"-Achse: "+M("(0 | □)"),r:d,tol:1e-9,w:M("f(0) = d")+"."},{l:"Nullstelle: "+M("x ="),r:x0,tol:1e-9,w:"Probe: "+M("f("+x0+") = 0")+"."}],
     tips:["Auf der "+M("y")+"-Achse ist "+M("x = 0")+".","Für die Nullstelle den Funktionsterm gleich 0 setzen."],
     sol:{viz:vPlane([lo,hi],[-yy,yy],{W:600,H:400,sy:yy>6?2:1}),steps:[
@@ -24815,7 +25145,7 @@ G("lf.modell",5,"M","Lineares Modell aufstellen",function(){
   var d=pick(c.ds), k=pick(c.ks), n=pick(c.ns), v=Math.round((k*n+d)*100)/100;
   if(v<=0) return GEN["lf.modell"].make();
   var ymax=Math.max(d,v)*1.25, xmax=n*1.4, sy=ymax>150?50:ymax>60?20:ymax>24?10:5, sx=n>10?5:n>4?2:1;
-  return {fmt:"input",q:c.q(d,k,n,v),
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.gerade(V[0],V[1],[[0,d,"Start","den Startwert","dem Startwert"],[n,v,"("+n+" | "+num(v)+")","den zweiten Wert","dem zweiten Wert"]]); },fmt:"input",q:c.q(d,k,n,v),
     fields:[{l:M("k ="),r:k,tol:1e-6,u:c.uk,w:c.dk+"."},{l:M("d ="),r:d,tol:1e-6,u:c.ud,w:c.dd+"."}],
     tips:[M("d")+" ist der Wert zu Beginn, also an der Stelle 0.",M("k")+" ist die Änderung geteilt durch die Anzahl der Schritte. Nimmt die Größe ab, ist "+M("k")+" negativ."],
     sol:{viz:vPlane([0,Math.ceil(xmax/sx)*sx],[0,Math.ceil(ymax/sy)*sy],{W:600,H:400,xl:c.xl,yl:c.yl,sx:sx,sy:sy}),steps:[
@@ -25962,7 +26292,7 @@ G("mg.aufz",6,"L","Aufzählend anschreiben",function(){
   var ds=[randD(),randD({g:["Z"]}),randD({g:["Ng","Nu","P"],wide:true})], names=["A","B","C"];
   if(Math.random()<.4) ds[2]={g:"N",ex:EXF.teilt(pick([12,16,18,20,24,30]))};
   var fs=ds.map(function(d,i){ return aufzField(d,names[i]); });
-  return {fmt:"input",q:"Gib die Mengen in aufzählender Darstellung an. Trenne die Elemente mit Strichpunkt.",fields:fs,
+  return {bild:function(V,roh){ for(var i=0;i<fs.length;i++){ var W=parseMenge(roh[i]), r=W&&AB.element(W,fs[i].r); if(r) return r; } return null; },fmt:"input",q:"Gib die Mengen in aufzählender Darstellung an. Trenne die Elemente mit Strichpunkt.",fields:fs,
     tips:["Bei ≤ gehört die Grenze dazu, bei &lt; nicht.",M("ℕ_g")+" und "+M("ℕ_u")+" sind die geraden und ungeraden natürlichen Zahlen. Die 0 ist gerade."],
     sol:{viz:vIv(-8,20,2,1),merk:"Erst die Grundmenge, dann die Grenzen prüfen.",steps:ds.map(function(d,i){ var L=dEl(d);
       return {t:"Menge "+names[i]+".",m:dM(d,names[i])+" &nbsp; = &nbsp; "+mM(L),a:function(V){ V.reset(); V.dots(L.filter(function(x){ return x>=-8&&x<=20; }),["--dx","--dy","--rise"][i]); }}; })}};
@@ -26416,7 +26746,7 @@ T("ix9",7,"X","iv.element","Was im Intervall liegt",SRC_O,function(){ var I=IV(-
 /* ══════════ Generatoren ══════════ */
 G("iv.lesen",7,"L","Intervalle ablesen",function(){
   var L=[randIv(),randIv(),randIv({inf:true})], names=["A","B","C"];
-  return {fmt:"input",q:"Gib die dargestellten Intervalle in Intervallschreibweise an.",fig:function(){ return ivRows(L.map(function(o,i){ return {lab:names[i],o:o}; }),-6,9); },
+  return {bild:function(V,roh){ for(var i=0;i<3;i++){ var W=parseIv(roh[i]), S=L[i], r=W&&AB.intervall(W,S,{reihen:[[S,"im Bild","geg"]],satz:function(t,w){ var n=num(t); return t===S.a||t===S.b?"Bei "+n+" ist der Punkt im Bild "+(w?"leer, die Zahl gehört also nicht dazu. Deine Klammer nimmt sie mit.":"voll, die Zahl gehört also dazu. Deine Klammer lässt sie weg."):"Nimm die "+n+": Im Bild liegt sie "+(w?"nicht auf dem Strich, in deinem Intervall aber schon.":"auf dem Strich, in deinem Intervall fehlt sie."); }}); if(r) return r; } return null; },fmt:"input",q:"Gib die dargestellten Intervalle in Intervallschreibweise an.",fig:function(){ return ivRows(L.map(function(o,i){ return {lab:names[i],o:o}; }),-6,9); },
     fields:L.map(function(o,i){ return {l:M(names[i]+" ="),kind:"iv",r:o,w:ivWorte(o)+"."}; }),tips:IV_TIP,
     sol:{viz:vIv(-6,9,1),merk:"Voller Punkt: eckig. Leerer Punkt: rund. Pfeil: ∞ mit runder Klammer.",steps:L.map(function(o,i){ return {t:names[i]+".",m:M(names[i]+" = "+ivTxt(o)),a:function(V){ V.reset(); ivSol(o)(V); }}; })}};
 });
@@ -26491,7 +26821,7 @@ GV("iv.schreib","2aus5",function(){ var P=samePool(); return {fmt:"mc",pick:2,q:
   sol:{viz:vIv(-7,11,1),merk:"Runde und umgedrehte eckige Klammer bedeuten dasselbe.",steps:[{t:"Das Intervall.",a:ivSol(P.o)},{t:"Gleichwertig.",m:ivM(P.o)+" = "+ivMU(P.o)+" = "+ivMenge(P.o)}]}}; });
 G("iv.text",7,"L","Vom Satz zum Intervall",function(){
   var L=[randIv({inf:true}),randIv(),randIv({inf:true})];
-  return {fmt:"input",q:"Schreib die beschriebenen Mengen reeller Zahlen als Intervall.",fields:L.map(function(o){ return {l:ivWorte(o),kind:"iv",r:o,w:ivSchr(o)+"."}; }),
+  return {bild:function(V,roh){ for(var i=0;i<3;i++){ var W=parseIv(roh[i]), S=L[i], r=W&&AB.intervall(W,S,{satz:function(t,w){ return "Nimm die "+num(t)+": Sie gehört "+(w?"nicht zu den beschriebenen Zahlen, liegt aber in deinem Intervall.":"zu den beschriebenen Zahlen, in deinem Intervall fehlt sie."); }}); if(r) return r; } return null; },fmt:"input",q:"Schreib die beschriebenen Mengen reeller Zahlen als Intervall.",fields:L.map(function(o){ return {l:ivWorte(o),kind:"iv",r:o,w:ivSchr(o)+"."}; }),
     tips:["„mindestens“, „höchstens“, „ab“, „bis einschließlich“: Grenze dabei.","„größer als“, „kleiner als“: Grenze nicht dabei. Ohne Grenze steht ∞."],
     sol:{viz:vIv(-7,11,1),merk:"Mindestens, höchstens: eckig. Größer als, kleiner als: rund.",steps:L.map(function(o){ return {t:"",m:ivM(o),a:function(V){ V.reset(); ivSol(o)(V); }}; })}};
 });
@@ -26535,7 +26865,7 @@ function rundField(){
 G("iv.runden",7,"M","Rundungsintervalle",function(){
   var fs=[rundField(),rundField()], m=ri(5,40), e=pick([.1,.2,.5,1]);
   fs.push({l:M("y = "+m+" ± "+num(e)),kind:"iv",dec:1,r:IV(m-e,m+e,false,false),w:"Fehlerschranken: beide Ränder dabei."});
-  return {fmt:"input",q:"Gib jeweils das Intervall an, in dem der ursprüngliche Wert lag. Bei gerundeten Werten gehört die untere Grenze dazu, die obere nicht.",fields:fs,
+  return {bild:function(V,roh){ for(var i=0;i<3;i++){ var W=parseIv(roh[i]), S=fs[i].r, r=W&&AB.intervall(W,S,{mitte:[(S.a+S.b)/2,num((S.a+S.b)/2)],satz:function(t,w){ var e=S.b-S.a, st=e>.5?0:e>.05?1:2, q=(S.a+S.b)/2; if(i===2) return num(t)+" ist von "+num(q)+" um "+num(Math.abs(t-q))+" entfernt. "+(w?"Erlaubt ist höchstens "+num(e/2)+".":"Das ist noch erlaubt, in deinem Intervall fehlt die Zahl aber."); return num(t)+" wird auf "+num(Math.floor(t/e+.5+1e-9)*e,st)+" gerundet, "+(w?"liegt aber in deinem Intervall.":"fehlt aber in deinem Intervall."); }}); if(r) return r; } return null; },fmt:"input",q:"Gib jeweils das Intervall an, in dem der ursprüngliche Wert lag. Bei gerundeten Werten gehört die untere Grenze dazu, die obere nicht.",fields:fs,
     tips:["Auf Zehntel gerundet heißt: höchstens 0,05 daneben. Auf Hundertstel: höchstens 0,005.","Eine angeschriebene Null am Ende zählt als Stelle."],
     sol:{merk:"Jede gerundete Zahl ist in Wahrheit ein Intervall.",steps:fs.map(function(f){ return {t:"",m:f.l+" &nbsp;⇒&nbsp; "+ivM(f.r)}; })}};
 });
@@ -26589,7 +26919,7 @@ G("iv.schnitt",7,"M","Schneiden und vereinigen",function(){
   var lo=Math.min(A.a,B.a), hi=Math.max(A.b,B.b), U=IV(lo,hi,A.a<B.a?A.ao:A.a>B.a?B.ao:(A.ao&&B.ao),A.b>B.b?A.bo:A.b<B.b?B.bo:(A.bo&&B.bo));
   var fs=[{l:M(ivTxt(A)+" ∩ "+ivTxt(B)+" ="),kind:"iv",r:C,w:"Nur, was in beiden liegt."}];
   if(Math.max(A.a,B.a)<=Math.min(A.b,B.b)) fs.push({l:M(ivTxt(A)+" ∪ "+ivTxt(B)+" ="),kind:"iv",r:U,w:"Was in mindestens einem liegt. Die Intervalle überlappen, also bleibt keine Lücke."});
-  return {fmt:"input",q:"Gib das Ergebnis als Intervall an.",fields:fs,tips:["Zeichne beide Intervalle übereinander.","Beim Durchschnitt gehört eine Grenze nur dazu, wenn sie in beiden Intervallen liegt."],
+  return {bild:function(V,roh){ for(var i=0;i<fs.length;i++){ var W=parseIv(roh[i]), S=fs[i].r, r=W&&AB.intervall(W,S,{reihen:[[A,"erstes Intervall","geg"],[B,"zweites Intervall","geg2"]],satz:function(t,w){ var g=function(o){ return (t>o.a||(t===o.a&&!o.ao))&&(t<o.b||(t===o.b&&!o.bo)); }, n=(g(A)?1:0)+(g(B)?1:0), x="Die "+num(t); return i?(w?x+" liegt in keinem der beiden Intervalle, in deinem aber schon.":x+" liegt "+(n>1?"in beiden Intervallen":"in einem der beiden Intervalle, das genügt für ∪")+". In deinem fehlt sie."):(w?x+" liegt in deinem Intervall, aber "+(n?"nur in einem der beiden gegebenen. Für ∩ muss sie in beiden liegen.":"in keinem der beiden gegebenen."):x+" liegt in beiden Intervallen, in deinem fehlt sie."); }}); if(r) return r; } return null; },fmt:"input",q:"Gib das Ergebnis als Intervall an.",fields:fs,tips:["Zeichne beide Intervalle übereinander.","Beim Durchschnitt gehört eine Grenze nur dazu, wenn sie in beiden Intervallen liegt."],
     sol:{viz:vIv(-6,12,1),merk:"Durchschnitt: in beiden. Vereinigung: in mindestens einem.",steps:[{t:"Beide Intervalle.",a:function(V){ V.band(A,"--dx",0,-50); V.band(B,"--dy",.3,-25); }},{t:"Der Durchschnitt.",m:ivM(C),a:function(V){ V.band(C,"--rise",0,0); }}]}};
 });
 
@@ -26899,7 +27229,7 @@ G("vn.ablesen",8,"L","Mengen ablesen",function(){
   var n=pick([8,10,12]), Om=rangeInt(1,n), A=uniq(sample(Om,ri(3,5))), B, g=0;
   do{ B=uniq(sample(Om,ri(3,5))); g++; }while((lageOf(A,B).t!=="ov")&&g<200);
   var ex=sample(["A ∩ B","A ∪ B","A \\ B","B \\ A","A'","(A ∪ B)'","A' ∩ B","(A ∩ B)'"],3);
-  return {fmt:"input",q:"Es ist "+MS("Ω = {1; 2; …; "+n+"}")+", "+MS("A = "+mTxt(A))+" und "+MS("B = "+mTxt(B))+". Gib die Mengen aufzählend an.",
+  return {bild:function(V,roh){ for(var i=0;i<ex.length;i++){ var W=parseMenge(roh[i]), r=W&&AB.mengen(W,this.fields[i].r,A,B,SR(ex[i])); if(r) return r; } return null; },fmt:"input",q:"Es ist "+MS("Ω = {1; 2; …; "+n+"}")+", "+MS("A = "+mTxt(A))+" und "+MS("B = "+mTxt(B))+". Gib die Mengen aufzählend an.",
     fields:ex.map(function(e){ var a=sParse(e), L=Om.filter(function(v){ return sEval(a,(A.indexOf(v)>=0?"1":"0")+(B.indexOf(v)>=0?"1":"0"),VN2); });
       return {l:SR(e)+" =",kind:"menge",r:L,w:"Feld für Feld abgelesen."}; }),
     tips:["Sortiere zuerst alle Zahlen aus Ω in ein Venn-Diagramm.","Das Komplement bezieht sich auf Ω."],
@@ -26938,7 +27268,7 @@ G("vn.add",8,"L","Additionssatz",function(){
   var c=pick(ADD_CTX), both=ri(3,12), oa=ri(4,20), ob=ri(4,20), none=ri(2,10), tot=both+oa+ob+none, A=both+oa, B=both+ob, U=both+oa+ob;
   var fs=[{l:"Wie viele "+c.v+" mindestens eines? "+M("|"+c.A+" ∪ "+c.B+"| ="),r:U,w:tot+" − "+none+"."},{l:"Wie viele "+c.v+" beides? "+M("|"+c.A+" ∩ "+c.B+"| ="),r:both,w:A+" + "+B+" − "+U+"."},
     {l:"Wie viele "+c.v+" nur "+c.a+"?",r:oa,w:A+" − "+both+"."}];
-  return {fmt:"input",q:"Von "+tot+" "+c.whoD+" "+c.v+" "+A+" "+c.a+" ("+M(c.A)+") und "+B+" "+c.b+" ("+M(c.B)+"). "+none+" "+c.v+" keines von beiden.",fields:fs,
+  return {bild:function(V,roh){ var i=AB.erste(V,this.fields), o={a:c.A,b:c.B}; if(i<0) return null; if(i===0) return AB.nah(V[0],A+B)?AB.kreise("11","2×",A+" + "+B+" ist zu viel: Wer beides "+({spielen:"spielt",nutzen:"nutzt",haben:"hat"}[c.v]||"wählt")+", ist dabei doppelt gezählt.",{a:c.A,b:c.B,mitte:1,f:"ziel"}):AB.nah(V[0],tot)?AB.kreise("00",none,"In den "+tot+" stecken auch die "+none+", auf die keines von beiden zutrifft.",o):{b:null,s:"Mach die Probe: Mit den "+none+", auf die keines von beiden zutrifft, wären das "+num(V[0]+none)+". Insgesamt sind es aber "+tot+"."}; if(i===1) return {b:null,s:"Mach die Probe: "+A+" + "+B+" − "+AB.D(num(V[1]))+" + "+none+" = "+num(A+B-V[1]+none)+". Insgesamt sind es aber "+tot+"."}; return AB.nah(V[2],A)?AB.kreise("11","✗","In den "+A+" sind auch die dabei, auf die beides zutrifft. Die gehören hier weg.",{a:c.A,b:c.B,mitte:1,f:"ziel"}):AB.nah(V[2],ob)?{b:null,s:"Das ist die andere Seite: nur "+c.b+"."}:{b:null,s:"Mach die Probe: Mit den "+both+", auf die beides zutrifft, wären das "+num(V[2]+both)+". Bei "+c.A+" sind es aber "+A+"."}; },fmt:"input",q:"Von "+tot+" "+c.whoD+" "+c.v+" "+A+" "+c.a+" ("+M(c.A)+") und "+B+" "+c.b+" ("+M(c.B)+"). "+none+" "+c.v+" keines von beiden.",fields:fs,
     tips:["Zuerst die Grundmenge minus „keines“.","Die Summe der beiden Mengen ist zu groß, weil die Mitte doppelt gezählt wird."],
     sol:{viz:vVenn(2,[c.A,c.B]),merk:"|A ∪ B| = |A| + |B| − |A ∩ B|.",steps:[{t:"Außen "+none+", in den Kreisen "+U+".",a:function(V){ V.put("00",String(none),"--ink-2"); }},
       {t:"Doppelt gezählt.",m:M(A+" + "+B+" - "+U+" = "+both),a:function(V){ V.put("11",String(both),"--rise"); }},{t:"Die Sicheln.",a:function(V){ V.put("10",String(oa),"--dx"); V.put("01",String(ob),"--dy"); }}]}};
@@ -27751,7 +28081,7 @@ function qwert(){ var a=pick([-3,-2,-1,-.5,.5,1,2,3]), c=ri(-6,6), xs=sample([-3
   return {a:a,c:c,xs:xs,f:qf(a,0,c)}; }
 G("qf.wert",9,"L","Funktionswerte berechnen",function(){
   var w=qwert(), nm=qName();
-  return {fmt:"input",q:"Gegeben ist die Funktion "+M(nm)+" mit "+M(nm+"(x) = "+qterm(w.a,0,w.c))+". Berechne die Funktionswerte.",
+  return {bild:function(V,roh){ var i=AB.erste(V,this.fields); return i<0?null:AB.quadrat(V[i],w.a,0,w.c,w.xs[i]); },fmt:"input",q:"Gegeben ist die Funktion "+M(nm)+" mit "+M(nm+"(x) = "+qterm(w.a,0,w.c))+". Berechne die Funktionswerte.",
     fields:w.xs.map(function(x){ return {l:M(nm+"("+fk(x)+") ="),r:w.f(x),tol:1e-9,w:M(fk(w.a)+" * "+pz(x)+"^2 "+(w.c<0?"- ":"+ ")+fk(Math.abs(w.c)))+" = "+M(fk(w.a*x*x)+(w.c<0?" - ":" + ")+fk(Math.abs(w.c)))+"."}; }),
     tips:["Zuerst quadrieren, dann mit "+M("a")+" multiplizieren, zuletzt "+M("c")+" dazurechnen.","Negative Zahlen in Klammern: "+M("(-2)^2 = 4")+"."],
     sol:{merk:"Hochzahl vor Punkt vor Strich. Gegenzahlen haben bei "+M("b = 0")+" denselben Funktionswert.",steps:["Für "+M("x")+" die Zahl in Klammern einsetzen.","Zuerst quadrieren, dann multiplizieren, dann addieren.","Die Rechnungen stehen oben unter den Eingabefeldern."]}};
@@ -27810,7 +28140,7 @@ function qstep(a){ return Math.abs(a)===.5?2:1; }
 G("qf.graph",9,"M","a und c aus dem Graphen",function(){
   var p=qgraphPar(), n=qstep(p.a), yr=p.a>0?[p.c-1,p.c+5]:[p.c-5,p.c+1];
   function dr(P){ P.fn(qf(p.a,0,p.c),"--dx",3); }
-  return {fmt:"input",q:"Die Abbildung zeigt den Graphen einer Funktion "+M("f")+" mit "+M("f(x) = a * x^2 + c")+". Lies "+M("a")+" und "+M("c")+" ab.",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.parabel(V[0],V[1],p.a,p.c); },fmt:"input",q:"Die Abbildung zeigt den Graphen einer Funktion "+M("f")+" mit "+M("f(x) = a * x^2 + c")+". Lies "+M("a")+" und "+M("c")+" ab.",
     fig:gfig(480,440,[-4,4],yr,"x","y",1,1,dr),
     fields:[{l:M("a ="),r:p.a,tol:1e-9,w:"Vom Scheitel "+n+" zur Seite: "+fk(n*n*p.a).replace("-","−")+"."},{l:M("c ="),r:p.c,tol:1e-9,w:"Scheitel bei "+M("(0 | "+fk(p.c)+")")+"."}],
     tips:[M("c")+" ist die Höhe des Scheitels.","Geh vom Scheitel zur Seite, bis du auf einem Gitterpunkt des Graphen landest. Bei "+M("n")+" Schritten ist die Änderung "+M("n^2 * a")+"."],
@@ -27964,14 +28294,14 @@ GV("qg.begriff","luecke",function(){ var c=pick(QBEG);
 
 G("qg.rein",10,"M","a·x² + c = 0 lösen",function(){
   var kinds=shuffle(["zwei","zwei",pick(["keine","eine"])]), E=kinds.map(qRein);
-  return {fmt:"input",q:"Löse die Gleichungen über "+M("ℝ")+". "+LSET,fields:E.map(function(e){ return LfL(M(reinTxt(e)),e.L,M("x^2 = "+fk(-e.c/e.a))+"."); }),
+  return {bild:function(V,roh){ for(var i=0;i<E.length;i++){ var W=parseMenge(roh[i],true); if(W&&!mEq(W,E[i].L)){ var r=AB.menge(W,E[i].L,function(x){ return E[i].a*x*x+E[i].c; }); r.s=(E.length>1?"Zur "+(i+1)+". Gleichung: ":"")+r.s; return r; } } return null; },fmt:"input",q:"Löse die Gleichungen über "+M("ℝ")+". "+LSET,fields:E.map(function(e){ return LfL(M(reinTxt(e)),e.L,M("x^2 = "+fk(-e.c/e.a))+"."); }),
     tips:["Forme um zu "+M("x^2 = q")+".","Positives "+M("q")+": zwei Gegenzahlen. "+M("q = 0")+": nur 0. Negatives "+M("q")+": "+M("L = \\{ \\}")+"."],
     sol:{merk:M("x^2 = q")+": zwei, eine oder keine Lösung je nach Vorzeichen von "+M("q")+".",steps:E.map(function(e){ return {t:M(qterm(e.a,0,e.c)+" = 0"),m:reinWeg(e)}; })}};
 });
 
 G("qg.gemischt",10,"M","a·x² + b·x = 0 lösen",function(){
   var E=[qGem(),qGem()];
-  return {fmt:"input",q:"Löse die Gleichungen über "+M("ℝ")+". "+LSET,fields:E.map(function(e){ return LfL(M(gemTxt(e)),e.L,M("x * ("+qterm(0,e.a,e.b)+") = 0")+", jeder Faktor 0."); }),
+  return {bild:function(V,roh){ for(var i=0;i<E.length;i++){ var W=parseMenge(roh[i],true); if(W&&!mEq(W,E[i].L)){ var r=AB.menge(W,E[i].L,function(x){ return E[i].a*x*x+E[i].b*x; }); r.s=(E.length>1?"Zur "+(i+1)+". Gleichung: ":"")+r.s; return r; } } return null; },fmt:"input",q:"Löse die Gleichungen über "+M("ℝ")+". "+LSET,fields:E.map(function(e){ return LfL(M(gemTxt(e)),e.L,M("x * ("+qterm(0,e.a,e.b)+") = 0")+", jeder Faktor 0."); }),
     tips:["Alles auf eine Seite, dann "+M("x")+" herausheben.","Nicht durch "+M("x")+" dividieren: 0 ist immer eine Lösung."],
     sol:{merk:"Herausheben, jeden Faktor 0 setzen.",steps:E.map(function(e){ return {t:M(qterm(e.a,e.b,0)+" = 0"),m:M("x * ("+qterm(0,e.a,e.b)+") = 0")+" &nbsp; "+qL(e.L)}; })}};
 });
@@ -28080,7 +28410,7 @@ GV("qg.fehler","offen",function(){ var c=pick(QFO)();
 /* -- Gleichung aufstellen -- */
 G("qg.aufstellen",10,"M","Gleichung zur Lösung",function(){
   var r=ri(2,9), s=nz(-9,9), q=pick([1,2,3,4]), k=pick([2,3,4,5]);
-  return {fmt:"input",q:"Bestimme den fehlenden Parameter so, dass die Gleichung genau die angegebenen Lösungen hat.",
+  return {bild:function(V,roh){ var i=AB.erste(V,this.fields); if(i<0) return null; var x=[r,s,q][i], y=[r*r+V[0],s*s+V[1]*s,V[2]*q*q-k*q*q][i]; return {b:null,s:"Mach die Probe mit der Lösung "+num(x)+": Mit "+AB.D(["c","b","a"][i]+" = "+num(V[i]))+" ergibt die linke Seite "+num(y)+". Bei einer Lösung muss 0 herauskommen."}; },fmt:"input",q:"Bestimme den fehlenden Parameter so, dass die Gleichung genau die angegebenen Lösungen hat.",
     fields:[{l:M("x^2 + c = 0")+" mit den Lösungen "+(-r)+" und "+r+": &nbsp; "+M("c ="),r:-r*r,w:M(r+"^2 + c = 0")+"."},
       {l:M("x^2 + b * x = 0")+" mit den Lösungen 0 und "+fk(s).replace("-","−")+": &nbsp; "+M("b ="),r:-s,w:M("x * (x "+(s<0?"+ ":"- ")+Math.abs(s)+")")+"."},
       {l:M("a * x^2 - "+(k*q*q)+" = 0")+" mit den Lösungen "+(-q)+" und "+q+": &nbsp; "+M("a ="),r:k,w:M("a * "+(q*q)+" = "+(k*q*q))+"."}],
@@ -28170,28 +28500,28 @@ G("tr.def",11,"L","Sinus, Cosinus, Tangens im Dreieck",function(){
 });
 G("tr.wert",11,"L","Werte mit dem Taschenrechner",function(){
   var as=sample([12,25,38,47,53,64,71,82],3), fs=[["sin",sinD],["cos",cosD],["tan",tanD]];
-  return {fmt:"input",q:"Berechne mit dem Taschenrechner (Modus DEG) und runde auf drei Nachkommastellen.",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.tasten(V,as); },fmt:"input",q:"Berechne mit dem Taschenrechner (Modus DEG) und runde auf drei Nachkommastellen.",
     fields:as.map(function(a,i){ var f=fs[i]; return {l:M(f[0]+" "+a+"° ="),r:Math.round(f[1](a)*1000)/1000,tol:.0015,w:M(f[0]+" "+a+"° ≈ "+num(Math.round(f[1](a)*1000)/1000,3))}; }),
     tips:["Achte auf den Winkelmodus: DEG, nicht RAD.","Sinus und Cosinus liegen zwischen 0 und 1, solange der Winkel spitz ist."],
     sol:{merk:"Im Winkelmodus DEG rechnet der Taschenrechner mit Grad.",steps:["Taste sin, cos oder tan, dann den Winkel eingeben.","Auf drei Nachkommastellen runden."]}};
 });
 G("tr.seite",11,"L","Fehlende Seite berechnen",function(){
   var al=ri(22,68), c=ri(6,15), k=pick(["a","b"]), v=k==="a"?c*sinD(al):c*cosD(al);
-  return {fmt:"input",q:"Im rechtwinkligen Dreieck (rechter Winkel bei C) ist "+M("c = "+c+" cm")+" und "+M("α = "+al+"°")+". Berechne "+M(k)+" auf zwei Nachkommastellen.",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.kathete(k,al,c,V[0]); },fmt:"input",q:"Im rechtwinkligen Dreieck (rechter Winkel bei C) ist "+M("c = "+c+" cm")+" und "+M("α = "+al+"°")+". Berechne "+M(k)+" auf zwei Nachkommastellen.",
     fig:FIG(triSVG({alpha:"α = "+al+"°",lab:{c:"c = "+c}})),fields:[{l:M(k+" ="),r:r2(v),tol:.011,u:"cm"}],
     tips:[k==="a"?"a liegt α gegenüber: Gegenkathete. Mit der Hypotenuse gehört das zum Sinus.":"b liegt an α an: Ankathete. Mit der Hypotenuse gehört das zum Cosinus.","Umformen: "+(k==="a"?"a = c · sin α":"b = c · cos α")+"."],
     sol:{merk:"Kathete = Hypotenuse · sin (gegenüberliegender Winkel) = Hypotenuse · cos (anliegender Winkel).",steps:[{t:"Ansatz",m:M(k==="a"?"sin α = a : c":"cos α = b : c")},{t:"Umformen und einsetzen",m:M(k+" = "+c+" * "+(k==="a"?"sin ":"cos ")+al+"° ≈ "+num(r2(v),2)+" cm")}]}};
 });
 G("tr.winkel",11,"L","Winkel aus zwei Seiten",function(){
   var a=ri(3,12), b=ri(3,12), al=atanD(a/b);
-  return {fmt:"input",q:"Ein rechtwinkliges Dreieck (rechter Winkel bei C) hat die Katheten "+M("a = "+a+" cm")+" und "+M("b = "+b+" cm")+". Berechne den Winkel "+M("α")+" auf eine Nachkommastelle.",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.winkel(a,b,V[0]); },fmt:"input",q:"Ein rechtwinkliges Dreieck (rechter Winkel bei C) hat die Katheten "+M("a = "+a+" cm")+" und "+M("b = "+b+" cm")+". Berechne den Winkel "+M("α")+" auf eine Nachkommastelle.",
     fig:FIG(triSVG({alpha:"α",lab:{a:"a = "+a,b:"b = "+b}})),fields:[{l:M("α ≈"),r:r1(al),tol:.051,u:"°"}],
     tips:["Beide gegebenen Seiten sind Katheten. Welche Winkelfunktion verbindet zwei Katheten?","tan α = a : b, dann die Taste tan⁻¹."],
     sol:{merk:"Vom Verhältnis zum Winkel führt die Umkehrtaste: sin⁻¹, cos⁻¹ oder tan⁻¹.",steps:[{t:"Ansatz",m:M("tan α = "+a+" : "+b)},{t:"Umkehren",m:"α = tan⁻¹("+a+" : "+b+") ≈ "+dg(al)}]}};
 });
 G("tr.hoehe",11,"L","Höhenwinkel im Gelände",function(){
   var d=ri(15,60), al=ri(18,52), aug=1.6, hgt=d*tanD(al)+aug, obj=pick(["eine Fichte","den Kirchturm","einen Strommast","die Kletterwand"]);
-  return {fmt:"input",q:"Lena steht "+d+" m von "+obj+" entfernt und sieht die Spitze unter einem Höhenwinkel von "+al+"°. Ihre Augen sind 1,6 m über dem Boden. Wie hoch ist das Objekt? Runde auf Zentimeter.",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.hoehe(d,al,aug,V[0]); },fmt:"input",q:"Lena steht "+d+" m von "+obj+" entfernt und sieht die Spitze unter einem Höhenwinkel von "+al+"°. Ihre Augen sind 1,6 m über dem Boden. Wie hoch ist das Objekt? Runde auf Zentimeter.",
     fields:[{l:"Höhe:",r:r2(hgt),tol:.02,u:"m"}],
     tips:["Zeichne ein Dreieck: waagrechte Strecke vom Auge zum Objekt, senkrecht hinauf zur Spitze.","Das Dreieck beginnt in Augenhöhe: Die 1,6 m kommen am Ende dazu."],
     sol:{merk:"Höhenwinkel werden von der Waagrechten aus gemessen. Die Augenhöhe nicht vergessen.",steps:[{t:"Gegenkathete über der Augenhöhe",m:M("x = "+d+" * tan "+al+"° ≈ "+num(r2(d*tanD(al)),2)+" m")},{t:"Augenhöhe dazu",m:M(num(r2(d*tanD(al)),2)+" + 1,6 ≈ "+num(r2(hgt),2)+" m")}]}};
@@ -28207,7 +28537,7 @@ G("tr.zwei",11,"M","Ein Wert, zwei Winkel",function(){
   var f=pick(["sin","cos"]), v=pick([.5,-.5,.3,.8,-.6,.25]), a1, a2;
   if(f==="sin"){ var b=asinD(v); a1=b<0?180-b:b; a2=b<0?360+b:180-b; } else { var c=acosD(v); a1=c; a2=360-c; }
   var x=[a1,a2].sort(function(p,q){ return p-q; });
-  return {fmt:"input",q:"Bestimme alle Winkel "+M("α")+" mit "+M("0° ≤ α < 360°")+", für die "+M(f+" α = "+num(v))+" gilt. Runde auf eine Nachkommastelle, kleinerer Winkel zuerst.",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.kreis(f,v,V,x); },fmt:"input",q:"Bestimme alle Winkel "+M("α")+" mit "+M("0° ≤ α < 360°")+", für die "+M(f+" α = "+num(v))+" gilt. Runde auf eine Nachkommastelle, kleinerer Winkel zuerst.",
     fields:[{l:"α₁ ≈",r:r1(x[0]),tol:.051,u:"°"},{l:"α₂ ≈",r:r1(x[1]),tol:.051,u:"°"}],
     tips:["Der Taschenrechner liefert nur einen Winkel. Der zweite liegt im Einheitskreis spiegelbildlich.",f==="sin"?"Gleicher Sinus: gleiche Höhe, also an der y-Achse gespiegelt: 180° − α.":"Gleicher Cosinus: gleiche waagrechte Lage, also an der x-Achse gespiegelt: 360° − α."],
     sol:{merk:"sin α = sin (180° − α) und cos α = cos (360° − α).",steps:[{t:"Taschenrechner",m:f+"⁻¹("+num(v)+") ≈ "+dg(f==="sin"?asinD(v):acosD(v))},{t:"Zweiter Winkel durch Spiegeln, beide ins Intervall bringen",m:dg(x[0])+" und "+dg(x[1])}]}};
@@ -28221,28 +28551,28 @@ G("tr.polar",11,"M","Polarkoordinaten einzeichnen",function(){
 });
 G("tr.flaeche",11,"M","Fläche mit dem Sinus",function(){
   var a=ri(4,14), b=ri(4,14), g=ri(25,150), A=a*b*sinD(g)/2;
-  return {fmt:"input",q:"Ein Dreieck hat die Seiten "+M("a = "+a+" m")+", "+M("b = "+b+" m")+" und den eingeschlossenen Winkel "+M("γ = "+g+"°")+". Berechne den Flächeninhalt auf zwei Nachkommastellen.",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.dreiecksflaeche(a,b,g,V[0]); },fmt:"input",q:"Ein Dreieck hat die Seiten "+M("a = "+a+" m")+", "+M("b = "+b+" m")+" und den eingeschlossenen Winkel "+M("γ = "+g+"°")+". Berechne den Flächeninhalt auf zwei Nachkommastellen.",
     fields:[{l:M("A ≈"),r:r2(A),tol:.011,u:"m²"}],
     tips:["Die Höhe auf a ist b · sin γ.","A = ½ · a · b · sin γ"],
     sol:{merk:"A = ½ · a · b · sin γ gilt für jedes Dreieck, wenn der Winkel zwischen a und b liegt.",steps:[{t:"Einsetzen",m:M("A = 0,5 * "+a+" * "+b+" * sin "+g+"° ≈ "+num(r2(A),2)+" m^2")}]}};
 });
 G("tr.sinussatz",11,"M","Der Sinussatz",function(){
   var al=ri(30,80), be=ri(25,80); if(al+be>160) be=160-al; var a=ri(6,18), b=a*sinD(be)/sinD(al);
-  return {fmt:"input",q:"In einem Dreieck ist "+M("a = "+a+" cm")+", "+M("α = "+al+"°")+" und "+M("β = "+be+"°")+". Berechne "+M("b")+" auf zwei Nachkommastellen.",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.sinus(a,al,be,V[0]); },fmt:"input",q:"In einem Dreieck ist "+M("a = "+a+" cm")+", "+M("α = "+al+"°")+" und "+M("β = "+be+"°")+". Berechne "+M("b")+" auf zwei Nachkommastellen.",
     fields:[{l:M("b ≈"),r:r2(b),tol:.011,u:"cm"}],
     tips:["Gegeben: eine Seite und der gegenüberliegende Winkel. Das passt zum Sinussatz.","b : sin β = a : sin α"],
     sol:{merk:"Sinussatz: a : sin α = b : sin β = c : sin γ.",steps:[{t:"Ansatz",m:M("b = "+a+" * sin "+be+"° : sin "+al+"°")},{t:"Ergebnis",m:M("b ≈ "+num(r2(b),2)+" cm")}]}};
 });
 G("tr.cosinussatz",11,"M","Der Cosinussatz",function(){
   var a=ri(5,15), b=ri(5,15), g=ri(30,140), c=Math.sqrt(a*a+b*b-2*a*b*cosD(g));
-  return {fmt:"input",q:"Zwei Wanderwege starten am selben Punkt und schließen einen Winkel von "+g+"° ein. Anna geht "+a+" km auf dem einen, Ben "+b+" km auf dem anderen. Wie weit sind sie dann voneinander entfernt? Runde auf zwei Nachkommastellen.",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.cosinus(a,b,g,V[0]); },fmt:"input",q:"Zwei Wanderwege starten am selben Punkt und schließen einen Winkel von "+g+"° ein. Anna geht "+a+" km auf dem einen, Ben "+b+" km auf dem anderen. Wie weit sind sie dann voneinander entfernt? Runde auf zwei Nachkommastellen.",
     fields:[{l:"Abstand:",r:r2(c),tol:.011,u:"km"}],
     tips:["Zwei Seiten und der Winkel dazwischen: der Cosinussatz.","c² = a² + b² − 2ab · cos γ"],
     sol:{merk:"Cosinussatz: c² = a² + b² − 2ab · cos γ. Bei 90° wird daraus der Pythagoras.",steps:[{t:"Einsetzen",m:M("c^2 = "+a*a+" + "+b*b+" - 2 * "+a+" * "+b+" * cos "+g+"° ≈ "+num(r2(c*c),2))},{t:"Wurzel",m:M("c ≈ "+num(r2(c),2)+" km")}]}};
 });
 G("tr.tiefen",11,"M","Tiefenwinkel",function(){
   var h0=ri(25,80), de=ri(8,35), d=h0/tanD(de);
-  return {fmt:"input",q:"Von der Aussichtsplattform eines Leuchtturms, "+h0+" m über dem Meer, sieht man ein Boot unter einem Tiefenwinkel von "+de+"°. Wie weit ist das Boot vom Fuß des Turms entfernt? Runde auf Meter.",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.tiefe(h0,de,V[0]); },fmt:"input",q:"Von der Aussichtsplattform eines Leuchtturms, "+h0+" m über dem Meer, sieht man ein Boot unter einem Tiefenwinkel von "+de+"°. Wie weit ist das Boot vom Fuß des Turms entfernt? Runde auf Meter.",
     fields:[{l:"Entfernung:",r:Math.round(d),tol:1.01,u:"m"}],
     tips:["Der Tiefenwinkel wird von der Waagrechten nach unten gemessen. Unten beim Boot tritt derselbe Winkel als Höhenwinkel auf.","tan δ = Höhe : Entfernung"],
     sol:{merk:"Tiefenwinkel oben = Höhenwinkel unten (Wechselwinkel an Parallelen).",steps:[{t:"Ansatz",m:M("tan "+de+"° = "+h0+" : x")},{t:"Umformen",m:M("x = "+h0+" : tan "+de+"° ≈ "+Math.round(d)+" m")}]}};
@@ -28303,28 +28633,28 @@ G("tr.polarX",11,"X","Punkt aus Länge und Richtung",function(){
 function rv2(m){ var v; do{ v=[ri(-m,m),ri(-m,m)]; }while(!v[0]&&!v[1]); return v; }
 G("vk.ab",12,"L","Spitze minus Schaft",function(){
   var A=rv2(6), B=rv2(7); while(A[0]===B[0]&&A[1]===B[1]) B=rv2(7); var d=[B[0]-A[0],B[1]-A[1]];
-  return {fmt:"input",q:"Gegeben sind die Punkte "+M("A"+VR(A[0],A[1]))+" und "+M("B"+VR(B[0],B[1]))+". Berechne den Vektor "+VN("AB")+".",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.vAB(A,B,V); },fmt:"input",q:"Gegeben sind die Punkte "+M("A"+VR(A[0],A[1]))+" und "+M("B"+VR(B[0],B[1]))+". Berechne den Vektor "+VN("AB")+".",
     fields:[{l:"x-Komponente:",r:d[0]},{l:"y-Komponente:",r:d[1]}],
     tips:["Spitze minus Schaft: B − A.","Komponentenweise rechnen, Minus mal Minus beachten."],
     sol:{merk:VN("AB")+" = B − A: Endpunkt minus Anfangspunkt.",steps:[{t:"Ansatz",m:VN("AB")+" = "+VC(B[0],B[1])+" − "+VC(A[0],A[1])},{t:"Ergebnis",m:VN("AB")+" = "+VC(d[0],d[1])}]}};
 });
 G("vk.lin",12,"L","Mit Vektoren rechnen",function(){
   var a=rv2(6), b=rv2(6), k=pick([-3,-2,2,3]), m=pick([1,-1]), r=[k*a[0]+m*b[0],k*a[1]+m*b[1]];
-  return {fmt:"input",q:"Gegeben sind "+VN("a")+" = "+VC(a[0],a[1])+" und "+VN("b")+" = "+VC(b[0],b[1])+". Berechne "+num(k)+" · "+VN("a")+" "+(m>0?"+":"−")+" "+VN("b")+".",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.vSumme(a,b,k,m,V); },fmt:"input",q:"Gegeben sind "+VN("a")+" = "+VC(a[0],a[1])+" und "+VN("b")+" = "+VC(b[0],b[1])+". Berechne "+num(k)+" · "+VN("a")+" "+(m>0?"+":"−")+" "+VN("b")+".",
     fields:[{l:"x-Komponente:",r:r[0]},{l:"y-Komponente:",r:r[1]}],
     tips:["Zuerst "+num(k)+" · "+VN("a")+" ausrechnen.","Dann Stelle für Stelle addieren bzw. subtrahieren."],
     sol:{merk:"Mit Vektoren rechnet man komponentenweise, Punkt vor Strich.",steps:[{t:"Vielfaches",m:num(k)+" · "+VN("a")+" = "+VC(k*a[0],k*a[1])},{t:"Ergebnis",m:VC(r[0],r[1])}]}};
 });
 G("vk.len",12,"L","Länge eines Vektors",function(){
   var T=pick([[3,4],[6,8],[5,12],[1,2],[2,3],[4,7],[8,15]]), a=[T[0]*pick([1,-1]),T[1]*pick([1,-1])]; if(Math.random()<.5) a=[a[1],a[0]]; var L=Math.hypot(a[0],a[1]);
-  return {fmt:"input",q:"Berechne die Länge des Vektors "+VN("a")+" = "+VC(a[0],a[1])+" auf zwei Nachkommastellen.",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.vLang(a,V[0]); },fmt:"input",q:"Berechne die Länge des Vektors "+VN("a")+" = "+VC(a[0],a[1])+" auf zwei Nachkommastellen.",
     fields:[{l:"|"+VN("a")+"| ≈",r:r2(L),tol:.011}],
     tips:["Pythagoras: Wurzel aus der Summe der Quadrate.","Vorzeichen spielen beim Quadrieren keine Rolle."],
     sol:{merk:"|"+VN("a")+"| = √(a₁² + a₂²)",steps:[{t:"Einsetzen",m:"√("+num(a[0]*a[0])+" + "+num(a[1]*a[1])+") = √"+num(a[0]*a[0]+a[1]*a[1])+" ≈ "+num(r2(L),2)}]}};
 });
 G("vk.mitte",12,"L","Mittelpunkt einer Strecke",function(){
   var A=rv2(7), B=rv2(7), Mx=[(A[0]+B[0])/2,(A[1]+B[1])/2];
-  return {fmt:"input",q:"Berechne den Mittelpunkt "+M("M")+" der Strecke "+M("AB")+" mit "+M("A"+VR(A[0],A[1]))+" und "+M("B"+VR(B[0],B[1]))+".",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.vMitte(A,B,V); },fmt:"input",q:"Berechne den Mittelpunkt "+M("M")+" der Strecke "+M("AB")+" mit "+M("A"+VR(A[0],A[1]))+" und "+M("B"+VR(B[0],B[1]))+".",
     fields:[{l:"x-Koordinate:",r:Mx[0],tol:.001},{l:"y-Koordinate:",r:Mx[1],tol:.001}],
     tips:["Der Mittelpunkt ist der Mittelwert der Koordinaten.","M = "+fr("1","2")+" · (A + B)"],
     sol:{merk:"M = "+fr("1","2")+" · (A + B)",steps:[{t:"Summe",m:"A + B = "+VR(A[0]+B[0],A[1]+B[1])},{t:"Halbieren",m:"M = "+VR(Mx[0],Mx[1])}]}};
@@ -28354,33 +28684,33 @@ G("vk.punkt",12,"M","Punkt verschieben",function(){
 });
 G("vk.normal",12,"M","Normalvektor",function(){
   var a1=pick([1,2,-2,3,-1]), a2=nz(-5,5), m=nz(-3,3), b2=a1*m, z=-m*a2;
-  return {fmt:"input",q:"Bestimme "+M("z")+" so, dass "+VC("z",b2)+" normal auf "+VN("a")+" = "+VC(a1,a2)+" steht.",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.vNormal([a1,a2],[V[0],b2]); },fmt:"input",q:"Bestimme "+M("z")+" so, dass "+VC("z",b2)+" normal auf "+VN("a")+" = "+VC(a1,a2)+" steht.",
     fields:[{l:M("z ="),r:z}],tips:["Normal heißt: Skalarprodukt gleich null.",M("z * "+pz(a1)+" + "+pz(b2)+" * "+pz(a2)+" = 0")],
     sol:{merk:VN("a")+" ⊥ "+VN("b")+" genau dann, wenn "+VN("a")+" · "+VN("b")+" = 0.",steps:[{t:"Skalarprodukt null setzen",m:M(num(a1)+" * z + "+pz(b2*a2)+" = 0")},{t:"Lösen",m:M("z = "+num(z))}]}};
 });
 G("vk.winkel",12,"M","Winkel zwischen Vektoren",function(){
   var a,b; do{ a=rv2(5); b=rv2(5); }while(Math.abs(a[0]*b[1]-a[1]*b[0])<1);
   var p=acosD((a[0]*b[0]+a[1]*b[1])/Math.hypot(a[0],a[1])/Math.hypot(b[0],b[1]));
-  return {fmt:"input",q:"Berechne den Winkel zwischen "+VN("a")+" = "+VC(a[0],a[1])+" und "+VN("b")+" = "+VC(b[0],b[1])+" auf eine Nachkommastelle.",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.vWinkel(a,b,V[0]); },fmt:"input",q:"Berechne den Winkel zwischen "+VN("a")+" = "+VC(a[0],a[1])+" und "+VN("b")+" = "+VC(b[0],b[1])+" auf eine Nachkommastelle.",
     fields:[{l:M("φ ≈"),r:r1(p),tol:.051,u:"°"}],tips:["Zuerst das Skalarprodukt, dann die beiden Längen.","cos φ = Skalarprodukt : (Länge mal Länge)"],
     sol:{merk:"cos φ = "+fr(VN("a")+" · "+VN("b"),"|"+VN("a")+"| · |"+VN("b")+"|"),steps:[{t:"Skalarprodukt",m:VN("a")+" · "+VN("b")+" = "+num(a[0]*b[0]+a[1]*b[1])},{t:"Winkel",m:M("φ ≈ ")+dg(p)}]}};
 });
 G("vk.einheit",12,"M","Vektor mit vorgegebener Länge",function(){
   var T=pick([[3,4,5],[4,3,5],[6,8,10],[5,12,13]]), a=[T[0]*pick([1,-1]),T[1]*pick([1,-1])], L=pick([10,15,20,2.5]), r=[a[0]*L/T[2],a[1]*L/T[2]];
-  return {fmt:"input",q:"Gib den Vektor an, der dieselbe Richtung wie "+VN("a")+" = "+VC(a[0],a[1])+" hat und "+num(L)+" Einheiten lang ist.",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.vLaenge(a,L,V); },fmt:"input",q:"Gib den Vektor an, der dieselbe Richtung wie "+VN("a")+" = "+VC(a[0],a[1])+" hat und "+num(L)+" Einheiten lang ist.",
     fields:[{l:"x-Komponente:",r:r[0],tol:.001},{l:"y-Komponente:",r:r[1],tol:.001}],tips:["Länge von a: "+T[2]+".","Erst durch die eigene Länge dividieren, dann mit "+num(L)+" multiplizieren."],
     sol:{merk:"Einheitsvektor: "+VN("a")+"₀ = "+fr("1","|"+VN("a")+"|")+" · "+VN("a"),steps:[{t:"Einheitsvektor",m:VC(num(a[0]/T[2]),num(a[1]/T[2]))},{t:"Mal "+num(L),m:VC(r[0],r[1])}]}};
 });
 G("vk.gerade",12,"M","Punktprobe bei Geraden",function(){
   var P=rv2(5), g=rv2(4), t=pick([-3,-2,-1,2,3,4]), Q=[P[0]+t*g[0],P[1]+t*g[1]];
-  return {fmt:"input",q:"Der Punkt "+M("Q"+VR(Q[0],Q[1]))+" liegt auf der Geraden "+M("g")+": X = "+VC(P[0],P[1])+" + t · "+VC(g[0],g[1])+". Für welchen Parameter "+M("t")+"?",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.nah(V[0],t)?null:AB.vPunkt(P,g,Q,t,V[0]); },fmt:"input",q:"Der Punkt "+M("Q"+VR(Q[0],Q[1]))+" liegt auf der Geraden "+M("g")+": X = "+VC(P[0],P[1])+" + t · "+VC(g[0],g[1])+". Für welchen Parameter "+M("t")+"?",
     fields:[{l:M("t ="),r:t}],tips:["Setze X = Q und schau zuerst auf eine Koordinate.","Prüfe mit der anderen Koordinate."],
     sol:{merk:"Punktprobe: ein t aus einer Koordinate, Probe mit der anderen.",steps:[{t:"Ansatz",m:VC(Q[0],Q[1])+" = "+VC(P[0],P[1])+" + t · "+VC(g[0],g[1])},{t:"Lösen",m:M("t = "+t)}]}};
 });
 G("vk.schnitt",12,"M","Schnittpunkt zweier Geraden",function(){
   var a,b; do{ a=rv2(3); b=rv2(3); }while(Math.abs(a[0]*b[1]-a[1]*b[0])<1);
   var S0=rv2(5), t=nz(-2,3), u=nz(-2,3), P=[S0[0]-t*a[0],S0[1]-t*a[1]], Q=[S0[0]-u*b[0],S0[1]-u*b[1]];
-  return {fmt:"input",q:"Berechne den Schnittpunkt von "+M("g")+": X = "+VC(P[0],P[1])+" + t · "+VC(a[0],a[1])+" und "+M("h")+": X = "+VC(Q[0],Q[1])+" + s · "+VC(b[0],b[1])+".",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.vSchnitt(P,a,Q,b,V,S0); },fmt:"input",q:"Berechne den Schnittpunkt von "+M("g")+": X = "+VC(P[0],P[1])+" + t · "+VC(a[0],a[1])+" und "+M("h")+": X = "+VC(Q[0],Q[1])+" + s · "+VC(b[0],b[1])+".",
     fields:[{l:"x-Koordinate:",r:S0[0]},{l:"y-Koordinate:",r:S0[1]}],tips:["Gleichsetzen ergibt zwei Gleichungen mit t und s.","Eine Gleichung nach t umformen und in die andere einsetzen."],
     sol:{merk:"Schnittpunkt: beide Darstellungen gleichsetzen und das Gleichungssystem lösen.",steps:[{t:"Lösung des Gleichungssystems",m:M("t = "+t+",  s = "+u)},{t:"Einsetzen",m:"S = "+VR(S0[0],S0[1])}]}};
 });
@@ -28425,7 +28755,7 @@ G("vk.viereck",12,"X","Vierter Eckpunkt",function(){
 });
 G("vk.halboffen",12,"X","Normalvektor mit Länge",function(){
   var T=pick([[3,4,5],[6,8,10],[4,3,5],[8,6,10]]), A=[ri(-4,2),ri(-4,2)], B=[A[0]+T[0],A[1]+T[1]], k=5/T[2], n=[T[1]*k,-T[0]*k];
-  return {fmt:"input",q:"Gegeben sind "+M("A"+VR(A[0],A[1]))+" und "+M("B"+VR(B[0],B[1]))+". Geben Sie einen Vektor an, der normal auf "+VN("AB")+" steht, die Länge 5 hat und eine positive erste Komponente besitzt.",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.vNormalLang(A,B,5,V); },fmt:"input",q:"Gegeben sind "+M("A"+VR(A[0],A[1]))+" und "+M("B"+VR(B[0],B[1]))+". Geben Sie einen Vektor an, der normal auf "+VN("AB")+" steht, die Länge 5 hat und eine positive erste Komponente besitzt.",
     fields:[{l:"x-Komponente:",r:n[0],tol:.001},{l:"y-Komponente:",r:n[1],tol:.001}],
     tips:[VN("AB")+" = "+VC(T[0],T[1])+". Kippen: Komponenten tauschen, ein Vorzeichen ändern.","Den gekippten Vektor auf die Länge 5 bringen."],
     sol:{merk:"Kippen ergibt einen Normalvektor, durch die Länge dividieren und mit 5 multiplizieren ergibt die gewünschte Länge.",steps:[{t:"Kippen",m:VC(T[1],-T[0])},{t:"Auf Länge 5",m:VC(n[0],n[1])}]}};
@@ -28487,7 +28817,7 @@ G("qg.vieta",10,"M","Satz von Vieta",function(){
   var a=nz(-6,6), b=nz(-6,6); while(a===b||a===-b) b=nz(-6,6);
   var u=ri(1,6), v=ri(u+1,9), sg=Math.random()<.5?1:-1, r1=sg*u, r2=sg*v; if(Math.random()<.4){ r1=-u; r2=v; }
   var lo=Math.min(r1,r2), hi=Math.max(r1,r2);
-  return {fmt:"input",q:"Verwende den Satz von Vieta: "+M("x_1 + x_2 = -p")+", "+M("x_1 * x_2 = q")+".",
+  return {bild:function(V,roh){ var i=AB.erste(V,this.fields); if(i<0) return null; if(i<2){ if(!isFinite(V[0])||!isFinite(V[1])) return null; if(AB.nah(V[0],a+b)&&AB.nah(V[1],a*b)) return {b:null,s:"q passt. Bei p musst du auf das Vorzeichen schauen: Die Summe der Lösungen ist −p."}; var x=a, y=a*a+V[0]*a+V[1]; if(!y){ x=b; y=b*b+V[0]*b+V[1]; } return {b:null,s:"Mach die Probe mit der Lösung "+num(x)+": Mit deinen Zahlen ergibt x² + px + q dann "+num(y)+". Es muss 0 sein."}; } var u=V[i], w=u*u-(r1+r2)*u+r1*r2; return {b:null,s:w?"Setz "+AB.D("x = "+num(u))+" ein: Die linke Seite ergibt "+num(w)+". Bei einer Lösung muss 0 herauskommen.":"Diese Zahl ist eine Lösung, sie gehört aber in das andere Feld."}; },fmt:"input",q:"Verwende den Satz von Vieta: "+M("x_1 + x_2 = -p")+", "+M("x_1 * x_2 = q")+".",
     fields:[{l:"Lösungen "+num(a)+" und "+num(b)+": &nbsp; "+M("p ="),r:-(a+b),w:"Summe "+num(a+b)+"."},{l:M("q ="),r:a*b,w:"Produkt "+num(a*b)+"."},
       {l:M(qterm(1,-(r1+r2),r1*r2)+" = 0")+": kleinere Lösung",r:lo,w:"Produkt "+num(r1*r2)+", Summe "+num(r1+r2)+"."},{l:"größere Lösung",r:hi,w:"Linearfaktoren: "+M("(x "+(lo<0?"+ "+fk(-lo):"- "+fk(lo))+") * (x "+(hi<0?"+ "+fk(-hi):"- "+fk(hi))+")")+"."}],
     tips:[M("p")+" ist die Gegenzahl der Summe, "+M("q")+" das Produkt.","Ist "+M("q")+" negativ, haben die Lösungen verschiedene Vorzeichen."],
@@ -28547,7 +28877,7 @@ function glXY(a,b,c){ /* a·x + b·y = c */ var s=(a===1?"":a===-1?"-":fk(a))+"x
 G("gl.loesen",13,"L","Lineare Gleichung lösen",function(){
   var x0=nz(-6,6), a, c; do { a=ri(2,8); c=ri(1,6); } while(a===c);
   var b=nz(-9,9), d=a*x0+b-c*x0, k=a-c;
-  return {fmt:"input",q:"Löse die Gleichung "+M(glL(a,b)+" = "+glL(c,d))+".",fields:[{l:M("x ="),r:x0}],
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.waage(a*V[0]+b,c*V[0]+d,AB.klar(glL(a,b)),AB.klar(glL(c,d)),V[0]); },fmt:"input",q:"Löse die Gleichung "+M(glL(a,b)+" = "+glL(c,d))+".",fields:[{l:M("x ="),r:x0}],
     tips:["Bring alle "+M("x")+" auf eine Seite: "+M("- "+(c===1?"":c)+"x")+" auf beiden Seiten.","Dann die Zahl ohne "+M("x")+" auf die andere Seite und zum Schluss dividieren."],
     sol:{merk:"Auf beiden Seiten dieselbe Rechnung, dann bleibt die Gleichung richtig.",steps:[
       {t:"Auf beiden Seiten "+M((c===1?"":c)+"x")+" abziehen.",m:M(glL(k,b)+" = "+fk(d))},
@@ -28557,7 +28887,7 @@ G("gl.loesen",13,"L","Lineare Gleichung lösen",function(){
 G("gl.klammer",13,"L","Gleichung mit Klammer",function(){
   var x0=nz(-5,5), a=ri(2,5), p=nz(-6,6), b; do b=ri(1,7); while(b===a);
   var q=a*(x0+p)-b*x0, k=a-b;
-  return {fmt:"input",q:"Löse die Gleichung "+M(a+" * (x "+(p<0?"- "+(-p):"+ "+p)+") = "+glL(b,q))+".",fields:[{l:M("x ="),r:x0}],
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.waage(a*(V[0]+p),b*V[0]+q,a+" · (x "+(p<0?"− "+(-p):"+ "+p)+")",AB.klar(glL(b,q)),V[0]); },fmt:"input",q:"Löse die Gleichung "+M(a+" * (x "+(p<0?"- "+(-p):"+ "+p)+") = "+glL(b,q))+".",fields:[{l:M("x ="),r:x0}],
     tips:["Zuerst die Klammer ausmultiplizieren: Die "+a+" gilt für beide Glieder.","Dann wie gewohnt: "+M("x")+" auf eine Seite, Zahlen auf die andere."],
     sol:{merk:"Klammer auflösen, ordnen, dividieren. Mit der Probe siehst du sofort, ob es stimmt.",steps:[
       {t:"Ausmultiplizieren.",m:M(glL(a,a*p)+" = "+glL(b,q))},
@@ -28593,7 +28923,7 @@ G("gl.defm",13,"L","Definitionsmenge",function(){
 G("gl.bruch",13,"M","Bruchgleichung lösen",function(){
   var x0, p, k; do { x0=nz(-6,6); p=nz(-6,6); k=pick([1,1,2,3]); } while(x0===p||Math.abs(k*(x0-p))>12||Math.abs(k*x0)>12);
   var a=k*(x0-p), b=k*x0, den="x "+(p<0?"+ "+(-p):"- "+p);
-  return {fmt:"input",q:"Löse die Gleichung "+M("{"+fk(a)+"/"+den+"} = {"+fk(b)+"/x}")+". Gib zuerst an, welche Zahlen nicht eingesetzt werden dürfen.",
+  return {bild:function(V,roh){ if(!isFinite(V[0])) return null; if(!V[0]||V[0]===p) return {b:null,s:"x = "+num(V[0])+" ist verboten: Damit wird ein Nenner 0."}; return AB.waage(a/(V[0]-p),b/V[0],AB.klar(fk(a)+" : ("+den+")"),AB.klar(fk(b)+" : x"),V[0]); },fmt:"input",q:"Löse die Gleichung "+M("{"+fk(a)+"/"+den+"} = {"+fk(b)+"/x}")+". Gib zuerst an, welche Zahlen nicht eingesetzt werden dürfen.",
     fields:[{l:M("x ="),r:x0}],
     tips:["Verboten sind "+M("x = 0")+" und "+M("x = "+fk(p))+".","Multipliziere beide Seiten mit "+M("x * ("+den+")")+". Dann verschwinden die Brüche."],
     sol:{merk:"Erst die Definitionsmenge, dann mit dem gemeinsamen Nenner multiplizieren. Zum Schluss prüfen, ob die Lösung erlaubt ist.",steps:[
@@ -28605,7 +28935,7 @@ G("gl.bruch",13,"M","Bruchgleichung lösen",function(){
 G("gl.ungl",13,"M","Ungleichung lösen",function(){
   var x0=nz(-6,6), k, c, a; do { k=nz(-5,5); c=ri(1,5); a=c+k; } while(a===0);
   var b=nz(-9,9), d=b+k*x0, s=pick(["<","<=",">",">="]), sx=k>0?s:glFlip(s), iv=glIv(sx,x0);
-  return {fmt:"input",q:"Löse die Ungleichung "+M(glL(a,b)+" "+s+" "+glL(c,d))+" und gib die Lösungsmenge als Intervall an.",
+  return {bild:function(V,roh){ for(var i=0;i<1;i++){ var W=parseIv(roh[i]), S=iv, r=W&&AB.intervall(W,S,{satz:function(t,w){ var l=a*t+b, r=c*t+d; return "Setz x = "+num(t)+" ein: "+num(l)+" "+{"<":"&lt;","<=":"≤",">":"&gt;",">=":"≥"}[s]+" "+num(r)+" "+(w?"ist falsch, die Zahl liegt aber in deinem Intervall.":"stimmt, in deinem Intervall fehlt die Zahl aber."); }}); if(r) return r; } return null; },fmt:"input",q:"Löse die Ungleichung "+M(glL(a,b)+" "+s+" "+glL(c,d))+" und gib die Lösungsmenge als Intervall an.",
     fields:[{l:M("L ="),kind:"iv",r:iv,w:k<0?"Beim Dividieren durch "+k+" dreht sich das Zeichen um.":"Hier wird durch eine positive Zahl dividiert, das Zeichen bleibt."}],
     tips:["Rechne wie bei einer Gleichung: "+M("x")+" auf eine Seite, Zahlen auf die andere.","Mal oder durch eine negative Zahl dreht das Zeichen um."],
     sol:{viz:ivSol(iv),merk:"Ungleichungen löst man wie Gleichungen. Nur beim Multiplizieren oder Dividieren mit einer negativen Zahl dreht sich das Zeichen um.",steps:[
@@ -28632,17 +28962,17 @@ G("gl.formel",13,"M","Formel umformen",function(){
 G("gl.text",13,"X","Gleichung aus einem Text",function(){
   var t=pick(["rechteck","alter","tarif"]);
   if(t==="rechteck"){ var b=ri(4,15), d=ri(2,9), u=2*(b+b+d);
-    return {fmt:"input",q:"Ein Rechteck ist um "+d+" cm länger als breit. Sein Umfang beträgt "+u+" cm. Berechnen Sie die Breite des Rechtecks.",fields:[{l:"Breite",r:b,u:"cm"}],
+    return {bild:function(V,roh){ if(!V.every(isFinite)||AB.erste(V,this.fields)<0) return null; return {b:null,s:"Mach die Probe: Bei "+AB.D(num(V[0])+" cm")+" Breite wäre das Rechteck "+num(V[0]+d)+" cm lang. Der Umfang wäre "+num(4*V[0]+2*d)+" cm, angegeben sind "+u+" cm."}; },fmt:"input",q:"Ein Rechteck ist um "+d+" cm länger als breit. Sein Umfang beträgt "+u+" cm. Berechnen Sie die Breite des Rechtecks.",fields:[{l:"Breite",r:b,u:"cm"}],
       tips:["Nennen Sie die Breite "+M("x")+". Die Länge ist dann "+M("x + "+d)+".","Umfang: "+M("2 * x + 2 * (x + "+d+") = "+u)+"."],
       sol:{merk:"Benennen, aufstellen, lösen, prüfen, antworten.",steps:[{t:"Gleichung",m:M("2x + 2 * (x + "+d+") = "+u)},{t:"Lösen",m:M("4x + "+(2*d)+" = "+u)+" → "+M("x = "+b)},{t:"Probe",m:M("2 * "+b+" + 2 * "+(b+d)+" = "+u)+" ✓"}]}}; }
   if(t==="alter"){ var cs=pick([[3,2,1],[4,3,2],[4,2,.5],[5,3,1]]), k1=cs[0], k2=cs[1], n, tt; do { n=ri(4,16); tt=n*(k2-1)/(k1-k2); } while(tt!==Math.round(tt)||tt<3||tt>16);
     var wort={2:"doppelt",3:"dreimal",4:"viermal",5:"fünfmal"};
-    return {fmt:"input",q:"Eine Mutter ist heute "+wort[k1]+" so alt wie ihre Tochter. In "+n+" Jahren wird sie "+wort[k2]+" so alt sein wie die Tochter. Berechnen Sie das heutige Alter der Tochter.",fields:[{l:"Alter der Tochter",r:tt,u:"Jahre"}],
+    return {bild:function(V,roh){ if(!V.every(isFinite)||AB.erste(V,this.fields)<0) return null; return {b:null,s:"Mach die Probe: Heute wären sie "+AB.D(num(V[0]))+" und "+num(k1*V[0])+" Jahre alt, in "+n+" Jahren also "+num(V[0]+n)+" und "+num(k1*V[0]+n)+". "+num(k1*V[0]+n)+" ist aber nicht "+wort[k2]+" so viel wie "+num(V[0]+n)+"."}; },fmt:"input",q:"Eine Mutter ist heute "+wort[k1]+" so alt wie ihre Tochter. In "+n+" Jahren wird sie "+wort[k2]+" so alt sein wie die Tochter. Berechnen Sie das heutige Alter der Tochter.",fields:[{l:"Alter der Tochter",r:tt,u:"Jahre"}],
       tips:["Tochter heute: "+M("x")+", Mutter heute: "+M(k1+"x")+".","In "+n+" Jahren: "+M(k1+"x + "+n+" = "+k2+" * (x + "+n+")")+"."],
       sol:{merk:"Beide Personen altern gleich schnell: Zu beiden Altern kommt dieselbe Zahl dazu.",steps:[{t:"Gleichung",m:M(k1+"x + "+n+" = "+k2+" * (x + "+n+")")},{t:"Lösen",m:M((k1-k2)+"x = "+(k2*n-n))+" → "+M("x = "+num(tt))},{t:"Antwort",m:"Die Tochter ist heute "+num(tt)+" Jahre alt, die Mutter "+num(k1*tt)+"."}]}}; }
   var g=pick([5,6,8,9,10,12]), a=pick([.02,.03,.04,.05]), bb=a+pick([.02,.04,.05,.06,.08]), x=g/(bb-a);
   if(Math.abs(x-Math.round(x))>1e-9) return GEN["gl.text"].make();
-  return {fmt:"input",q:"Tarif A kostet "+num(g,2)+" € Grundgebühr und "+num(a,2)+" € pro Minute, Tarif B hat keine Grundgebühr und kostet "+num(bb,2)+" € pro Minute. Berechnen Sie, bei wie vielen Minuten beide Tarife gleich viel kosten.",fields:[{l:"Minuten",r:Math.round(x)}],
+  return {bild:function(V,roh){ if(!V.every(isFinite)||AB.erste(V,this.fields)<0) return null; return {b:null,s:"Mach die Probe: Bei "+AB.D(num(V[0])+" Minuten")+" kostet Tarif A "+num(g+a*V[0],2)+" € und Tarif B "+num(bb*V[0],2)+" €. Das ist nicht gleich viel."}; },fmt:"input",q:"Tarif A kostet "+num(g,2)+" € Grundgebühr und "+num(a,2)+" € pro Minute, Tarif B hat keine Grundgebühr und kostet "+num(bb,2)+" € pro Minute. Berechnen Sie, bei wie vielen Minuten beide Tarife gleich viel kosten.",fields:[{l:"Minuten",r:Math.round(x)}],
     tips:["Kosten A: "+M(num(g,2)+" + "+num(a,2)+"x")+", Kosten B: "+M(num(bb,2)+"x")+".","Setzen Sie beide gleich."],
     sol:{merk:"Gleich teuer heißt: beide Kostenterme gleichsetzen.",steps:[{t:"Gleichung",m:M(num(g,2)+" + "+num(a,2)+"x = "+num(bb,2)+"x")},{t:"Lösen",m:M(num(g,2)+" = "+num(bb-a,2)+"x")+" → "+M("x = "+Math.round(x))}]}};
 });
@@ -28661,7 +28991,7 @@ G("gl.leer",13,"X","Keine Lösung",function(){
 });
 G("gl.ungtext",13,"X","Ungleichung aus einem Text",function(){
   var g=pick([3,4,5]), k=pick([2,2.5,3]), n=ri(8,16), max=g+k*n;
-  return {fmt:"input",q:"Eine Taxifahrt kostet "+num(g,2)+" € Grundgebühr und "+num(k,2)+" € pro Kilometer. Lea hat höchstens "+num(max,2)+" € zur Verfügung. Geben Sie die Menge aller möglichen Fahrstrecken (in km) als Intervall an.",
+  return {bild:function(V,roh){ for(var i=0;i<1;i++){ var W=parseIv(roh[i]), S=IV(0,n,false,false), r=W&&AB.intervall(W,S,{satz:function(t,w){ return t<0?"In deinem Intervall liegt auch "+num(t)+". Eine Strecke kann aber nicht negativ sein.":num(t)+" km kosten "+num(g+k*t,2)+" €. "+(w?"So viel hat Lea nicht.":"Das kann sich Lea leisten, in deinem Intervall fehlt die Strecke aber."); }}); if(r) return r; } return null; },fmt:"input",q:"Eine Taxifahrt kostet "+num(g,2)+" € Grundgebühr und "+num(k,2)+" € pro Kilometer. Lea hat höchstens "+num(max,2)+" € zur Verfügung. Geben Sie die Menge aller möglichen Fahrstrecken (in km) als Intervall an.",
     fields:[{l:M("L ="),kind:"iv",r:IV(0,n,false,false),w:"Weniger als 0 km gibt es nicht, also beginnt das Intervall bei 0."}],
     tips:["Kosten für "+M("x")+" km: "+M(num(g,2)+" + "+num(k,2)+"x")+". „Höchstens“ heißt "+M("<=")+".","Denken Sie auch an die untere Grenze: Eine Strecke ist nie negativ."],
     sol:{viz:ivSol(IV(0,n,false,false)),merk:"Ungleichung aufstellen, lösen und die Lösungen auf das beschränken, was im Text sinnvoll ist.",steps:[{t:"Ungleichung",m:M(num(g,2)+" + "+num(k,2)+"x <= "+num(max,2))},{t:"Lösen",m:M("x <= "+n)},{t:"Mit "+M("x >= 0")+".",m:ivM(IV(0,n,false,false))}]}};
@@ -28674,7 +29004,7 @@ var GLK=[-3,-2,-1,-.5,.5,1,2,3];
 G("gs.ablesen",14,"L","Schnittpunkt ablesen",function(){
   var x0=ri(-2,2), y0=ri(-2,2), k1, k2; do { k1=pick(GLK); k2=pick(GLK); } while(k1===k2||Math.abs(k1-k2)<1);
   var d1=y0-k1*x0, d2=y0-k2*x0;
-  return {fmt:"input",q:"Die Abbildung zeigt die Graphen der beiden Gleichungen eines Gleichungssystems. Lies die Lösung ab.",
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.punktBild([[k1,d1],[k2,d2]],x0,y0,V); },fmt:"input",q:"Die Abbildung zeigt die Graphen der beiden Gleichungen eines Gleichungssystems. Lies die Lösung ab.",
     fig:function(){ return qmini(function(P){ P.line(k1,d1,"--dx",2.6); P.line(k2,d2,"--dy",2.6); },[-4,4],[-4,4]); },
     fields:[{l:M("x ="),r:x0},{l:M("y ="),r:y0}],
     tips:["Die Lösung ist der Punkt, der auf beiden Geraden liegt.","Geh vom Schnittpunkt senkrecht zur x-Achse und waagrecht zur y-Achse."],
@@ -28715,13 +29045,13 @@ G("gs.probe",14,"L","Welches Paar passt?",function(){
 G("gs.gleich",14,"M","Gleichsetzen",function(){
   var x0=nz(-5,5), y0=nz(-6,6), k1=nz(-4,4), k2; do k2=nz(-4,4); while(k2===k1);
   var d1=y0-k1*x0, d2=y0-k2*x0;
-  return {fmt:"input",q:"Löse das Gleichungssystem I: "+M("y = "+glL(k1,d1))+", II: "+M("y = "+glL(k2,d2))+".",fields:[{l:M("x ="),r:x0},{l:M("y ="),r:y0}],
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.system([-k1,1,d1],[-k2,1,d2],V,[x0,y0],[[k1,d1],[k2,d2]]); },fmt:"input",q:"Löse das Gleichungssystem I: "+M("y = "+glL(k1,d1))+", II: "+M("y = "+glL(k2,d2))+".",fields:[{l:M("x ="),r:x0},{l:M("y ="),r:y0}],
     tips:["Beide rechten Seiten sind gleich "+M("y")+", also auch einander gleich.","Mit dem "+M("x")+"-Wert in eine der Gleichungen gehen."],
     sol:{merk:"Gleichsetzen, lösen, einsetzen, Probe.",steps:[{t:"Gleichsetzen",m:M(glL(k1,d1)+" = "+glL(k2,d2))},{t:"Lösen",m:M(glL(k1-k2,0)+" = "+fk(d2-d1))+" → "+M("x = "+fk(x0))},{t:"In I einsetzen",m:M("y = "+fk(y0))},{t:"Lösungsmenge",m:glLS(x0,y0)}]}};
 });
 G("gs.rech",14,"M","Gleichungssystem lösen",function(){
   var s=glSys(), D=s.a*s.d-s.b*s.c;
-  return {fmt:"input",q:"Löse das Gleichungssystem I: "+M(glXY(s.a,s.b,s.e))+", II: "+M(glXY(s.c,s.d,s.f))+". Wähle einen Rechenweg.",fields:[{l:M("x ="),r:s.x},{l:M("y ="),r:s.y}],
+  return {bild:function(V,roh){ if(!V.every(isFinite)) return null; return AB.system([s.a,s.b,s.e],[s.c,s.d,s.f],V,[s.x,s.y]); },fmt:"input",q:"Löse das Gleichungssystem I: "+M(glXY(s.a,s.b,s.e))+", II: "+M(glXY(s.c,s.d,s.f))+". Wähle einen Rechenweg.",fields:[{l:M("x ="),r:s.x},{l:M("y ="),r:s.y}],
     tips:["Additionsverfahren: Multipliziere I mit "+pz(s.d)+" und II mit "+pz(-s.b)+". Dann fällt "+M("y")+" weg.","Mit dem "+M("x")+"-Wert in I gehen und "+M("y")+" ausrechnen."],
     sol:{merk:"Eine Variable eliminieren, die andere ausrechnen, einsetzen, Probe in der anderen Gleichung.",steps:[
       {t:"I mal "+pz(s.d)+", II mal "+pz(-s.b)+", dann addieren.",m:M(fk(D)+"x = "+fk(s.e*s.d-s.f*s.b))},
@@ -28732,17 +29062,17 @@ G("gs.rech",14,"M","Gleichungssystem lösen",function(){
 G("gs.text",14,"X","Gleichungssystem aus einem Text",function(){
   var t=pick(["kino","tiere","zahlen"]);
   if(t==="kino"){ var e=ri(20,80), k=ri(10,60), pe=pick([8,9,10,12]), pk=pick([4,5,6]), n=e+k, g=e*pe+k*pk;
-    return {fmt:"input",q:"Bei einer Vorstellung wurden "+n+" Karten verkauft und "+num(g)+" € eingenommen. Eine Karte für Erwachsene kostet "+pe+" €, eine Kinderkarte "+pk+" €. Berechnen Sie, wie viele Karten jeder Sorte verkauft wurden.",
+    return {bild:function(V,roh){ if(!V.every(isFinite)||AB.erste(V,this.fields)<0) return null; var N=V[0]+V[1], S=V[0]*pe+V[1]*pk; return {b:null,s:"Mach die Probe: Zusammen sind es "+AB.D(num(N)+" Karten")+(N===n?", das stimmt.":", verkauft wurden "+n+".")+" Die Einnahmen wären "+num(S)+" €"+(S===g?", auch das stimmt.":", es waren "+(N===n?"aber ":"")+num(g)+" €.")}; },fmt:"input",q:"Bei einer Vorstellung wurden "+n+" Karten verkauft und "+num(g)+" € eingenommen. Eine Karte für Erwachsene kostet "+pe+" €, eine Kinderkarte "+pk+" €. Berechnen Sie, wie viele Karten jeder Sorte verkauft wurden.",
       fields:[{l:"Erwachsene",r:e},{l:"Kinder",r:k}],
       tips:["Eine Gleichung für die Anzahl der Karten, eine für das Geld.","I: "+M("x + y = "+n)+", II: "+M(pe+"x + "+pk+"y = "+g)+"."],
       sol:{merk:"Benennen, aufstellen, lösen, prüfen, antworten.",steps:[{t:"System",m:"I: "+M("x + y = "+n)+", II: "+M(pe+"x + "+pk+"y = "+g)},{t:"I nach "+M("y")+" umformen und einsetzen",m:M(pe+"x + "+pk+" * ("+n+" - x) = "+g)+" → "+M("x = "+e)},{t:"Antwort",m:e+" Erwachsene, "+k+" Kinder. Probe: "+(e*pe)+" + "+(k*pk)+" = "+g+"."}]}}; }
   if(t==="tiere"){ var h=ri(5,30), kk=ri(3,20), kp=h+kk, bn=2*h+4*kk;
-    return {fmt:"input",q:"Auf einem Hof leben Hühner und Kaninchen, zusammen "+kp+" Tiere mit "+bn+" Beinen. Berechnen Sie die Anzahl der Hühner und der Kaninchen.",
+    return {bild:function(V,roh){ if(!V.every(isFinite)||AB.erste(V,this.fields)<0) return null; var N=V[0]+V[1], S=2*V[0]+4*V[1]; return {b:null,s:"Mach die Probe: Zusammen sind es "+AB.D(num(N)+" Tiere")+(N===kp?", das stimmt.":", es sollen "+kp+" sein.")+" Sie haben "+num(S)+" Beine"+(S===bn?", auch das stimmt.":", es sollen "+(N===kp?"aber ":"")+bn+" sein.")}; },fmt:"input",q:"Auf einem Hof leben Hühner und Kaninchen, zusammen "+kp+" Tiere mit "+bn+" Beinen. Berechnen Sie die Anzahl der Hühner und der Kaninchen.",
       fields:[{l:"Hühner",r:h},{l:"Kaninchen",r:kk}],
       tips:["Eine Gleichung für die Köpfe, eine für die Beine.","I: "+M("h + k = "+kp)+", II: "+M("2h + 4k = "+bn)+"."],
       sol:{merk:"Jedes Tier hat einen Kopf: Daraus entsteht die erste Gleichung.",steps:[{t:"System",m:"I: "+M("h + k = "+kp)+", II: "+M("2h + 4k = "+bn)},{t:"II minus 2 · I",m:M("2k = "+(bn-2*kp))+" → "+M("k = "+kk)},{t:"Antwort",m:h+" Hühner und "+kk+" Kaninchen."}]}}; }
   var a=ri(12,60), b=ri(3,a-2);
-  return {fmt:"input",q:"Die Summe zweier Zahlen ist "+(a+b)+", ihre Differenz ist "+(a-b)+". Berechnen Sie die beiden Zahlen.",fields:[{l:"größere Zahl",r:a},{l:"kleinere Zahl",r:b}],
+  return {bild:function(V,roh){ if(!V.every(isFinite)||AB.erste(V,this.fields)<0) return null; return {b:null,s:V[0]<V[1]&&AB.nah(V[0],b)&&AB.nah(V[1],a)?"Die beiden Zahlen passen, die größere gehört aber ins erste Feld.":"Mach die Probe: Die Summe deiner Zahlen ist "+num(V[0]+V[1])+(V[0]+V[1]===a+b?", das stimmt.":", sie soll "+(a+b)+" sein.")+" Die Differenz ist "+num(V[0]-V[1])+(V[0]-V[1]===a-b?", das stimmt.":", sie soll "+(a-b)+" sein.")}; },fmt:"input",q:"Die Summe zweier Zahlen ist "+(a+b)+", ihre Differenz ist "+(a-b)+". Berechnen Sie die beiden Zahlen.",fields:[{l:"größere Zahl",r:a},{l:"kleinere Zahl",r:b}],
     tips:["I: "+M("x + y = "+(a+b))+", II: "+M("x - y = "+(a-b))+".","Addieren Sie die beiden Gleichungen."],
     sol:{merk:"Bei Summe und Differenz hilft das Additionsverfahren.",steps:[{t:"I + II",m:M("2x = "+(2*a))+" → "+M("x = "+a)},{t:"In I",m:M("y = "+b)}]}};
 });
@@ -28783,7 +29113,7 @@ function glDec(m,n){ var v=m*Math.pow(10,n); return n>=0?num(Math.round(v)):num(
 G("zm.potenz",1,"L","Gleitkommadarstellung",function(){
   var m=ri(11,98)/10, n=pick([-7,-6,-5,-4,-3,4,5,6,7,8,9]);
   if(Math.round(m*10)%10===0) m+=.1; m=+m.toFixed(1);
-  return {fmt:"input",q:"Schreib die Zahl "+M(glDec(m,n))+" in Gleitkommadarstellung "+M("a * 10^n")+" mit "+M("1 <= a < 10")+".",
+  return {bild:function(V,roh){ if(!V.every(isFinite)||Math.round(V[1])!==V[1]||Math.abs(V[1])>12||!V[0]||AB.erste(V,this.fields)<0) return null; var x=V[0]*Math.pow(10,V[1]), y=m*Math.pow(10,n); return {b:null,s:Math.abs(x/y-1)<1e-9?"Der Wert stimmt. Vor dem Komma soll aber genau eine Ziffer stehen, und die darf nicht 0 sein.":"Rechne zurück: "+AB.D(num(V[0])+" · 10<sup>"+num(V[1])+"</sup>")+" ist "+num(+x.toPrecision(6),x<1?Math.min(12,2-Math.min(0,V[1])):undefined).replace(/(,\d*?)0+$/,"$1").replace(/,$/,"")+". Gegeben ist "+glDec(m,n)+"."}; },fmt:"input",q:"Schreib die Zahl "+M(glDec(m,n))+" in Gleitkommadarstellung "+M("a * 10^n")+" mit "+M("1 <= a < 10")+".",
     fields:[{l:M("a ="),r:m},{l:M("n ="),r:n}],
     tips:["Verschieb das Komma, bis genau eine Ziffer ungleich null davor steht.","Nach links verschoben: positive Hochzahl. Nach rechts verschoben: negative Hochzahl."],
     sol:{merk:"Gleitkommadarstellung: eine Ziffer vor dem Komma, die Größe steckt in der Zehnerpotenz.",steps:[{t:"Komma um "+Math.abs(n)+" Stellen nach "+(n>0?"links":"rechts")+" verschieben.",m:M(glDec(m,n)+" = ")+glSci(m,n)}]}};
@@ -28799,7 +29129,7 @@ G("zm.vorsilbe",1,"L","Vorsilben und Zehnerpotenzen",function(){
 G("zm.betrag",1,"M","Betrag als Abstand",function(){
   var a=nz(-5,5), r=ri(1,4), s=pick(["<","<="]);
   var iv=IV(a-r,a+r,s==="<",s==="<");
-  return {fmt:"input",q:"Gib die Lösungsmenge von "+M("|x "+(a<0?"+ "+(-a):"- "+a)+"| "+s+" "+r)+" als Intervall an.",
+  return {bild:function(V,roh){ for(var i=0;i<1;i++){ var W=parseIv(roh[i]), S=iv, e=W&&AB.intervall(W,S,{mitte:[a,num(a)],satz:function(t,w){ return num(t)+" hat von "+num(a)+" den Abstand "+num(Math.abs(t-a))+". "+(w?"Erlaubt ist "+(s==="<"?"nur weniger als ":"höchstens ")+r+".":"Das passt, in deinem Intervall fehlt die Zahl aber."); }}); if(e) return e; } return null; },fmt:"input",q:"Gib die Lösungsmenge von "+M("|x "+(a<0?"+ "+(-a):"- "+a)+"| "+s+" "+r)+" als Intervall an.",
     fields:[{l:M("L ="),kind:"iv",r:iv,w:"Alle Zahlen, deren Abstand von "+num(a)+(s==="<"?" kleiner als ":" höchstens ")+r+" ist."}],
     tips:[M("|x - a|")+" ist der Abstand von "+M("x")+" zur Zahl "+M("a")+". Welche Zahl ist hier "+M("a")+"?","Geh von "+num(a)+" aus "+r+" nach links und "+r+" nach rechts."],
     sol:{viz:ivSol(iv),merk:M("|x - a| <= r")+" heißt: "+M("x")+" liegt höchstens "+M("r")+" von "+M("a")+" entfernt, also im Intervall "+M("[a - r; a + r]")+".",steps:[{t:"Mittelpunkt "+num(a)+", Abstand "+r+".",m:ivM(iv)}]}};
@@ -28807,10 +29137,10 @@ G("zm.betrag",1,"M","Betrag als Abstand",function(){
 G("zm.dual",1,"M","Dualzahlen",function(){
   var v=ri(5,60), bin=v.toString(2), dir=pick([0,1]);
   var st=bin.split("").map(function(c,i){ return c==="1"?Math.pow(2,bin.length-1-i):0; }).filter(Boolean);
-  if(dir) return {fmt:"input",q:"Schreib die Dualzahl "+M(bin+"_2")+" als Dezimalzahl.",fields:[{l:"Dezimalzahl",r:v}],
+  if(dir) return {bild:function(V,roh){ return AB.dezimal(V[0],bin); },fmt:"input",q:"Schreib die Dualzahl "+M(bin+"_2")+" als Dezimalzahl.",fields:[{l:"Dezimalzahl",r:v}],
     tips:["Die Stellen haben von rechts die Werte 1, 2, 4, 8, 16, 32.","Zähl die Werte der Stellen zusammen, an denen eine 1 steht."],
     sol:{merk:"Im Dualsystem ist jede Stelle doppelt so viel wert wie die rechts daneben.",steps:[{t:"Stellenwerte der Einsen",m:st.join(" + ")+" = "+v}]}};
-  return {fmt:"input",q:"Schreib die Dezimalzahl "+v+" als Dualzahl.",fields:[{l:"Dualzahl",r:+bin,show:M(bin+"_2"),ex:bin,ph:"nur 0 und 1"}],
+  return {bild:function(V,roh){ return AB.dual(roh[0],v); },fmt:"input",q:"Schreib die Dezimalzahl "+v+" als Dualzahl.",fields:[{l:"Dualzahl",r:+bin,show:M(bin+"_2"),ex:bin,ph:"nur 0 und 1"}],
     tips:["Welche Zweierpotenz (1, 2, 4, 8, 16, 32) passt gerade noch in "+v+"?","Zieh sie ab und mach mit dem Rest weiter."],
     sol:{merk:"Eine Dezimalzahl zerlegt man in Zweierpotenzen. Jede vorkommende Potenz gibt eine 1.",steps:[{t:v+" = "+st.join(" + "),m:M(bin+"_2")}]}};
 });
@@ -28835,12 +29165,12 @@ G("fb.indirekt",4,"M","Indirekt proportional",function(){
 G("pz.zins",3,"M","Zinsen",function(){
   var t=pick(["kest","zz"]), K=pick([500,800,1000,1200,1500,2000,2500,4000]), p=pick([1,1.5,2,2.5,3]);
   if(t==="kest"){ var z=K*p/100, n=z*.75;
-    return {fmt:"input",q:"Auf einem Sparbuch liegen "+num(K)+" €, der Zinssatz beträgt "+num(p)+" % pro Jahr. Von den Zinsen werden 25 % Kapitalertragsteuer (KESt) abgezogen. Wie viel Euro Zinsen bekommt man nach einem Jahr ausbezahlt?",
+    return {bild:function(V,roh){ return AB.erste(V,this.fields)<0?null:AB.nah(V[0],z)?{b:null,s:"Das sind die Zinsen vor der Steuer. 25 % davon gehen noch weg."}:AB.nah(V[0],z/4)?{b:null,s:"Das ist die Steuer. Ausbezahlt wird, was danach übrig bleibt."}:AB.nah(V[0],K+n,.02)||AB.nah(V[0],K+z,.02)?{b:null,s:"Gefragt sind nur die Zinsen, das ist schon das ganze Guthaben."}:null; },fmt:"input",q:"Auf einem Sparbuch liegen "+num(K)+" €, der Zinssatz beträgt "+num(p)+" % pro Jahr. Von den Zinsen werden 25 % Kapitalertragsteuer (KESt) abgezogen. Wie viel Euro Zinsen bekommt man nach einem Jahr ausbezahlt?",
       fields:[{l:"Zinsen nach KESt",r:Math.round(n*100)/100,tol:.011,u:"€"}],
       tips:["Zuerst die Zinsen: "+num(p)+" % von "+num(K)+" €.","Nach der KESt bleiben 75 % der Zinsen."],
       sol:{merk:"Zinsen mal 0,75 ergibt die Zinsen nach KESt.",steps:[{t:"Zinsen",m:M(num(K)+" * "+num(p/100)+" = "+num(z,2))+" €"},{t:"Nach KESt",m:M(num(z,2)+" * 0,75 = "+num(n,2))+" €"}]}}; }
   var j=pick([2,3,4]), E=K*Math.pow(1+p/100,j);
-  return {fmt:"input",q:num(K)+" € werden "+j+" Jahre lang mit "+num(p)+" % pro Jahr verzinst. Die Zinsen bleiben auf dem Konto und werden mitverzinst. Wie hoch ist das Guthaben am Ende? Steuern bleiben hier unberücksichtigt.",
+  return {bild:function(V,roh){ return AB.erste(V,this.fields)<0?null:AB.nah(V[0],K*(1+j*p/100),.02)?{b:null,s:"So wären es jedes Jahr gleich viele Zinsen, immer von "+num(K)+" €. Ab dem zweiten Jahr werden aber auch die Zinsen vom Vorjahr verzinst."}:AB.nah(V[0],E-K,.02)?{b:null,s:"Das sind nur die Zinsen. Gefragt ist das ganze Guthaben."}:AB.nah(V[0],K*(1+p/100),.02)?{b:null,s:"So viel ist es nach einem Jahr. Gefragt ist es nach "+j+" Jahren."}:null; },fmt:"input",q:num(K)+" € werden "+j+" Jahre lang mit "+num(p)+" % pro Jahr verzinst. Die Zinsen bleiben auf dem Konto und werden mitverzinst. Wie hoch ist das Guthaben am Ende? Steuern bleiben hier unberücksichtigt.",
     fields:[{l:"Guthaben",r:Math.round(E*100)/100,tol:.011,u:"€"}],
     tips:["Jedes Jahr wird das Guthaben mit dem Faktor "+num(1+p/100)+" multipliziert.","Nach "+j+" Jahren: "+M(num(K)+" * "+num(1+p/100)+"^"+j)+"."],
     sol:{merk:"Zinseszins: Kapital mal Faktor hoch Anzahl der Jahre.",steps:[{t:"Faktor",m:M("1 + {"+num(p)+"/100} = "+num(1+p/100))},{t:"Guthaben",m:M(num(K)+" * "+num(1+p/100)+"^"+j+" ≈ "+num(E,2))+" €"}]}};
@@ -28848,15 +29178,15 @@ G("pz.zins",3,"M","Zinsen",function(){
 G("pz.promille",3,"L","Promille",function(){
   var t=pick(["bahn","salz","stadt"]);
   if(t==="bahn"){ var s=pick([10,15,20,25,28,30,40]), L=pick([500,1000,1500,2000,2500]);
-    return {fmt:"input",q:"Eine Bahnstrecke steigt mit "+s+" ‰. Wie viele Meter Höhe gewinnt der Zug auf "+num(L)+" m Strecke (waagrecht gemessen)?",fields:[{l:"Höhe",r:s*L/1000,u:"m"}],
+    return {bild:function(V,roh){ return AB.nah(V[0],s*L/100)?{b:null,s:"Du hast mit Prozent gerechnet, also pro Hundert. ‰ heißt pro Tausend."}:null; },fmt:"input",q:"Eine Bahnstrecke steigt mit "+s+" ‰. Wie viele Meter Höhe gewinnt der Zug auf "+num(L)+" m Strecke (waagrecht gemessen)?",fields:[{l:"Höhe",r:s*L/1000,u:"m"}],
       tips:["‰ heißt pro Tausend.","Pro 1000 m Strecke geht es "+s+" m nach oben."],
       sol:{merk:"1 ‰ = 0,1 % = "+M("{1/1000}")+".",steps:[{t:"Rechnung",m:M(num(L)+" * {"+s+"/1000} = "+num(s*L/1000))+" m"}]}}; }
   if(t==="salz"){ var g=pick([33,35,38,40]), kg=pick([2,3,5,10]);
-    return {fmt:"input",q:"Meerwasser enthält etwa "+g+" ‰ Salz. Wie viel Gramm Salz sind in "+kg+" kg Meerwasser?",fields:[{l:"Salz",r:g*kg,u:"g"}],
+    return {bild:function(V,roh){ return AB.nah(V[0],g*kg*10)?{b:null,s:"Du hast mit Prozent gerechnet, also pro Hundert. ‰ heißt pro Tausend."}:AB.nah(V[0],g*kg/1000)?{b:null,s:"Das wären Kilogramm. Gefragt sind Gramm."}:null; },fmt:"input",q:"Meerwasser enthält etwa "+g+" ‰ Salz. Wie viel Gramm Salz sind in "+kg+" kg Meerwasser?",fields:[{l:"Salz",r:g*kg,u:"g"}],
       tips:["1 kg sind 1000 g.",g+" ‰ von 1000 g sind "+g+" g."],
       sol:{merk:"Promille ist ein Anteil pro Tausend.",steps:[{t:"Rechnung",m:M(num(kg*1000)+" * {"+g+"/1000} = "+num(g*kg))+" g"}]}}; }
   var E=pick([12000,15000,24000,30000,40000]), n=pick([2,3,4,5,8]);
-  return {fmt:"input",q:"In einer Stadt mit "+num(E)+" Einwohnerinnen und Einwohnern feiern "+n+" ‰ in einer Woche Geburtstag. Wie viele Personen sind das?",fields:[{l:"Personen",r:E*n/1000}],
+  return {bild:function(V,roh){ return AB.nah(V[0],E*n/100)?{b:null,s:"Du hast mit Prozent gerechnet, also pro Hundert. ‰ heißt pro Tausend."}:null; },fmt:"input",q:"In einer Stadt mit "+num(E)+" Einwohnerinnen und Einwohnern feiern "+n+" ‰ in einer Woche Geburtstag. Wie viele Personen sind das?",fields:[{l:"Personen",r:E*n/1000}],
     tips:["‰ heißt pro Tausend.","Pro 1000 Personen sind es "+n+"."],
     sol:{merk:"Promille: durch 1000, mal Anzahl.",steps:[{t:"Rechnung",m:M(num(E)+" * {"+n+"/1000} = "+num(E*n/1000))}]}};
 });
@@ -30833,6 +31163,7 @@ function deute(v, r) {
 function zvDeut(old){ var F=(old.rows||[]).filter(function(o){ return o.f&&typeof o.f.r==="number"; }); if(!F.length||F.length!==old.rows.length) return "";
   var V=F.map(function(o){ return zvZahl(o.inp.value); }), R=F.map(function(o){ return o.f.r; }); return F.length>1?deute(V,R):deute(V[0],R[0]); }
 function zvZahl(s){ s=String(s).trim().replace(/\s/g,"").replace(/[−–]/g,"-").replace(",","."); var m=/^(-?[\d.]+)\/([\d.]+)$/.exec(s); return m?+m[1]/+m[2]:/^-?[\d.]+$/.test(s)?+s:NaN; }
+function dtKurz(t){ var p=/^(Eine der beiden Zahlen stimmt schon\. |Nur eine Zahl stimmt noch nicht\. )/.exec(t), r=p?t.slice(p[0].length):t; return (p?p[0]:"")+(/^(Beide Zahlen stimmen|Die Beträge stimmen|Der Betrag stimmt|Das ist genau)/.test(r)?r:""); }
 function zvOK(sp){ return {mc:1,luecke:1,zuord:1,tf:1,input:1}[sp.fmt]&&!(sp.fmt==="mc"&&sp.pick===1&&sp.items.length<3)&&!(sp.fmt==="tf"&&sp.items.length<2); }
 function zvSnap(R){ return {b:Array.prototype.map.call(R.el.querySelectorAll("button[aria-pressed]"),function(b){ return b.getAttribute("aria-pressed")==="true"; }),v:(R.rows||[]).map(function(o){ return o.inp.value; })}; }
 function zvBack(sp,snap){ var R=FMT[sp.fmt](sp), b=R.el.querySelectorAll("button[aria-pressed]"); snap.b.forEach(function(on,i){ if(on) b[i].click(); }); (R.rows||[]).forEach(function(o,i){ o.inp.value=snap.v[i]; }); return R; }
