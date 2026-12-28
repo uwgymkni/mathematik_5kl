@@ -17219,10 +17219,11 @@ body.exbeam .exkh select{font:inherit;padding:8px 10px;border-radius:10px}
 .hmfold>.tours,.hmfold>.how{padding:0 16px 16px;margin-top:4px}
 /* Deine Antwort im Bild */
 .abild{--ab-dein:#C22A74;--ab-geg:#1B6FA8;--ab-ziel:#A97400;--ab-gruen:#2E8B57;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;margin:14px 0 0;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--panel)}
+.abild,.fb{scroll-margin:70px 0 16px}
 .abb{flex:1 1 290px;max-width:470px;overflow:hidden;border-radius:9px}.abb svg{display:block;width:100%;height:auto}.abild figcaption{flex:1 1 210px;font:500 1.02rem/1.48 var(--ui,inherit);color:var(--ink)}.abild .dein{color:var(--ab-dein);font-weight:750}
 .ab-g path{stroke:var(--line-2);stroke-width:1;fill:none}.ab-g text{fill:var(--ink-3);font:500 14px var(--ui,sans-serif)}.ab-ax{stroke:var(--ink-3);stroke-width:1.8;fill:none}
 .ab-l{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.ab-l.ab-dein{stroke:var(--ab-dein)}.ab-l.ab-geg{stroke:var(--ab-geg)}.ab-l.ab-geg2{stroke:var(--ab-gruen)}.ab-l.ab-ziel{stroke:var(--ab-ziel);stroke-width:3.4}.ab-l.ab-hilf{stroke:var(--ink-3);stroke-width:2.4;stroke-dasharray:7 7}.ab-l.ab-hilf.ab-v{stroke-dasharray:none;stroke-width:2}.ab-l.ab-st{stroke:var(--ink-2);stroke-width:3.4}.ab-d{fill:none;stroke:var(--ink-3);stroke-width:1.6}
-.ab-f.ab-dein,.ab-p.ab-dein,.ab-t.ab-dein{fill:var(--ab-dein)}.ab-f.ab-geg,.ab-p.ab-geg,.ab-t.ab-geg{fill:var(--ab-geg)}.ab-t.ab-geg2,.ab-f.ab-geg2,.ab-p.ab-geg2{fill:var(--ab-gruen)}.ab-p.ab-ziel,.ab-t.ab-ziel{fill:var(--ab-ziel)}.ab-p.ab-st{fill:var(--ink-2)}.ab-t.ab-ink{fill:var(--ink)}.ab-p{stroke:var(--panel);stroke-width:2.4}
+.ab-f.ab-dein,.ab-p.ab-dein,.ab-t.ab-dein{fill:var(--ab-dein)}.ab-f.ab-geg,.ab-p.ab-geg,.ab-t.ab-geg{fill:var(--ab-geg)}.ab-t.ab-geg2,.ab-f.ab-geg2,.ab-p.ab-geg2{fill:var(--ab-gruen)}.ab-f.ab-grau{fill:var(--ink-3);fill-opacity:.32}.ab-p.ab-ziel,.ab-t.ab-ziel{fill:var(--ab-ziel)}.ab-p.ab-st{fill:var(--ink-2)}.ab-t.ab-ink{fill:var(--ink)}.ab-p{stroke:var(--panel);stroke-width:2.4}
 .ab-t{font:700 18px var(--ui,sans-serif);paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}.ab-gr{font-size:26px}
 .ab-r{stroke-width:2.4}.ab-r.ab-geg{fill:var(--ab-geg);fill-opacity:.15;stroke:var(--ab-geg)}.ab-r.ab-dein{fill:var(--ab-dein);fill-opacity:.1;stroke:var(--ab-dein)}.ab-r.ab-ziel{fill:var(--ab-ziel);fill-opacity:.16;stroke:var(--ab-ziel);stroke-dasharray:7 6}.ab-r.ab-st{fill:none;stroke:var(--ink-3);stroke-width:1.6}.ab-r.ab-an{fill-opacity:.34}
 .ab-l.ab-hohl{fill:var(--panel)}.ab-l.ab-voll.ab-dein{fill:var(--ab-dein)}.ab-l.ab-voll.ab-geg{fill:var(--ab-geg)}.ab-l.ab-voll.ab-geg2{fill:var(--ab-gruen)}
@@ -22016,7 +22017,11 @@ var AB=(function(){
   function el(r){ if(!r||!(r.b||r.s)) return null; var f=document.createElement("figure"), c=document.createElement("figcaption"); f.className="abild"+(r.b?"":" nur"); if(r.b){ var h=r.b.__h, d=document.createElement("div"); d.className="abb";
     if(h){ var H=+r.b.getAttribute("viewBox").split(" ")[3], o=max(0,h[0]-12), u=min(H,h[1]+12); if(u-o>90&&u-o<H-20) r.b.setAttribute("viewBox","0 "+o.toFixed(0)+" 520 "+(u-o).toFixed(0)); }
     d.appendChild(r.b); f.appendChild(d); } c.innerHTML=r.s.replace(/(\d) (cm|m|km|€|%|°)(?![\wäöü])/g,"$1\u00a0$2").replace(/([a-zα-ω]) = (?=[−\d])/g,"$1\u00a0=\u00a0").replace(/…\./g,"…"); f.appendChild(c); return f; }
-  return {ehrlich:ehrlich,E:E,schritt:schritt,geld:geld,streifen:balken,vfeld:vfeld,kurz:kl,el:el,klar:klar,nah:nah,z:z,D:D,feld:feld,rand:rand,gerade:gerade,abgelesen:abgelesen,nullst:nullst,parabel:parabel,waage:waage,system:system,kathete:kathete,winkel:winkel,hoehe:hoehe,tiefe:tiefe,sinus:sinus,cosinus:cosinus,kreis:kreis,tasten:tasten,vAB:vAB,vMitte:vMitte,vNormal:vNormal,vWinkel:vWinkel,vLaenge:vLaenge,vSchnitt:vSchnitt,vNormalLang:vNormalLang,grundwert:grundwert,menge:menge,RAD:RAD};
+  /* Nach dem Auswerten Rückmeldung und Bild ins Fenster holen, nur so weit wie nötig */
+  function sicht(fb,bild){ setTimeout(function(){ var e=bild&&bild.firstChild||fb, r; if(!e||e.hidden) return; r=e.getBoundingClientRect(); if(e!==fb&&!fb.hidden&&fb.getBoundingClientRect().bottom>r.bottom){ e=fb; r=e.getBoundingClientRect(); } if(!r.height||r.bottom<=innerHeight-8) return; try{ e.scrollIntoView({block:r.height>innerHeight-140?"start":"nearest",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}); }catch(x){} },60); }
+  /* Stehen Angabe und Antwort nebeneinander (Tippgeräte mit eigener Tastatur), gehört das Bild unter die Angabe: So bleibt das Eingabefeld im Fenster */
+  function platz(b,l,r){ var L=l.getBoundingClientRect(), R=r.getBoundingClientRect(), z=R.left>=L.right-4&&L.width>=300?l:r; if(b.parentNode!==z) z.appendChild(b); }
+  return {platz:platz,sicht:sicht,ehrlich:ehrlich,E:E,schritt:schritt,geld:geld,streifen:balken,vfeld:vfeld,kurz:kl,el:el,klar:klar,nah:nah,z:z,D:D,feld:feld,rand:rand,gerade:gerade,abgelesen:abgelesen,nullst:nullst,parabel:parabel,waage:waage,system:system,kathete:kathete,winkel:winkel,hoehe:hoehe,tiefe:tiefe,sinus:sinus,cosinus:cosinus,kreis:kreis,tasten:tasten,vAB:vAB,vMitte:vMitte,vNormal:vNormal,vWinkel:vWinkel,vLaenge:vLaenge,vSchnitt:vSchnitt,vNormalLang:vNormalLang,grundwert:grundwert,menge:menge,RAD:RAD};
 })();
 /* Deine Antwort im Bild, zweiter Teil (28.12.2026): Intervalle, Terme, Zahlen, Prozente, Texte. Ergänzt AB aus antwortbild.js, derzeit nur in der 5. Klasse. */
 (function(AB){
@@ -22211,12 +22216,12 @@ function taskCard(sp,cx){
     tipB.lastChild.textContent = tipN<tips.length?"Noch ein Tipp":"Alle Tipps offen"; if(tipN>=tips.length) tipB.disabled=true;
   },"tip");
   if(!tips.length) tipB.hidden=true;
-  var evB=btn(R.twoStep?"Musterlösung zeigen":"Auswerten",function(){ evaluate(); },"prim");
+  var evB=btn(R.twoStep?"Musterlösung zeigen":"Auswerten",function(){ evaluate(); AB.sicht(fb,bildb); },"prim");
   if(cx.exam&&!cx.instant) evB.hidden=true;
   var acts=h("div",{class:"acts"},tipB,h("span",{class:"sp"}),evB);
   var bildb=h("div",{});
   /* sp.bild(V, roh): V sind die eingegebenen Zahlen, roh die Eingaben als Text */
-  function zeigBild(roh,ok){ var r=null, V; if(sp.bild&&roh&&roh.length){ V=roh.map(zvZahl); try{ r=AB.el(AB.ehrlich(sp,V,roh,ok)); }catch(e){ if(window.console) console.error(cx.kind,e); } } clr(bildb); if(r) bildb.append(r); return !!r; }
+  function zeigBild(roh,ok){ var r=null, V; if(sp.bild&&roh&&roh.length){ V=roh.map(zvZahl); try{ r=AB.el(AB.ehrlich(sp,V,roh,ok)); }catch(e){ if(window.console) console.error(cx.kind,e); } } clr(bildb); if(r){ AB.platz(bildb,left,right); bildb.append(r); } return !!r; }
   right.append(acts,hints,fb,bildb);
   card.append(post,solHost);
   var phase=0, lastRes=null, zvB=null;
@@ -22259,7 +22264,7 @@ function taskCard(sp,cx){
     if(cx.onNext) post.append(btn("<span>"+(cx.nextLabel||"Weiter")+"</span>"+IC.next,cx.onNext,res.ok?"prim":""));
     tidy(card);
   }
-  card.addEventListener("keydown",function(e){ if(e.key==="Enter"&&e.target.tagName==="INPUT"&&e.target.type==="text"&&!evB.disabled){ e.preventDefault(); evaluate(); } });
+  card.addEventListener("keydown",function(e){ if(e.key==="Enter"&&e.target.tagName==="INPUT"&&e.target.type==="text"&&!evB.disabled){ e.preventDefault(); evaluate(); AB.sicht(fb,bildb); } });
   tidy(card);
   card.api={R:R,evaluate:evaluate,isSolved:function(){ return solved; },post:post,res:function(){ return lastRes; },
     finish:function(){
