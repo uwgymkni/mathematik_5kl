@@ -22182,6 +22182,11 @@ var AB=(function(){
   AB.satz=AB.satz||S;
   /* Term t mit den Zahlen W prüfen, herauskommen muss soll; text sagt, was mit diesen Zahlen passiert */
   AB.probe=function(t,W,soll,text){ var Q=AB.lies(t||"",Object.keys(W)), w=Q?Q(W):NaN; return !isFinite(w)||abs(w-soll)<=1e-6*(1+abs(soll))?null:S(text+", "+D("dein Term")+" ergibt "+z(w)+"."); };
+  /* Formel aus dem Feld F mit den Zahlen Z prüfen, unbekannte Namen bekommen der Reihe nach 200, 10, 20 */
+  AB.formel=function(t,F,Z){
+    var al=F.vars||(F.r.match(/[a-z]/gi)||["x"]).filter(function(v,j,L){ return L.indexOf(v)===j; }), W={}, P=AB.lies(F.r,al), Q=AB.lies(t||"",al), a, w; al.forEach(function(v,j){ W[v]=Z&&Z[v]!=null?Z[v]:[200,10,20,5][j]; }); a=P?P(W):NaN; w=Q?Q(W):NaN; if(!isFinite(a)||!isFinite(w)||abs(w-a)<=1e-6*(1+abs(a))) return null;
+    var T=al.map(function(v){ return v+" = "+z(W[v]); }), l=T.pop(); return S("Setz zur Probe "+D((T.length?T.join(", ")+" und ":"")+l)+" ein: Herauskommen müssen "+z(a)+", "+D("dein Term")+" ergibt "+z(w)+".");
+  };
   /* mehrere Terme, jeder mit eigener Variablenliste (Feld vars): der erste falsche kommt auf die Waage */
   AB.terme=function(roh,F){
     for(var i=0;i<F.length;i++){ var al=F[i].vars||["x"], P=F[i].kind==="term"&&AB.lies(F[i].r,al), Q=P&&AB.lies(roh[i]||"",al), r=Q&&AB.term(P,Q,al[1],null,null,al[0]); if(r){ if(F.length>1) r.s="Zur "+(i+1)+". Zeile: "+r.s; return r; } } return null;
@@ -25473,7 +25478,7 @@ GV("te.formel","input",function(){
     tips=["Die Grundgebühr fällt einmal an, die Minuten kommen dazu.","100 Cent sind 1 Euro."];
     steps=[{t:"Minutenkosten in Cent.",m:M("m * c")},{t:"Umgerechnet in Euro.",m:M("{m * c/100}")},{t:"Dazu die Grundgebühr.",m:M("K = g + {m * c/100}")}];
   }
-  return {fmt:"input",q:q,fields:[f],tips:tips,sol:{steps:steps,merk:"Formeln aufstellen: erst in Worten klären, was womit multipliziert wird, dann eine Zahlenprobe machen."}};
+  return {bild:function(V,roh){ return AB.formel(roh[0],this.fields[0],{e:2,k:3,t:40,p:24,n:8,x:200,y:6,a:2,g:10,m:30,c:20}); },fmt:"input",q:q,fields:[f],tips:tips,sol:{steps:steps,merk:"Formeln aufstellen: erst in Worten klären, was womit multipliziert wird, dann eine Zahlenprobe machen."}};
 });
 GV("te.formel","4zu6",function(){
   var A1,A2,r,S,T,g=0;
@@ -25647,7 +25652,7 @@ GV("pz.term","input",function(){
     tips=["Jedes Jahr ist ein Faktor. "+num(p)+" % Zinsen: Faktor "+num(1+p/100)+".",num(q2)+" % sind "+num(q2/100)+". Der Faktor ist "+num(1+q2/100)+"."];
     steps=[{t:"Nach dem ersten Jahr.",m:M("K * "+fk(1+p/100))},{t:"Nach "+n+" Jahren.",m:M("K * "+fk(1+p/100)+"^"+n)},{t:"Im letzten Jahr "+num(q2)+" % Zinsen.",m:M("K * "+fk(1+p/100)+"^"+n+" * "+fk(1+q2/100))}];
   }
-  return {fmt:"input",help:t===0?undefined:false,q:q,fields:[f],tips:tips,sol:{steps:steps,merk:"Jede prozentuelle Änderung ist ein Faktor. Mehrere Änderungen: Faktoren multiplizieren."}};
+  return {bild:function(V,roh){ return AB.formel(roh[0],this.fields[0],{x:1000,K:(this.fields[0].vars||[]).length>1?200:1000}); },fmt:"input",help:t===0?undefined:false,q:q,fields:[f],tips:tips,sol:{steps:steps,merk:"Jede prozentuelle Änderung ist ein Faktor. Mehrere Änderungen: Faktoren multiplizieren."}};
 });
 GV("pz.mwst","2aus5",function(){
   var st=pick([20,10]), f=1+st/100, n=pick([150,200,250,400,500,750]), B=Math.round(n*f), rab=Math.round(B*(1-st/100)*100)/100, falsch=Math.round(B*st)/100, steuer=B-n;
@@ -25804,7 +25809,7 @@ GV("fb.tabelle","input",function(){
   var c=pick([["Ein Fahrradverleih verlangt für die ersten ","Stunden","jede weitere Stunde","K","x","Stunden"],["Eine Parkgarage verlangt für die ersten ","Stunden","jede weitere Stunde","P","x","Stunden"],
     ["Ein Campingplatz verlangt für die ersten ","Nächte","jede weitere Nacht","C","x","Nächte"]]);
   var n0=pick([2,3]), p1=pick([6,8,10,12]), p2=pick([3,4,5]), f=function(x){ return x<=n0?p1*x:p1*n0+p2*(x-n0); }, xs=[n0-1,n0+1,n0+3,n0+6];
-  return {fmt:"input",help:false,q:c[0]+(n0===2?"zwei":"drei")+" "+c[1]+" je "+p1+" Euro. Danach kostet "+c[2]+" nur noch "+p2+" Euro. "+M(c[3]+"("+c[4]+")")+" ist der Gesamtpreis für "+M(c[4])+" "+c[5]+". Ergänze die Wertetabelle.",
+  return {bild:function(V,roh){ var i=AB.erste(V,this.fields); if(i<0) return null; var x=xs[i]; return AB.satz(x<=n0?"So lange kostet alles "+p1+" € pro Einheit.":AB.nah(V[i],p1*x)?"Teuer sind nur die ersten "+n0+". Danach kostet jede weitere Einheit nur "+p2+" €.":AB.nah(V[i],p2*x)?"Die ersten "+n0+" kosten mehr, nämlich je "+p1+" €.":AB.nah(V[i],p1*n0+p2*x)?"Die ersten "+n0+" sind hier doppelt gezählt.":"Teil auf: die ersten "+n0+" zu je "+p1+" €"+(x-n0>1?", die übrigen "+(x-n0)+" zu je ":" und eine weitere zu ")+p2+" €."); },fmt:"input",help:false,q:c[0]+(n0===2?"zwei":"drei")+" "+c[1]+" je "+p1+" Euro. Danach kostet "+c[2]+" nur noch "+p2+" Euro. "+M(c[3]+"("+c[4]+")")+" ist der Gesamtpreis für "+M(c[4])+" "+c[5]+". Ergänze die Wertetabelle.",
     fields:xs.map(function(x){ return {l:M(c[3]+"("+x+") ="),r:f(x),u:"€",w:x<=n0?x+" · "+p1+".":n0+" · "+p1+" + "+(x-n0)+" · "+p2+"."}; }),
     tips:["Schreib zuerst auf, was jede einzelne Einheit kostet: "+p1+", "+p1+(n0===3?", "+p1:"")+", "+p2+", "+p2+", …","Der Gesamtpreis ist die Summe aller Einzelpreise bis dahin."],
     sol:{viz:vPlane([0,n0+7],[0,Math.ceil(f(n0+6)/10+1)*10],{W:600,H:400,xl:c[5],yl:"€",sx:1,sy:10}),steps:[
@@ -27946,7 +27951,7 @@ T("e5",10,"L","qg.gemischt","Herausheben",SRC_O,function(){ return {
 }; });
 
 T("e6",10,"L","qg.grafisch","Lösungen ablesen",SRC_O,function(){ return {
-  bild:function(V,roh){ var E=[{a:1,b:0,c:-4,L:[-2,2]}]; for(var i=0;i<E.length;i++){ var W=parseMenge(roh[i],true); if(W&&!mEq(W,E[i].L)){ var r=AB.menge(W,E[i].L,function(x){ return E[i].a*x*x+E[i].b*x+E[i].c; }); r.s=(E.length>1?"Zur "+(i+1)+". Gleichung: ":"")+r.s; return r; } } return null; },fmt:"input", q:"Die Abbildung zeigt den Graphen der Funktion "+M("f")+" mit "+M("f(x) = x^2 - 4")+". Lies die Lösungsmenge der Gleichung "+M("x^2 - 4 = 0")+" ab. "+LSET,
+  bild:function(V,roh){ if((parseMenge(roh[0],true)||[1]).length===0) return AB.satz("Denk dir die waagrechte Linie dazu, die zur rechten Seite gehört. Trifft sie die Parabel?"); var E=[{a:1,b:0,c:-4,L:[-2,2]}]; for(var i=0;i<E.length;i++){ var W=parseMenge(roh[i],true); if(W&&!mEq(W,E[i].L)){ var r=AB.menge(W,E[i].L,function(x){ return E[i].a*x*x+E[i].b*x+E[i].c; }); r.s=(E.length>1?"Zur "+(i+1)+". Gleichung: ":"")+r.s; return r; } } return null; },fmt:"input", q:"Die Abbildung zeigt den Graphen der Funktion "+M("f")+" mit "+M("f(x) = x^2 - 4")+". Lies die Lösungsmenge der Gleichung "+M("x^2 - 4 = 0")+" ab. "+LSET,
   fig:gfig(480,420,[-4,4],[-5,5],"x","y",1,1,function(P){ P.fn(qf(1,0,-4),"--dx",3); }),
   fields:[Lf([-2,2],"Dort schneidet der Graph die "+M("x")+"-Achse.")],
   tips:["Gesucht sind die Stellen, an denen "+M("f(x) = 0")+" ist.","Wo trifft der Graph die "+M("x")+"-Achse?"],
@@ -28450,7 +28455,7 @@ G("qg.grafisch",10,"M","Gleichung grafisch lösen",function(){
 GV("qg.grafisch","input",function(){
   var p=qGr(), yr=qGrRange(p);
   function dr(P){ P.fn(qf(p.a,0,p.c),"--dx",3); }
-  return {fmt:"input",q:"Die Abbildung zeigt den Graphen von "+M("f(x) = "+qterm(p.a,0,p.c))+". Lies die Lösungsmenge der Gleichung "+M(qterm(p.a,0,p.c)+" = "+fk(p.d))+" ab. "+LSET,
+  return {bild:function(V,roh){ if((parseMenge(roh[0],true)||[1]).length===0) return AB.satz("Denk dir die waagrechte Linie dazu, die zur rechten Seite gehört. Trifft sie die Parabel?"); var E=[{a:p.a,b:0,c:p.c-p.d,L:[-p.r,p.r]}]; for(var i=0;i<E.length;i++){ var W=parseMenge(roh[i],true); if(W&&!mEq(W,E[i].L)){ var r=AB.menge(W,E[i].L,function(x){ return E[i].a*x*x+E[i].c; }); r.s=(E.length>1?"Zur "+(i+1)+". Gleichung: ":"")+r.s; return r; } } return null; },fmt:"input",q:"Die Abbildung zeigt den Graphen von "+M("f(x) = "+qterm(p.a,0,p.c))+". Lies die Lösungsmenge der Gleichung "+M(qterm(p.a,0,p.c)+" = "+fk(p.d))+" ab. "+LSET,
     fig:gfig(480,440,[-4,4],yr,"x","y",1,1,dr),fields:[Lf([-p.r,p.r],"Schnittpunkte mit der Linie "+M("y = "+fk(p.d))+".")],
     tips:["Denk dir die waagrechte Linie "+M("y = "+fk(p.d))+".","Lies die ersten Koordinaten der Schnittpunkte ab."],
     sol:{viz:vQ([-4,4],yr,{W:480,H:440,pre:dr}),merk:"Lösungen von "+M("f(x) = d")+": erste Koordinaten der Schnittpunkte mit "+M("y = d")+".",steps:[{t:"Linie und Schnittpunkte.",a:function(V){ V.L(0,p.d,"--gold"); V.Pt(-p.r,p.d,"","--rise",.4); V.Pt(p.r,p.d,"","--rise",.4); }},{t:"Ergebnis.",m:qL([-p.r,p.r])}]}};
@@ -29227,11 +29232,11 @@ G("zm.dual",1,"M","Dualzahlen",function(){
 G("fb.indirekt",4,"M","Indirekt proportional",function(){
   var t=pick(["arbeit","tempo","stueck"]), x1, y1, x2, k;
   if(t==="arbeit"){ do { x1=ri(2,8); y1=ri(3,12); x2=ri(2,10); } while(x2===x1||(x1*y1)%x2); k=x1*y1;
-    return {fmt:"input",q:x1+" Leute brauchen für eine Arbeit "+y1+" Stunden. Wie lange brauchen "+x2+" Leute, wenn alle gleich schnell arbeiten?",fields:[{l:"Zeit",r:k/x2,u:"Stunden"}],
+    return {bild:function(V,roh){ var i=AB.erste(V,this.fields); if(i<0) return null; var v=V[0]; if(v<=0) return AB.satz("Eine Dauer ist immer länger als 0."); return AB.satz(AB.nah(v,y1*x2/x1)?"So wäre es direkt proportional: "+(x2>x1?"mehr Leute, mehr Zeit":"weniger Leute, weniger Zeit")+". Hier ist es umgekehrt.":"Mach die Probe: "+x1+" · "+y1+" sind "+k+" Arbeitsstunden, bei dir wären es "+x2+" · "+AB.D(num(v))+" = "+AB.z(x2*v)+"."); },fmt:"input",q:x1+" Leute brauchen für eine Arbeit "+y1+" Stunden. Wie lange brauchen "+x2+" Leute, wenn alle gleich schnell arbeiten?",fields:[{l:"Zeit",r:k/x2,u:"Stunden"}],
       tips:["Mehr Leute, weniger Zeit: indirekt proportional.","Das Produkt Leute · Stunden bleibt gleich: "+x1+" · "+y1+" = "+k+"."],
       sol:{merk:"Indirekt proportional heißt: "+M("x * y")+" bleibt gleich. Verdoppelt sich "+M("x")+", halbiert sich "+M("y")+".",steps:[{t:"Gesamtarbeit",m:M(x1+" * "+y1+" = "+k)},{t:"Aufteilen",m:M(k+" : "+x2+" = "+num(k/x2))}]}}; }
   if(t==="tempo"){ var s=pick([120,180,240,300]), v1=pick([40,60,80]), v2; do v2=pick([30,40,50,60,80,100,120]); while(v2===v1||(s/v2)%.25);
-    return {fmt:"input",q:"Mit "+v1+" km/h dauert eine Fahrt "+num(s/v1)+" Stunden. Wie lange dauert sie mit "+v2+" km/h?",fields:[{l:"Zeit",r:s/v2,u:"Stunden"}],
+    return {bild:function(V,roh){ var i=AB.erste(V,this.fields); if(i<0) return null; var v=V[0]; if(v<=0) return AB.satz("Eine Dauer ist immer länger als 0."); return AB.satz(AB.nah(v,s/v1*v2/v1)?"So wäre es direkt proportional. "+(v2>v1?"Schneller":"Langsamer")+" heißt aber "+(v2>v1?"kürzer":"länger")+".":"Mach die Probe: Mit "+v2+" km/h kommt man in "+AB.D(num(v)+" h")+" "+AB.z(v2*v)+" km weit. Die Strecke ist aber "+v1+" · "+num(s/v1)+" = "+s+" km lang."); },fmt:"input",q:"Mit "+v1+" km/h dauert eine Fahrt "+num(s/v1)+" Stunden. Wie lange dauert sie mit "+v2+" km/h?",fields:[{l:"Zeit",r:s/v2,u:"Stunden"}],
       tips:["Schneller heißt kürzer: indirekt proportional.","Die Strecke "+M("v * t")+" bleibt gleich."],
       sol:{merk:"Bei gleicher Strecke ist die Fahrzeit indirekt proportional zur Geschwindigkeit.",steps:[{t:"Strecke",m:M(v1+" * "+num(s/v1)+" = "+s)+" km"},{t:"Neue Zeit",m:M(s+" : "+v2+" = "+num(s/v2))+" h"}]}}; }
   var T=[[[1,24],[2,12],[3,8],[4,6]],[[1,5],[2,10],[3,15],[4,20]],[[1,12],[2,10],[3,8],[4,6]],[[2,9],[3,6],[6,3],[9,2]]], ok=pick([0,3]);
