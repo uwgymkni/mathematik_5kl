@@ -2,6 +2,25 @@
 <html lang="de-AT">
 <head>
 <meta charset="utf-8">
+<script id="schutz">/* Schutz vor Browser-Erweiterungen (29.12.2026): Manche ersetzen append und Verwandte durch eigene Fassungen, die an reinem Text scheitern
+   („element.nodeName.toLowerCase“, Safari). Hier wird Text vorher zu einem Textknoten, egal wer zuerst da war. */
+(function () {
+  var K = ['append', 'prepend', 'replaceChildren', 'before', 'after', 'replaceWith'], tief = 0;
+  function einer(P, n) {
+    var echt = P[n], innen = echt; if (!echt || echt.om) return;
+    function ich() {
+      for (var a = [], i = 0; i < arguments.length; i++) { var x = arguments[i]; a.push(x && x.nodeType ? x : document.createTextNode(String(x))); }
+      if (!a.length) { if (n === 'replaceChildren') this.textContent = ''; else if (n === 'replaceWith') this.remove(); return; }
+      if (tief) return echt.apply(this, a);
+      tief++; try { return innen.apply(this, a); } finally { tief--; }
+    }
+    ich.om = 1;
+    try { Object.defineProperty(P, n, { configurable: true, enumerable: true, get: function () { return ich; }, set: function (v) { if (typeof v === 'function' && v !== ich) innen = v; } }); } catch (e) { }
+  }
+  function setz() { [Element, CharacterData, DocumentFragment, Document].forEach(function (C) { K.forEach(function (n) { if (Object.prototype.hasOwnProperty.call(C.prototype, n)) einer(C.prototype, n); }); }); }
+  setz(); document.addEventListener('DOMContentLoaded', setz); addEventListener('load', setz);
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -40254,7 +40273,7 @@ function docOf(mod, mode, kopf) {
   var head = (kopf || "") + "<scr" + "ipt>window.OMQ=" + JSON.stringify(mode ? "?" + mode : "") + ";<\/script>";
   head += "<scr" + "ipt>(function(){function s(){setTimeout(function(){try{var t=document.querySelector('.tb-t');parent.postMessage({om5:'hash',h:location.hash.slice(1),t:t?t.textContent:''},'*');}catch(e){}},90);}addEventListener('hashchange',s);addEventListener('load',s);})();<\/script>";
   if (ISART) head += "<scr" + "ipt>window.print=function(){try{parent.OMHUB.printDoc(document);}catch(e){}};<\/script>";
-  return inject(html, head);
+  return inject(html, document.getElementById("schutz").outerHTML + head);
 }
 /* Über http als blob:. Per Doppelklick geöffnet hätte ein blob: in Chrome keinen Zugriff auf Speicher und Startseite,
    darum dort als srcdoc. Dessen Adresse ist about:srcdoc, die Basis macht #-Verweise und replaceState möglich. */
