@@ -5789,7 +5789,7 @@ station({
           glT(pl.top, pl.X(-5.8), pl.Y(8.2), 'I', { st: 'font:800 24px var(--serif);fill:var(--dx)' }); glT(pl.top, pl.X(-5.2), pl.Y(8.2), 'II', { st: 'font:800 24px var(--serif);fill:var(--dy)' });
           let r;
           if (k1 === k2) { r = d1 === d2 ? ['inf', '<b>Unendlich viele Lösungen.</b> Beide Gleichungen beschreiben dieselbe Gerade, jeder ihrer Punkte passt.'] : ['none', '<b>Keine Lösung.</b> Gleiche Steigung, verschiedener Abschnitt: Die Geraden sind parallel und schneiden sich nie.']; }
-          else { const x = (d2 - d1) / (k1 - k2), y = k1 * x + d1; r = ['one', `<b>Genau eine Lösung:</b> <i>x</i> = ${fmt(x, 2)}, <i>y</i> = ${fmt(y, 2)}`]; if (x >= -6 && x <= 8 && y >= -5 && y <= 9) glDot(pl, pl.top, x, y, 'var(--ink)', ZU ? 'S' : `S(${fmt(x, 2)} | ${fmt(y, 2)})`); }
+          else { const x = (d2 - d1) / (k1 - k2), y = k1 * x + d1; r = ['one', `<b>Genau eine Lösung:</b> <i>x</i> = ${fmt(x, 2)}, <i>y</i> = ${fmt(y, 2)}`]; if (x >= -6 && x <= 8 && y >= -5 && y <= 9) glDot(pl, pl.top, x, y, 'var(--ink)', ZU ? 'S' : `S(${fmt(x, 2)} | ${fmt(y, 2)})`, k1 * k2 < 0 ? { dx: 26, dy: 7 } : Math.max(k1, k2) > 0 ? { dx: 16, dy: 28 } : {}); }
           seen.add(r[0]);
           info.innerHTML = `<div class="glst"><div class="gle" style="color:var(--dx)">I: ${glLin(k1, d1)}</div></div><div class="glst"><div class="gle" style="color:var(--dy)">II: ${glLin(k2, d2)}</div></div><div class="glmsg">${ZU ? '' : r[1]}</div>`; if (ZU) info.lastChild.append(h('button', { class: 'btn primary', type: 'button', onclick: () => { ZU = false; draw(); } }, 'Lösung zeigen'));
           if (seen.size === 3) s.done('<b>Drei Fälle gesehen.</b> Schneiden: eine Lösung. Parallel: keine. Aufeinander: unendlich viele.');
@@ -5863,7 +5863,7 @@ station({
             const x = DTR(-4, 5), y = DTR(-4, 5), a = DTR(1, 4), b = DTR(-3, 3), c = DTR(1, 3), d = DTR(-3, 3);
             if (!b || !d || a * d - b * c === 0) continue;
             const r1 = a * x + b * y, r2 = c * x + d * y, eq = (p, q, r) => `${glTerm(p, 0)} ${q < 0 ? '−' : '+'} ${Math.abs(q) === 1 ? '' : Math.abs(q)}<i>y</i> = ${fmt(r, 0)}`;
-            return { q: `I: ${eq(a, b, r1)} &nbsp;&nbsp; II: ${eq(c, d, r2)}`, f: [{ l: '<i>x</i> =', a: x }, { l: '<i>y</i> =', a: y }], bild: V => AB.system([a, b, r1], [c, d, r2], V, [x, y]), sol: `<i>x</i> = ${x}, <i>y</i> = ${y}. Probe: ${a} · ${DTP(x)} ${b < 0 ? '−' : '+'} ${Math.abs(b)} · ${DTP(y)} = ${fmt(r1, 0)} ✓` };
+            return { q: `I: ${eq(a, b, r1)} &nbsp;&nbsp; II: ${eq(c, d, r2)}`, f: [{ l: '<i>x</i> =', a: x }, { l: '<i>y</i> =', a: y }], bild: V => AB.system([a, b, r1], [c, d, r2], V, [x, y]), sol: `<i>x</i> = ${fmt(x, 0)}, <i>y</i> = ${fmt(y, 0)}. Probe: ${a} · ${DTP(x)} ${b < 0 ? '−' : '+'} ${Math.abs(b)} · ${DTP(y)} = ${fmt(r1, 0)} ✓` };
           }
         };
         el.append(h('div', { class: 'exc' }, h('p', { class: 'q' }, 'Löse das Gleichungssystem.'), nRun(gen, 3, () => s.done('<b>Drei in Folge.</b> Die Probe dauert zehn Sekunden und rettet bei der Schularbeit Punkte.'))));
@@ -11752,7 +11752,7 @@ function qsFw(play) {
       L1.thru(x1, 0, 1); L2.thru(x2, 0, 1); cv.f(x => (x - x1) * (x - x2)); g1.at(x1, 0); g2.at(x2, 0); gu.at(u, 0);
       b1.to(u - .09, 0, u - .09, a); b2.to(u + .09, 0, u + .09, b); vl.to(u, 0, u, c); pd.at(u, c); pt.at(u, c, fmt(c, 2), 12, c >= 0 ? -10 : 22);
       const zone = (u === x1 || u === x2) ? 'zero' : (u > lo && u < hi) ? 'in' : 'out'; seen[zone] = 1;
-      qsRows(box, [[`<b>${M('y')} = ${vieF(x1, x2)}</b>`, 'Parabel als Produkt zweier Linearfaktoren'], [`An der Stelle ${xx} = ${fmt(u, 2)}:`, ''], [`<span class="cgo">${fmt(u, 2)} − ${vieSgn(x1)} = ${fmt(a, 2)}</span> · <span style="color:var(--dy)">${fmt(u, 2)} − ${vieSgn(x2)} = ${fmt(b, 2)}</span>`, `Produkt <b class="cdx">${fmt(c, 2)}</b>`]]);
+      qsRows(box, [[`<b>${M('y')} = ${vieF(x1, x2)}</b>`, 'Parabel als Produkt zweier Linearfaktoren'], [`An der Stelle ${xx} = ${fmt(u, 2)}:`, ''], [`<span class="cgo">(${fmt(u, 2)} − ${vieSgn(x1)})</span> · <span style="color:var(--dy)">(${fmt(u, 2)} − ${vieSgn(x2)})</span> = <span class="cgo">${vieSgn(a)}</span> · <span style="color:var(--dy)">${vieSgn(b)}</span>`, `Produkt <b class="cdx">${fmt(c, 2)}</b>`]]);
       say.innerHTML = zone === 'zero' ? `<b>Ein Faktor ist null, also ist das Produkt null.</b> Darum schneidet die Parabel die Achse genau bei ${VXS(1)} und ${VXS(2)}.` : zone === 'in' ? '<b>Plus mal minus ergibt minus.</b> Zwischen den Lösungen ist die Parabel negativ.' : '<b>Gleiche Vorzeichen ergeben plus.</b> Links von beiden Lösungen sind beide Faktoren negativ, rechts beide positiv.';
       if (seen.in && seen.out && seen.zero) s.done('<b>Gesehen.</b> (x − x₁)(x − x₂) ist null bei den Lösungen, negativ dazwischen und positiv außerhalb.');
     };
@@ -13346,7 +13346,7 @@ Object.assign(GLOSS, {
   },
   prozent: {
     t: 'Prozent als Dezimalzahl', p: `<p>Prozent heißt „von hundert“. 23 % sind 23 von 100, also 0,23. Umgekehrt wird aus 0,06 durch Multiplizieren mit 100 wieder 6 %.</p>`,
-    build(el) { el.append(h('div', { class: 'gq' }, '23 % = ', FR('23', '100'), ' = 0,23   ·   0,06 = 6 %')); }
+    build(el) { el.append(h('div', { class: 'gq', html: '23 % = ' + FR('23', '100') + ' = 0,23<br>0,06 = 6 %' })); }
   }
 });
 GDETECT = [['pyth', /Pythagoras|Hypotenuse.*² |a² \+ b²/], ['wsumme', /180°|90° − α|Winkelsumme/], ['aehnlich', /ähnlich|vergrößert|Kopie/], ['umformen', /im Nenner|umformen|Gleichung lösen/], ['steigung', /Steigung|Steigungsdreieck/], ['prozent', /Steigung in Prozent|Prozent heißt/]];
@@ -17097,7 +17097,7 @@ svg.trisvg text{font-family:var(--ui,system-ui)}
   .phd b{display:block;font-size:15pt}.phd span{font-size:9.5pt}
   .ptask{break-inside:avoid;border:1px solid #999;border-radius:8px;padding:8px 12px;margin:0 0 8px}
   .ptk{display:flex;justify-content:space-between;font-size:9.5pt;margin-bottom:2px}
-  .pfig svg{width:200px;max-height:170px;height:auto;display:block}
+  .pfig svg{width:270px;max-height:230px;height:auto;display:block}
   .pans button{color:#000!important;background:#fff!important;border:1px solid #999!important;min-height:0!important;padding-top:3px!important;padding-bottom:3px!important;box-shadow:none!important}
   .pans>div[style*="grid"]{grid-template-columns:1fr 1fr;gap:5px!important}
   .pans .padsw,.pans .btn.ghost{display:none!important}.pans ::placeholder{color:transparent!important}
@@ -17110,9 +17110,9 @@ svg.trisvg text{font-family:var(--ui,system-ui)}
   .pans .why{display:none}.psheet.sol .pans .why{display:block;font-size:9pt}
   .pans input{border:0!important;border-bottom:1px solid #000!important;background:#fff!important}
   .pans textarea{display:none}
-  .pspace{height:28mm;border:1px dashed #bbb;border-radius:6px;margin-top:6px}
+  .pspace{overflow:hidden;height:28mm;border:1px dashed #bbb;border-radius:6px;margin-top:6px}
   .ptour h4{margin:10px 0 4px;font-size:12pt}
-  .pans .digitpad,.pans .kbd,.pans .pad{display:none!important}
+  .pans .digitpad,.pans .kbd,.pans .pad,.pans .ivctl,.pans .fig>.small{display:none!important}
 }
 /* ---------- Übungsmodus: Stoffleiste, Kapitel, Unterkapitel ---------- */
 .sbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:18px 0 6px;padding:12px 16px;border-radius:14px;background:var(--panel);border:1.5px solid var(--line)}
@@ -17333,6 +17333,7 @@ button,input,textarea{font:inherit;color:inherit}
 .fr>span:last-child{padding:.06em .22em 0}
 .rt>span{border-top:1.5px solid currentColor;padding:0 .12em 0 .06em;margin-left:-.02em}
 .set{font-family:var(--ff-serif);font-weight:600}
+@media(max-width:480px){.stem .m,.zq .m,.zopt .m,.qitem .m,.opt .m,.qitem .m .nw{white-space:normal}}
 .nw{white-space:nowrap}
 
 /* ---------- Schiene ---------- */
@@ -21402,11 +21403,12 @@ FMT.input=function(sp){
   if(TOUCH){
     var vars=[]; sp.fields.forEach(function(f){ if(f.kind!=="term") return; var v=f.vars; if(!v){ try{ v=TE.parse(f.r).vars; }catch(x){ v=[]; } }
       v.forEach(function(c){ if(vars.indexOf(c)<0) vars.push(c); }); });
-    var K=anySet?[["7","8","9","{","}"],["4","5","6","[","]"],["1","2","3","(",")"],["0",",","−",";","∞"],["∅","del","next3"]]:anyTerm?[["7","8","9","(",")"],["4","5","6","+","−"],["1","2","3","·","/"],["0",",","²","^","del"]]:[["7","8","9","del"],["4","5","6","−"],["1","2","3","/"],["0",",","next"]];
+    var hatM=sp.fields.some(function(f){ return f.kind==="menge"; }), K=anySet?[["7","8","9","{","}"],["4","5","6","[","]"],["1","2","3","(",")"],["0",",","−",";","∞"],hatM?["∅","/","del","next2"]:["∅","del","next3"]]:anyTerm?[["7","8","9","(",")"],["4","5","6","+","−"],["1","2","3","·","/"],["0",",","²","^","del"]]:[["7","8","9","del"],["4","5","6","−"],["1","2","3","/"],["0",",","next"]];
     pad=h("div",{class:"pad"+(anyTerm||anySet?" t5":""),"aria-label":"Tastatur"});
     K.forEach(function(r){ r.forEach(function(k){
       if(k==="del") pad.append(key("⌫",function(){ ins("del"); },"fn","Zeichen löschen"));
       else if(k==="next"){ pad.append(rows.length>1?key("nächstes Feld",nextField,"fn w2"):h("span",{class:"w2"})); }
+      else if(k==="next2"){ pad.append(rows.length>1?key("nächstes Feld",nextField,"fn w2"):h("span",{class:"w2"})); }
       else if(k==="next3"){ pad.append(rows.length>1?key("nächstes Feld",nextField,"fn w3"):h("span",{class:"w3"})); }
       else if(k==="²") pad.append(key("<i class='bx'></i><sup>2</sup>",function(){ ins("²"); },"op","hoch 2"));
       else if(k==="^") pad.append(key("<i class='bx'></i><sup><i class='bx'></i></sup>",function(){ ins("^"); },"op","hoch"));
@@ -21424,7 +21426,7 @@ FMT.input=function(sp){
   } else if(anySet){
     var keys2=h("div",{class:"keys","aria-label":"Zeichen einfügen"});
     var hasM=sp.fields.some(function(f){ return f.kind==="menge"||f.kind==="mi"; }), hasI=sp.fields.some(function(f){ return f.kind==="iv"||f.kind==="mi"; });
-    (hasM&&hasI?["{","}",";","∞","−","∅"]:hasM?["{","}",";","−","∅"]:[";","∞","−"]).forEach(function(k){ keys2.append(key(k,function(){ ins(k); })); });
+    (hasM&&hasI?["{","}",";","∞","−","∅"]:hasM?["{","}",";","−","/","∅"]:[";","∞","−"]).forEach(function(k){ keys2.append(key(k,function(){ ins(k); })); });
     box.append(keys2);
   } else if(anyTerm){
     var keys=h("div",{class:"keys","aria-label":"Zeichen einfügen"});
@@ -21432,6 +21434,7 @@ FMT.input=function(sp){
     box.append(keys);
   }
   function judge(f,raw){
+    if(!String(raw).trim()) return {ok:false,note:"Keine Eingabe. "};
     if(f.kind==="menge"||f.kind==="iv"||f.kind==="mi"){
       var t=String(raw).trim(), isIv=/^[\[\]\(]/.test(t), wantIv=f.kind==="iv"||(f.kind==="mi"&&f.iv);
       if(isIv){ var p=parseIv(t);
@@ -21648,7 +21651,7 @@ FMT.zline=function(sp){
     check:function(){
       done=true; svg.style.cursor="default";
       var ok=Math.abs(val-sp.target)<=(sp.tol||0.08);
-      if(!ok){ S("line",{x1:X(sp.target),y1:92,x2:X(sp.target),y2:140,stroke:"var(--rise)","stroke-width":"2.5"},g1);
+      if(!ok){ S("line",{x1:X(sp.target),y1:92,x2:X(sp.target),y2:sp.step&&Math.abs(sp.target/sp.step-Math.round(sp.target/sp.step))<1e-9?104:132,stroke:"var(--rise)","stroke-width":"2.5"},g1);
         S("circle",{cx:X(sp.target),cy:92,r:"7",fill:"var(--rise)",stroke:"var(--panel)","stroke-width":"2"},g1);
         S("text",{x:X(sp.target),y:147,"text-anchor":X(sp.target)>W-120?"end":X(sp.target)<120?"start":"middle","font-size":"14","font-weight":"700",fill:"var(--rise)"},g1).textContent=sp.targetLabel||"hier liegt die Zahl"; }
       return {ok:ok,msg:ok?"":"Dein Marker steht bei etwa "+M(num(Math.round(val*100)/100).replace("−","-"))+U0+"."}; },
@@ -22353,7 +22356,7 @@ function taskCard(sp,cx){
     var gain=cx.onDone?cx.onDone(res.ok,{tips:tipN}):0;
     fb.hidden=false; fb.className="fb "+(res.ok?"ok":"no");
     if(cx.exam) fb.innerHTML=(cx.score?cx.score(res):"")+"<b class='v'>"+(res.ok?"Richtig.":res.blank?"Nicht bearbeitet.":(res.frac>=.5?"Teilweise richtig.":"Nicht richtig."))+"</b> "+(res.msg||"");
-    else fb.innerHTML=(res.ok&&gain?"<span class='gain'>+"+gain+" hm</span>":"")+"<b class='v'>"+(res.ok?pick(PRAISE):R.twoStep?"Noch nicht vollständig.":"So geht es:")+"</b> "+(res.ok||R.twoStep?res.msg||"":{input:R.rows&&R.rows.length>1?"Die richtigen Ergebnisse stehen jetzt bei den Feldern.":"Das richtige Ergebnis steht jetzt beim Feld.",tf:"Unter jeder Zeile steht die Begründung.",luecke:"Unter dem Satz steht, was in die Lücken gehört.",zuord:"Bei jeder Zeile steht der richtige Buchstabe.",sort:"Unten steht zu jeder Karte die Begründung.",vfill:"Unten stehen die richtigen Zahlen.",vsort:"Unten steht, wohin die roten Zahlen gehören.",zline:"Die gesuchte Stelle ist jetzt grün."}[sp.fmt]||(sp.fmt==="mc"?"Unter jeder Antwort steht, warum sie zutrifft oder nicht.":res.msg)||"")+
+    else fb.innerHTML=(res.ok&&gain?"<span class='gain'>+"+gain+" hm</span>":"")+"<b class='v'>"+(res.ok?pick(PRAISE):R.twoStep?"Noch nicht vollständig.":"So geht es:")+"</b> "+(res.ok||R.twoStep?res.msg||"":{input:R.rows&&R.rows.length>1?"Die richtigen Ergebnisse stehen jetzt bei den Feldern.":"Das richtige Ergebnis steht jetzt beim Feld.",tf:"Unter jeder Zeile steht die Begründung.",luecke:"Unter dem Satz steht, was in die Lücken gehört.",zuord:"Bei jeder Zeile steht der richtige Buchstabe.",sort:"Unten steht zu jeder Karte die Begründung.",vfill:"Unten stehen die richtigen Zahlen.",vsort:"Die roten Zahlen stehen jetzt im richtigen Feld.",zline:"Die gesuchte Stelle ist jetzt grün."}[sp.fmt]||(sp.fmt==="mc"?"Unter jeder Antwort steht, warum sie zutrifft oder nicht.":res.msg)||"")+
       (res.ok&&sp.after?" "+sp.after:"");
     clr(post); post.hidden=false;
     if(sp.sol){
@@ -22401,7 +22404,7 @@ function parseMenge(s,dec){
   if(s.charAt(0)==="{"){ if(s.charAt(s.length-1)!=="}") return null; s=s.slice(1,-1).trim(); if(!s) return []; }
   if(/[{}\[\]()∅∞]/.test(s)) return null;
   var parts=s.indexOf(";")>=0?s.split(";"):(!dec&&s.indexOf(",")>=0?s.split(","):s.split(" ")), out=[];
-  for(var i=0;i<parts.length;i++){ var p=parts[i].trim(); if(!p) continue; if(!/^[+-]?\d+([.,]\d+)?$/.test(p)) return null; out.push(parseFloat(p.replace(",","."))); }
+  for(var i=0;i<parts.length;i++){ var p=parts[i].trim(); if(!p) continue; var q=/^([+-]?\d+(?:[.,]\d+)?)(?: ?\/ ?(\d+))?$/.exec(p); if(!q||q[2]&&!+q[2]) return null; out.push(parseFloat(q[1].replace(",","."))/(+q[2]||1)); }
   return out.length?out:null;
 }
 /* Intervalle: {a, b, ao, bo}; ao heißt „linker Rand gehört nicht dazu“ */
@@ -22664,14 +22667,14 @@ FMT.venn=function(sp){
 
 /* Zahlen in die Felder eines Venn-Diagramms einsortieren */
 FMT.vsort=function(sp){
-  var B=vennBase(sp.n,{names:sp.names,omega:sp.omega}), place={}, cur=null, done=false, res=false;
+  var B=vennBase(sp.n,{names:sp.names,omega:sp.omega}), place={}, rot={}, cur=null, done=false, res=false;
   var tray=h("div",{class:"numtray"}), chips=[], whys=h("div",{class:"whys"});
   function lab(it){ return it.s!=null?it.s:num(it.v); }
   function draw(){
     clr(B.marks);
     B.keys.forEach(function(k){
       var list=sp.items.filter(function(it,i){ return place[i]===k; });
-      B.many(k,list.map(lab),function(v){ if(!res) return "--ink"; var it=sp.items.filter(function(x){ return lab(x)===v; })[0]; return it.k===k?"--rise":"--fall"; });
+      B.many(k,list.map(lab),function(v){ return !res?"--ink":sp.items.some(function(x,i){ return rot[i]&&lab(x)===v; })?"--fall":"--rise"; });
     });
     chips.forEach(function(c,i){ c.classList.toggle("used",place[i]!=null); c.classList.toggle("sel",cur===i);
       c.setAttribute("aria-pressed",cur===i?"true":"false"); });
@@ -22691,10 +22694,10 @@ FMT.vsort=function(sp){
       return n?(n===1?"Eine Zahl ist noch nicht einsortiert.":n+" Zahlen sind noch nicht einsortiert."):true; },
     check:function(){
       done=true; res=true; var bad=0;
-      sp.items.forEach(function(it,i){ if(place[i]!==it.k){ bad++; whys.append(h("div",{html:"<b>"+lab(it)+"</b> gehört in das Feld "+SR(fieldExpr(it.k,B.names))+". "+(it.w||"")})); } });
+      sp.items.forEach(function(it,i){ if(place[i]!==it.k){ bad++; rot[i]=1; place[i]=it.k; whys.append(h("div",{html:"<b>"+lab(it)+"</b> gehört in das Feld "+SR(fieldExpr(it.k,B.names))+". "+(it.w||"")})); } });
       chips.forEach(function(c){ c.disabled=true; });
       draw();
-      return {ok:!bad,msg:bad?(bad===1?"Eine Zahl liegt falsch.":bad+" Zahlen liegen falsch.")+" Sie sind im Bild rot, darunter steht, wohin sie gehören.":""}; },
+      return {ok:!bad,msg:bad?bad===1?"Eine Zahl stimmt nicht. Sie steht jetzt rot im richtigen Feld.":bad+" Zahlen stimmen nicht. Sie stehen jetzt rot im richtigen Feld.":""}; },
     solve:function(){ sp.items.forEach(function(it,i){ place[i]=it.k; }); cur=null; draw(); }
   };
 };
@@ -24268,14 +24271,16 @@ G("pz.anteil",3,"L","Anteile berechnen",function(){
     sol:{steps:[{t:"Teil durch Ganzes.",m:M(fk(w)+" : "+fk(g)+" = "+fk(p/100))+" &rarr; "+p+" %"},{t:"Menge mal Anteil.",m:M(fk(g2)+" * "+fk(p2/100)+" = "+fk(g2*p2/100))}],
       merk:"Prozentsatz gleich Teil durch Ganzes. Prozentwert gleich Ganzes mal Prozentsatz."}};
 });
+/* „die Anzahl der erwachsenen Mitglieder“ */
+function derPl(s){ return s.replace(/^(Jugendliche|erwachsene|jugendliche) /,"$1n "); }
 G("pz.aussage",3,"X","Aussage und Formel mit Prozent",function(){
   var sc=pick([["In einem Betrieb arbeiten "+M("F")+" Frauen und "+M("M")+" Männer.","Frauen","Männer","F","M"],
     ["Eine Schule hat "+M("u")+" Kinder in der Unterstufe und "+M("o")+" Jugendliche in der Oberstufe.","Kinder in der Unterstufe","Jugendliche in der Oberstufe","u","o"],
     ["Ein Verein hat "+M("e")+" erwachsene und "+M("j")+" jugendliche Mitglieder.","erwachsene Mitglieder","jugendliche Mitglieder","e","j"]]);
   var N=pick([4,5,8,12,15,20,25]), X=sc[3], Y=sc[4], typ=ri(0,2);
-  var text=typ===0?"Die Anzahl der "+sc[1]+" ist um "+N+" % größer als die Anzahl der "+sc[2]+"."
-    :typ===1?"Die Anzahl der "+sc[1]+" ist um "+N+" größer als die Anzahl der "+sc[2]+"."
-    :"Die Anzahl der "+sc[1]+" ist um "+N+" % kleiner als die Anzahl der "+sc[2]+".";
+  var text=typ===0?"Die Anzahl der "+derPl(sc[1])+" ist um "+N+" % größer als die Anzahl der "+derPl(sc[2])+"."
+    :typ===1?"Die Anzahl der "+derPl(sc[1])+" ist um "+N+" größer als die Anzahl der "+derPl(sc[2])+"."
+    :"Die Anzahl der "+derPl(sc[1])+" ist um "+N+" % kleiner als die Anzahl der "+derPl(sc[2])+".";
   var c=[X+" = "+fk(1+N/100)+" * "+Y, X+" = "+Y+" + "+N, X+" = "+fk(1-N/100)+" * "+Y];
   var its=[[c[0],typ===0,"um "+N+" % größer"],[c[1],typ===1,"um "+N+" größer, ohne Prozent"],[c[2],typ===2,"um "+N+" % kleiner"],
     [Y+" = "+fk(1+N/100)+" * "+X,0,"Hier sind die beiden Gruppen vertauscht"],[X+" = "+N+" * "+Y,0,N+"-mal so viele"]];
@@ -25649,7 +25654,7 @@ GV("pz.term","2aus5",function(){
 GV("pz.term","xaus5",function(){
   var B=pick(BRUCH.slice(0,3)), up=Math.random()<.4, s=up?" + ":" - ", f=up?1+B[1]/100:1-B[1]/100;
   var its=[["p"+s+"{1/"+B[2]+"}",0,"Hier wird die feste Zahl "+M("{1/"+B[2]+"}")+" "+(up?"addiert":"abgezogen")+", nicht "+B[0]+" des Preises."],
-    ["p"+s+"{p/"+B[2]+"}",1,"Zum Preis kommt "+B[0]+" des Preises "+(up?"dazu":"weg")+"."],["p * "+fk(f),1,"Nachher sind es "+(up?100+B[1]:100-B[1])+" %."],
+    ["p"+s+"{p/"+B[2]+"}",1,up?"Zum Preis kommt "+B[0]+" des Preises dazu.":"Vom Preis kommt "+B[0]+" weg."],["p * "+fk(f),1,"Nachher sind es "+(up?100+B[1]:100-B[1])+" %."],
     ["p * "+fk(B[1]/100),0,"Das ist nur der Betrag der Änderung."],["p"+s+"p * {"+B[1]+"/100}",1,cap(B[0])+" sind "+B[1]+" Hundertstel."]];
   return {fmt:"mc",pick:"x",calc:true,help:helpStreifen("eins"),q:"Der Preis "+M("p")+" einer Ware wird um "+B[0]+" "+(up?"erhöht":"verringert")+". Kreuze alle Terme an, die den neuen Preis beschreiben.",
     items:shuffle(its.map(function(t){ return {s:M(t[0]),r:t[1],w:t[2]}; })),
@@ -25747,8 +25752,8 @@ function pzAusZu(nI){ return function(){
   if(nI===2){ T={a:X+" = "+fp+" * "+Y,b:Y+" = "+fp+" * "+X,c:X+" = "+fm+" * "+Y,d:X+" = "+Y+" - "+fk(N/100)};
     items=[{s:"Es gibt um "+N+" % mehr "+sc[1]+" als "+sc[2]+".",key:"a",w:(100+N)+" % der zweiten Gruppe, also Faktor "+num(1+N/100)+"."},{s:"Es gibt um "+N+" % weniger "+sc[1]+" als "+sc[2]+".",key:"c",w:(100-N)+" % der zweiten Gruppe, also Faktor "+num(1-N/100)+"."}];
   } else { T={a:X+" = "+N+" * "+Y,b:X+" + "+N+" = "+Y,c:X+" = "+fp+" * "+Y,d:X+" - "+Y+" = "+N,e:Y+" = "+N+" * "+X,f:Y+" - "+fk(N/100)+" = "+X};
-    items=[{s:"Es gibt "+N+"-mal so viele "+sc[1]+" wie "+sc[2]+".",key:"a",w:"Die kleinere Anzahl wird vervielfacht."},{s:"Die Anzahl der "+sc[2]+" ist um "+N+" größer als die Anzahl der "+sc[1]+".",key:"b",w:"Zur kleineren Anzahl "+N+" dazu."},
-      {s:"Die Anzahl der "+sc[1]+" ist um "+N+" % größer als die Anzahl der "+sc[2]+".",key:"c",w:(100+N)+" %, also Faktor "+num(1+N/100)+"."},{s:"Die Anzahl der "+sc[1]+" ist um "+N+" größer als die Anzahl der "+sc[2]+".",key:"d",w:"Der Unterschied ist "+N+"."}]; }
+    items=[{s:"Es gibt "+N+"-mal so viele "+sc[1]+" wie "+sc[2]+".",key:"a",w:"Die kleinere Anzahl wird vervielfacht."},{s:"Die Anzahl der "+derPl(sc[2])+" ist um "+N+" größer als die Anzahl der "+derPl(sc[1])+".",key:"b",w:"Zur kleineren Anzahl "+N+" dazu."},
+      {s:"Die Anzahl der "+derPl(sc[1])+" ist um "+N+" % größer als die Anzahl der "+derPl(sc[2])+".",key:"c",w:(100+N)+" %, also Faktor "+num(1+N/100)+"."},{s:"Die Anzahl der "+derPl(sc[1])+" ist um "+N+" größer als die Anzahl der "+derPl(sc[2])+".",key:"d",w:"Der Unterschied ist "+N+"."}]; }
   return zuOf(items,Object.keys(T).map(function(k){ return {key:k,s:M(T[k])}; }),{serifOpts:true,help:nI===2?helpStreifen("rueck"):false,q:sc[0]+" Ordne jeder Aussage die passende Formel zu.",
     tips:["Welche Gruppe ist jeweils die größere? Die kleinere Zahl muss vergrößert werden, damit die Gleichung stimmt.","Mach eine Probe mit 100 "+sc[2]+"."],
     sol:{steps:["Lies genau, ob ein Prozentzeichen dasteht. Mit Prozentzeichen wird multipliziert, ohne wird addiert.",{t:"Probe mit "+M(Y+" = 100")+" für die Aussage mit Prozent.",m:M(X+" = "+fk(100+N))},
@@ -26625,6 +26630,8 @@ function randIv(o){
 }
 function ivKey(o){ return ivTxt(o); }
 function ivSol(o,min,max){ return function(V){ V.band(o,"--dx"); if(isFinite(o.a)) V.lab(o.a,o.ao?"nicht dabei":"dabei",o.ao?"--fall":"--rise"); if(isFinite(o.b)) V.lab(o.b,o.bo?"nicht dabei":"dabei",o.bo?"--fall":"--rise",.2); }; }
+/* Zahlengerade, auf die das Intervall passt */
+function ivBild(o){ var u=isFinite(o.a)?o.a:o.b, v=isFinite(o.b)?o.b:o.a, d=Math.max(2,Math.ceil((v-u)/4)), s=[1,2,5,10,20,50,100].filter(function(q){ return (v-u+2*d)/q<=14; })[0]; return vIv(Math.floor((u-d)/s)*s,Math.ceil((v+d)/s)*s,s); }
 var IV_TIP=["Voller Punkt: Die Grenze gehört dazu, eckige Klammer. Leerer Punkt: Sie gehört nicht dazu, runde Klammer.","Bei ∞ steht immer eine runde Klammer, denn ∞ ist keine Zahl."];
 
 /* ---------- Leicht ---------- */
@@ -26941,7 +26948,7 @@ G("iv.schreib",7,"M","Schranken und Klammern",function(){
 });
 function samePool(){
   var o=randIv({w:6}), a=o.a, b=o.b, out=[];
-  out.push({s:ivMU(o),r:true,w:"Umgedrehte Klammern, dasselbe Intervall."});
+  if(o.ao||o.bo) out.push({s:ivMU(o),r:true,w:"Umgedrehte Klammern, dasselbe Intervall."});
   out.push({s:ivMenge(o),r:true,w:"Die Mengenschreibweise."});
   out.push({s:M(ivSrc(o)+" `mit` x ∈ ℝ"),r:true,w:"Die Schranken mit Grundmenge."});
   out.push({s:ivM(IV(a,b,!o.ao,!o.bo)),r:false,w:"Die Klammern sind vertauscht."});
@@ -27574,7 +27581,7 @@ FMT.parab=function(sp){
   var undo=btn("Punkte löschen",function(){ if(done) return; pts=[]; draw(); },"sm ghost");
   return {el:h("div",{style:"display:grid;gap:8px"},h("div",{class:"fig narrow"},P.svg,say),h("div",{},undo)),
     stand:function(s){ if(!s) return pts; pts=s; draw(); },
-    halb:function(){ var g=par(), sOk=Math.abs(g.u-U)<1e-6&&Math.abs(g.v-sp.v)<1e-6, aOk=Math.abs(g.a-sp.a)<1e-6; if(sOk&&aOk) return null; return (sOk?"Der Scheitel stimmt. ":"Dein Scheitel liegt bei "+M("("+fk(g.u)+" | "+fk(g.v)+")")+". Lies ihn noch einmal aus dem Funktionsterm ab. ")+(aOk?"Die Öffnung passt.":"Bei deiner Parabel geht es vom Scheitel einen Schritt zur Seite um "+num(Math.round(Math.abs(g.a)*100)/100)+(g.a>0?" hinauf":" hinunter")+". Vergleiche das mit der Zahl vor dem Quadrat."); },
+    halb:function(){ var g=par(), sOk=Math.abs(g.u-U)<1e-6&&Math.abs(g.v-sp.v)<1e-6, aOk=Math.abs(g.a-sp.a)<1e-6; if(sOk&&aOk) return null; return (sOk?"Der Scheitel stimmt. ":"Dein Scheitel liegt bei "+M("("+fk(g.u)+" | "+fk(g.v)+")")+". Vergleich ihn noch einmal mit der Angabe. ")+(aOk?"Die Öffnung passt.":"Bei deiner Parabel geht es vom Scheitel einen Schritt zur Seite um "+num(Math.round(Math.abs(g.a)*100)/100)+(g.a>0?" hinauf":" hinunter")+". Vergleiche das mit der Zahl vor dem Quadrat."); },
     ready:function(){ return par()?true:"Setz den Scheitel und einen zweiten Punkt, damit eine Parabel entsteht."; },
     check:function(){
       done=true; undo.disabled=true; P.svg.style.cursor="default";
@@ -28549,9 +28556,9 @@ G("qg.aufstellen",10,"M","Gleichung zur Lösung",function(){
   return {bild:function(V,roh){ var i=AB.erste(V,this.fields); if(i<0) return null; var x=[r,s,q][i], y=[r*r+V[0],s*s+V[1]*s,V[2]*q*q-k*q*q][i]; return {b:null,s:"Mach die Probe mit der Lösung "+num(x)+": Mit "+AB.D(["c","b","a"][i]+" = "+num(V[i]))+" ergibt die linke Seite "+num(y)+". Bei einer Lösung muss 0 herauskommen."}; },fmt:"input",q:"Bestimme den fehlenden Parameter so, dass die Gleichung genau die angegebenen Lösungen hat.",
     fields:[{l:M("x^2 + c = 0")+" mit den Lösungen "+(-r)+" und "+r+": &nbsp; "+M("c ="),r:-r*r,w:M(r+"^2 + c = 0")+"."},
       {l:M("x^2 + b * x = 0")+" mit den Lösungen 0 und "+fk(s).replace("-","−")+": &nbsp; "+M("b ="),r:-s,w:M("x * (x "+(s<0?"+ ":"- ")+Math.abs(s)+")")+"."},
-      {l:M("a * x^2 - "+(k*q*q)+" = 0")+" mit den Lösungen "+(-q)+" und "+q+": &nbsp; "+M("a ="),r:k,w:M("a * "+(q*q)+" = "+(k*q*q))+"."}],
+      {l:M("a * x^2 - "+(k*q*q)+" = 0")+" mit den Lösungen "+(-q)+" und "+q+": &nbsp; "+M("a ="),r:k,w:q===1?"":M("a * "+(q*q)+" = "+(k*q*q))+"."}],
     tips:["Setz eine Lösung ein und löse nach dem Parameter.","Lösungen 0 und "+M("s")+": aus "+M("x * (x - s) = 0")+"."],
-    sol:{merk:"Eine Lösung eingesetzt ergibt eine Gleichung für den Parameter.",steps:[{t:"Erste.",m:M(r*r+" + c = 0")+" &nbsp; "+M("c = "+(-r*r))},{t:"Zweite.",m:M("x * (x "+(s<0?"+ ":"- ")+Math.abs(s)+") = "+qterm(1,-s,0))+" &nbsp; "+M("b = "+fk(-s))},{t:"Dritte.",m:M(q*q+"a = "+k*q*q)+" &nbsp; "+M("a = "+k)}]}};
+    sol:{merk:"Eine Lösung eingesetzt ergibt eine Gleichung für den Parameter.",steps:[{t:"Erste.",m:M(r*r+" + c = 0")+" &nbsp; "+M("c = "+(-r*r))},{t:"Zweite.",m:M("x * (x "+(s<0?"+ ":"- ")+Math.abs(s)+") = "+qterm(1,-s,0))+" &nbsp; "+M("b = "+fk(-s))},{t:"Dritte.",m:(q===1?"":M(q*q+"a = "+k*q*q)+" &nbsp; ")+M("a = "+k)}]}};
 });
 GV("qg.aufstellen","1aus5",function(){
   var s=pick([2,3,4,5,6,7]), neg=Math.random()<.5, L=neg?[-s,0]:[0,s];
@@ -28758,11 +28765,11 @@ G("qf.auf",9,"M","Parabel aus Scheitel und Punkt",function(){
   var a=pick([1,2,-1,.5,-2,-.5,3]), u=nz(-4,4), v=nz(-5,5), d=pick([1,-1,2,-2]); if(Math.abs(a)===3) d=d>0?1:-1; var px=u+d, py=v+a*d*d;
   return {bild:function(V){ if(!isFinite(V[0])||AB.nah(V[0],a)) return null; var r=AB.durch(function(x){ return V[0]*(x-u)*(x-u)+v; },[[u,v,"S"],[px,py,"P"]],"Parabel"); if(AB.nah(V[0],-a)) r.s="Der Betrag stimmt. Schau, ob es vom Scheitel zum Punkt P hinauf oder hinunter geht."; else if(d*d!==1&&AB.nah(V[0],a*d*d)) r.s="So viel geht es von S nach P "+(a>0?"hinauf":"hinunter")+". P liegt aber zwei Schritte neben dem Scheitel, und die 2 wird quadriert."; else if(d*d!==1&&AB.nah(V[0],a*2)) r.s="Die Klammer wird quadriert, nicht verdoppelt oder halbiert. "+r.s; return r; },
     fmt:"input",q:"Eine Parabel hat den Scheitel "+M("S = ("+fk(u)+" | "+fk(v)+")")+" und geht durch den Punkt "+M("P = ("+fk(px)+" | "+fk(py)+")")+". Bestimme "+M("a")+" in "+M("f(x) = a * (x "+(u<0?"+ ":"- ")+qn(u)+")^2 "+(v<0?"- ":"+ ")+qn(v))+".",
-    fields:[{l:M("a ="),r:a,tol:1e-6,w:M(fk(d*d)+" * a = "+fk(py-v))+"."}],
+    fields:[{l:M("a ="),r:a,tol:1e-6,w:d*d===1?"":M(fk(d*d)+" * a = "+fk(py-v))+"."}],
     tips:["P liegt auf der Parabel. Setz seine Koordinaten für "+M("x")+" und "+M("f(x)")+" ein.","Rechne zuerst die Klammer aus und quadrier sie."],
     sol:{viz:vQ([Math.min(-1,u-4),Math.max(1,u+4)],[Math.min(-1,v-(a<0?7:1)),Math.max(1,v+(a>0?7:1))],{W:480,H:420}),merk:"Scheitel und ein weiterer Punkt legen die Parabel fest.",steps:[
       {t:"P einsetzen.",m:M(fk(py)+" = a * ("+fk(px)+" "+(u<0?"+ ":"- ")+qn(u)+")^2 "+(v<0?"- ":"+ ")+qn(v)),a:function(V){ V.Pt(u,v,"S","--right",0,{dx:10,dy:a>0?20:-10}); V.Pt(px,py,"P","--dy",.3); }},
-      {t:"Ausrechnen.",m:M(fk(d*d)+"a = "+fk(py-v))+" &nbsp; "+M("a = "+fk(a)),a:function(V){ V.F(function(x){ return a*(x-u)*(x-u)+v; },"--dx"); }}]}};
+      {t:"Ausrechnen.",m:(d*d===1?"":M(fk(d*d)+"a = "+fk(py-v))+" &nbsp; ")+M("a = "+fk(a)),a:function(V){ V.F(function(x){ return a*(x-u)*(x-u)+v; },"--dx"); }}]}};
 });
 G("qf.sber",9,"X","Scheitel berechnen",function(){
   if(Math.random()<.5){
@@ -29384,10 +29391,10 @@ G("gl.ungl",13,"M","Ungleichung lösen",function(){
   return {bild:function(V,roh){ for(var i=0;i<1;i++){ var W=parseIv(roh[i]), S=iv, r=W&&AB.intervall(W,S,{satz:function(t,w){ var l=a*t+b, r=c*t+d; return "Setz x = "+num(t)+" ein: "+num(l)+" "+{"<":"&lt;","<=":"≤",">":"&gt;",">=":"≥"}[s]+" "+num(r)+" "+(w?"ist falsch, die Zahl liegt aber in deinem Intervall.":"stimmt, in deinem Intervall fehlt die Zahl aber."); }}); if(r) return r; } return null; },fmt:"input",q:"Löse die Ungleichung "+M(glL(a,b)+" "+s+" "+glL(c,d))+" und gib die Lösungsmenge als Intervall an.",
     fields:[{l:M("L ="),kind:"iv",r:iv,w:k<0?"Beim Dividieren durch "+k+" dreht sich das Zeichen um.":"Hier wird durch eine positive Zahl dividiert, das Zeichen bleibt."}],
     tips:["Rechne wie bei einer Gleichung: "+M("x")+" auf eine Seite, Zahlen auf die andere.","Mal oder durch eine negative Zahl dreht das Zeichen um."],
-    sol:{viz:ivSol(iv),merk:"Ungleichungen löst man wie Gleichungen. Nur beim Multiplizieren oder Dividieren mit einer negativen Zahl dreht sich das Zeichen um.",steps:[
+    sol:{viz:ivBild(iv),merk:"Ungleichungen löst man wie Gleichungen. Nur beim Multiplizieren oder Dividieren mit einer negativen Zahl dreht sich das Zeichen um.",steps:[
       {t:"Ordnen.",m:M(glL(k,0)+" "+s+" "+fk(d-b))},
       {t:"Durch "+(k<0?"("+k+")":k)+" dividieren"+(k<0?", Zeichen umdrehen.":"."),m:M("x "+sx+" "+fk(x0))},
-      {t:"Als Intervall.",m:ivM(iv)}]}};
+      {t:"Als Intervall.",m:ivM(iv),a:ivSol(iv)}]}};
 });
 G("gl.formel",13,"M","Formel umformen",function(){
   var P=[
@@ -29440,7 +29447,7 @@ G("gl.ungtext",13,"X","Ungleichung aus einem Text",function(){
   return {bild:function(V,roh){ for(var i=0;i<1;i++){ var W=parseIv(roh[i]), S=IV(0,n,false,false), r=W&&AB.intervall(W,S,{satz:function(t,w){ return t<0?"In deinem Intervall liegt auch "+num(t)+". Eine Strecke kann aber nicht negativ sein.":num(t)+" km kosten "+num(g+k*t,2)+" €. "+(w?"So viel hat Lea nicht.":"Das kann sich Lea leisten, in deinem Intervall fehlt die Strecke aber."); }}); if(r) return r; } return null; },fmt:"input",q:"Eine Taxifahrt kostet "+num(g,2)+" € Grundgebühr und "+num(k,2)+" € pro Kilometer. Lea hat höchstens "+num(max,2)+" € zur Verfügung. Gib die Menge aller möglichen Fahrstrecken (in km) als Intervall an.",
     fields:[{l:M("L ="),kind:"iv",r:IV(0,n,false,false),w:"Weniger als 0 km gibt es nicht, also beginnt das Intervall bei 0."}],
     tips:["Kosten für "+M("x")+" km: "+M(num(g,2)+" + "+num(k,2)+"x")+". „Höchstens“ heißt "+M("<=")+".","Denk auch an die untere Grenze: Eine Strecke ist nie negativ."],
-    sol:{viz:ivSol(IV(0,n,false,false)),merk:"Ungleichung aufstellen, lösen und die Lösungen auf das beschränken, was im Text sinnvoll ist.",steps:[{t:"Ungleichung",m:M(num(g,2)+" + "+num(k,2)+"x <= "+num(max,2))},{t:"Lösen",m:M("x <= "+n)},{t:"Mit "+M("x >= 0")+".",m:ivM(IV(0,n,false,false))}]}};
+    sol:{viz:ivBild(IV(0,n,false,false)),merk:"Ungleichung aufstellen, lösen und die Lösungen auf das beschränken, was im Text sinnvoll ist.",steps:[{t:"Ungleichung",m:M(num(g,2)+" + "+num(k,2)+"x <= "+num(max,2))},{t:"Lösen",m:M("x <= "+n)},{t:"Mit "+M("x >= 0")+".",m:ivM(IV(0,n,false,false)),a:ivSol(IV(0,n,false,false))}]}};
 });
 
 /* ---------- Route 14 · Gleichungssysteme ---------- */
@@ -29578,7 +29585,7 @@ G("zm.betrag",1,"M","Betrag als Abstand",function(){
   return {bild:function(V,roh){ for(var i=0;i<1;i++){ var W=parseIv(roh[i]), S=iv, e=W&&AB.intervall(W,S,{mitte:[a,num(a)],satz:function(t,w){ return num(t)+" hat von "+num(a)+" den Abstand "+num(Math.abs(t-a))+". "+(w?"Erlaubt ist "+(s==="<"?"nur weniger als ":"höchstens ")+r+".":"Das passt, in deinem Intervall fehlt die Zahl aber."); }}); if(e) return e; } return null; },fmt:"input",q:"Gib die Lösungsmenge von "+M("|x "+(a<0?"+ "+(-a):"- "+a)+"| "+s+" "+r)+" als Intervall an.",
     fields:[{l:M("L ="),kind:"iv",r:iv,w:"Alle Zahlen, deren Abstand von "+num(a)+(s==="<"?" kleiner als ":" höchstens ")+r+" ist."}],
     tips:[M("|x - a|")+" ist der Abstand von "+M("x")+" zur Zahl "+M("a")+". Welche Zahl ist hier "+M("a")+"?","Geh von "+num(a)+" aus "+r+" nach links und "+r+" nach rechts."],
-    sol:{viz:ivSol(iv),merk:M("|x - a| <= r")+" heißt: "+M("x")+" liegt höchstens "+M("r")+" von "+M("a")+" entfernt, also im Intervall "+M("[a - r; a + r]")+".",steps:[{t:"Mittelpunkt "+num(a)+", Abstand "+r+".",m:ivM(iv)}]}};
+    sol:{viz:ivBild(iv),merk:M("|x - a| <= r")+" heißt: "+M("x")+" liegt höchstens "+M("r")+" von "+M("a")+" entfernt, also im Intervall "+M("[a - r; a + r]")+".",steps:[{t:"Mittelpunkt "+num(a)+", Abstand "+r+".",m:ivM(iv),a:ivSol(iv)}]}};
 });
 G("zm.dual",1,"M","Dualzahlen",function(){
   var v=ri(5,60), bin=v.toString(2), dir=pick([0,1]);
@@ -30156,7 +30163,7 @@ function tour5(P){
 (function(){
   var I=tour5(BR_PRE[0]);
   TOURS.push({id:"g5",title:"Der Springbrunnen im Stadtpark",sub:"Eine Parabel, ihre Nullstellen und ein Kind, das trocken bleiben will",
-    lead:"Eine zusammenhängende Aufgabe zu den Routen 9 und 10, mit Intervallen und Prozentrechnung. Die nächste Teilaufgabe öffnet sich, sobald die vorige gelöst oder ihr Lösungsweg angesehen ist. Tippst du in eine Teilaufgabe, leuchten in der Angabe die Stellen auf, die du dafür brauchst.",
+    lead:"Eine zusammenhängende Aufgabe zu quadratischen Funktionen und Gleichungen, mit Intervallen und Prozentrechnung. Die nächste Teilaufgabe öffnet sich, sobald die vorige gelöst oder ihr Lösungsweg angesehen ist. Tippst du in eine Teilaufgabe, leuchten in der Angabe die Stellen auf, die du dafür brauchst.",
     angabe:I.angabe,parts:I.parts,vary:function(){ return tour5(pick(BR_PRE)); }});
 })();
 
@@ -30290,7 +30297,7 @@ function tour8(P){
   parts:[
   {title:"Wie weit ist der Flug?",marks:["S","L","einheit"],uk:"vek-re",note:VN("SL")+" = "+VC(v[0],v[1])+", "+N(len*100)+" m",mk:function(){ return {
     fmt:"input",q:"Berechne den Vektor "+VN("SL")+" und die Länge der Flugstrecke in Metern.",fig:FIG(fig),
-    fields:[{l:"x-Komponente:",r:v[0],tol:.001},{l:"y-Komponente:",r:v[1],tol:.001},{l:"Flugstrecke:",r:len*100,tol:.5,u:"m",w:M("|"+VN("SL")+"| = √("+N(v[0])+"^2 + "+N(v[1])+"^2) = "+N(len))+", also "+N(len*100)+" m."}],
+    fields:[{l:"x-Komponente:",r:v[0],tol:.001},{l:"y-Komponente:",r:v[1],tol:.001},{l:"Flugstrecke:",r:len*100,tol:.5,u:"m",w:"|"+VN("SL")+"| = "+M("√("+N(v[0])+"^2 + "+N(v[1])+"^2) = "+N(len))+", also "+N(len*100)+" m."}],
     tips:["Spitze minus Schaft: L minus S.","Länge: Wurzel aus der Summe der Quadrate, dann mal 100 m."],
     sol:{merk:"Vektor zwischen zwei Punkten: Endpunkt minus Anfangspunkt. Länge mit dem Pythagoras.",steps:[{t:VN("SL"),m:VR(L[0],L[1])+" − "+VR(S[0],S[1])+" = "+VC(v[0],v[1])},{t:"Länge",m:M("√("+N(v[0]*v[0])+" + "+N(v[1]*v[1])+") = "+N(len))+" Einheiten = "+N(len*100)+" m"}]} }; }},
   {title:"Halbzeit",marks:["S","L"],uk:"vek-re",note:"Halbe Strecke über "+VR(Mi[0],Mi[1]),mk:function(){ return {
@@ -30956,7 +30963,7 @@ function training(ch){
         return ok?award(5):0; },
       onNext:function(){ next(); try{ host.scrollIntoView({block:"start"}); }catch(e){} },nextLabel:"Nächste Aufgabe"}));
   }
-  pickKind("*");
+  pickKind(kinds.length===1?kinds[0]:"*");
 }
 
 /* ============ Routing ============ */
@@ -31083,8 +31090,8 @@ var IK5 = (function () {
     var a = (o.r[id] || []).slice(-MAXN), n = a.length, s = 0; a.forEach(function (e) { s += e[1]; });
     var stDone = it.st.filter(function (x) { return o.st[it.kap + ':' + x]; }).length, rate = n ? s / n : 0, c;
     if (!n) c = stDone ? 'y' : '0'; else if (n >= 3 && rate >= .8) c = 'g'; else if (n >= 2 && rate < .5) c = 'r'; else c = 'y';
-    var S = stationen(o.r[id] || []), vorl = false; if (S.weg && c === 'g') c = 'y'; if (S.b) c = 'g'; else if (S.v && c !== 'g') { c = 'g'; vorl = true; }
-    var txt = vorl ? 'Station ohne Hilfe geschafft. Nach drei Tagen kommt eine Frage dazu, dann ist es fix' : !n ? (stDone ? 'Erklärt, noch nicht geübt' : 'Noch offen') : (n === 1 ? '1 Aufgabe' : n + ' Aufgaben') + ', ' + Math.round(rate * 100) + ' % richtig';
+    var S = stationen(o.r[id] || []), vorl = false; var dan = S.weg && c === 'g'; if (dan) c = 'y'; if (S.b) c = 'g'; else if (S.v && c !== 'g') { c = 'g'; vorl = true; }
+    var txt = vorl ? 'Station ohne Hilfe geschafft. Nach drei Tagen kommt eine Frage dazu, dann ist es fix' : !n ? (stDone ? 'Erklärt, noch nicht geübt' : 'Noch offen') : (n === 1 ? '1 Aufgabe' : n + ' Aufgaben') + ', ' + Math.round(rate * 100) + ' % richtig' + (dan && c === 'y' ? '. Die Frage nach der Pause ging daneben, sie kommt noch einmal' : '');
     return { c: c, v: vorl, n: n, rate: rate, st: stDone, stN: it.st.length, txt: txt };
   }
   function summary(kap) { var o = load(), r = { g: 0, y: 0, r: 0, '0': 0, n: 0 }; (kap ? byKap[kap] || [] : LIST).forEach(function (it) { r[status(it.id, o).c]++; r.n++; }); return r; }
@@ -31172,7 +31179,10 @@ function probeBuild(cfg){
   var kinds=cfg.kinds&&cfg.kinds.length?cfg.kinds:null, routes=kinds?routesOfKinds(kinds):(cfg.routes&&cfg.routes.length?cfg.routes:CH.map(function(c){ return c.n; }));
   var tours=kinds&&kinds.length<4?[]:p2Pick(routes), n1=Math.round((48-tours.length*P2_SUM)/P1_W);
   if(kinds&&!tours.length) n1=Math.min(n1,Math.max(8,3*kinds.length));
-  var t1=p1Pick(routes,kinds,n1).map(function(p){ var sp=p.make(), g=0; while(fmtKey(sp)!==p.key&&g++<20) sp=p.make(); return {kind:p.kind,ch:p.ch,sp:sp}; });
+  var schon={}, pool=null;
+  function sig(sp){ return sp.fmt+sp.q+(sp.items||[]).map(function(x){ return String(x.s); }).sort().join("|")+(sp.fields||[]).map(function(x){ return x.l; }).join("|")+(sp.fig?String(sp.fig):""); }
+  function neue(p){ for(var g=0;g<25;g++){ var sp=p.make(), s=sig(sp); if(fmtKey(sp)===p.key&&!schon[s]){ schon[s]=1; return {kind:p.kind,ch:p.ch,sp:sp}; } } return null; }
+  var t1=p1Pick(routes,kinds,n1).map(function(p){ var a=neue(p); if(!a){ pool=pool||p1Pool(routes,kinds); var L=shuffle(pool.slice()); L=L.filter(function(q){ return q.key===p.key; }).concat(L.filter(function(q){ return q.key!==p.key; })); for(var i=0;i<L.length&&!a;i++) a=neue(L[i]); } return a||{kind:p.kind,ch:p.ch,sp:p.make()}; }).sort(function(a,b){ return a.ch-b.ch; });
   var t2=tours.map(function(T){
     var I=T.vary?T.vary():{angabe:T.angabe,parts:T.parts}, sk=selKinds(); I.parts.forEach(function(p,i){ p._ik=TIK(T.id,i); }); I={angabe:I.angabe,parts:I.parts.filter(function(p){ return !p.uk||ukOn(p.uk,sk); })}; var w=p2Weights(I.parts.length);
     return {tour:T,angabe:I.angabe,parts:I.parts.map(function(p,i){ return {title:p.title,note:p.note,w:w[i],sp:p.mk(),ik:p._ik}; })};
@@ -31464,8 +31474,10 @@ function tourOK(T,i,ks,routes){ if(T.uk) return T.uk.every(function(id){ return 
   var rt=TOUR_RT[i]||[]; return rt.length&&(routes?rt.some(function(r){ return routes.indexOf(r)>=0; })&&rt.filter(function(r){ return routes.indexOf(r)>=0; }).length>=Math.min(2,rt.length):rt.every(routeVis)); }
 function visTours(){ var o=[], ks=visK(); TOURS.forEach(function(T,i){ if(tourOK(T,i,ks)) o.push({T:T,i:i}); }); return o; }
 /* Teil 2 der Probeschularbeit: Touren passend zum Stoff, höchstens eine je Themenblock */
+/* Wie viel von einer Gipfeltour im gewählten Stoff liegt, gemessen an den Ich-kann-Sätzen ihrer Teilaufgaben */
+function p2Anteil(T,ks){ var n=0, g=0; T.parts.forEach(function(p,i){ if(p.uk&&!ukOn(p.uk,ks)) return; var it=IK5.byId[TIK(T.id,i)]; n++; if(!it||it.k.some(function(k){ return ks.indexOf(k)>=0; })) g++; }); return n?g/n:0; }
 function p2Pick(routes){
-  var ks=selKinds(), el=[]; TOURS.forEach(function(T,i){ if(tourOK(T,i,ks,routes)) el.push(i); });
+  var ks=selKinds(), el=[]; TOURS.forEach(function(T,i){ if(tourOK(T,i,ks,routes)&&p2Anteil(T,ks)>=.75) el.push(i); });
   if(!el.length) return [];
   var groups={}; el.forEach(function(i){ (groups[TOUR_GRP[i]]=groups[TOUR_GRP[i]]||[]).push(i); });
   var res=[]; shuffle(Object.keys(groups)).slice(0,2).forEach(function(g){ res.push(pick(groups[g])); });
@@ -31525,7 +31537,7 @@ function training(ch){
         return ok?award(5):0; },
       onNext:function(){ next(); try{ host.scrollIntoView({block:"start"}); }catch(e){} },nextLabel:"Nächste Aufgabe"}));
   }
-  pickKind("*");
+  pickKind(kinds.length===1?kinds[0]:"*");
 }
 
 /* ---------- Schiene ---------- */
@@ -31609,7 +31621,8 @@ function home(){
   var KV=KAT.filter(function(K){ return K.r.some(routeVis); });
   var routes=function(K){ var g=h("div",{class:"routes"}); K.r.filter(routeVis).forEach(function(n){ g.append(routeCard(CH[n-1])); }); return g; };
   var head=function(K){ return h("h2",{class:"t2h kh"},K.t); };
-  if(!KV.length) view.append(h("div",{class:"sempty"},h("b",{},"Im eingestellten Stoff ist nichts ausgewählt."),h("a",{class:"btn prim",href:"#stoff"},"Stoff einstellen")));
+  if(!KV.length&&FOCUS&&FOCUS.kinds.length) view.append(h("div",{class:"sempty"},h("b",{},"Dazu gibt es Aufgaben mit immer neuen Zahlen."),h("a",{class:"btn prim",href:"#k"+GEN[FOCUS.kinds[0]].ch+"T"},"Aufgaben öffnen")));
+  else if(!KV.length) view.append(h("div",{class:"sempty"},h("b",{},"Im eingestellten Stoff ist nichts ausgewählt."),h("a",{class:"btn prim",href:"#stoff"},"Stoff einstellen")));
   else if(KV.length<3) KV.forEach(function(K){ view.append(head(K),routes(K)); });
   else {
     var grid=h("div",{class:"hmkap",role:"group","aria-label":"Kapitel"}), box=h("div",{class:"hmbox"}), bs={};
@@ -31752,7 +31765,7 @@ route=function(){
   if((m=/^k(\d+)/.exec(hsh))){ try{ localStorage.setItem(LASTK,m[1]); }catch(e){} }
   if((m=/^los-(?:kap-([a-z]+)|ik-(5\.\d\.\d))$/.exec(hsh))){ var LK=m[1]&&KAP[m[1]], LI=m[2]&&IK5.byId[m[2]];
     if(LK) setFocus(LK.t,kapK(LK),LK.id); else if(LI) ikFokus(LI); if(LK||LI){ var lc=ROUTEN.filter(routeVis), lo=lc.filter(function(n){ return LVS.some(function(l){ return BY[n][l].some(function(t){ return !isDone(t); }); }); })[0]||lc[0];
-      if(lo){ var lr=resume(lo); try{ history.replaceState(null,"","#k"+lo+lr.lv+"-"+(lr.idx+1)); window.dispatchEvent(new HashChangeEvent("hashchange")); }catch(x){ location.replace("#k"+lo+lr.lv+"-"+(lr.idx+1)); } return; } return show(home); } }
+      if(lo){ var lr=resume(lo); try{ history.replaceState(null,"","#k"+lo+lr.lv+"-"+(lr.idx+1)); window.dispatchEvent(new HashChangeEvent("hashchange")); }catch(x){ location.replace("#k"+lo+lr.lv+"-"+(lr.idx+1)); } return; } if(LI&&FOCUS.kinds.length){ location.replace("#k"+GEN[FOCUS.kinds[0]].ch+"T"); return; } return show(home); } }
   if(hsh==="alle"){ FOCUS=null; applyVis(); return show(home); }
   if(hsh==="stoff-alles"){ setStoff(allK()); try{ history.replaceState(null,"","#start"); }catch(e){} return show(home); }
   if((m=/^kap-([a-z]+)$/.exec(hsh))&&KAP[m[1]]){ var K=KAP[m[1]]; setFocus(K.t,kapK(K),K.id); return show(home); }
@@ -31764,7 +31777,7 @@ route=function(){
   if((m=/^stoff\?(.*)$/.exec(hsh))){ var z=applyStoff(m[1]); try{ history.replaceState(null,"",z==="p"?"#probe":"#start"); }catch(e){} return route(); }
   if((m=/^k(\d+)([LMXT])?(?:-(\d+))?$/.exec(hsh))&&BY[+m[1]]){
     var ch=+m[1];
-    if(!routeVis(ch)){ var kr=kapOfRoute(ch); setFocus(CH[ch-1].t,rk(ch),kr&&kr.id); }
+    if(!routeVis(ch)&&!(FOCUS&&FOCUS.kinds.some(function(k){ return GEN[k].ch===ch; }))){ var kr=kapOfRoute(ch); setFocus(CH[ch-1].t,rk(ch),kr&&kr.id); }
     if(m[2]&&m[2]!=="T"&&!BY[ch][m[2]].length){ location.replace("#k"+ch+firstLv(ch)); return; }
   }
   _route5();
@@ -31892,11 +31905,12 @@ function bauView(){
   view.append(h("p",{class:"kicker"},"Höhenmeter"),h("h1",{},"Baustellen"),
     h("p",{class:"lead"},"Jede Aufgabenart, die einmal nicht geklappt hat, kommt am nächsten Tag mit neuen Zahlen wieder. Richtig gelöst, ist die Baustelle geschlossen."));
   if(!all.length){ view.append(h("div",{class:"sempty"},h("b",{},"Keine offenen Baustellen."),h("a",{class:"btn prim",href:"#tag"},"Zur Tagesetappe"))); return; }
-  var list=h("ul",{class:"exlist"}); all.sort(function(a,b){ return a.due-b.due; }).forEach(function(e){ var d=e.due<=Date.now();
-    list.append(h("li",{class:d?"due":""},h("b",{},GEN[e.k].name),h("span",{},(K2U[e.k]?K2U[e.k].t+" · ":"")+(d?"heute fällig":"ab morgen")+(e.n>1?" · "+e.n+"-mal danebengegangen":"")))); });
+  var list=h("ul",{class:"exlist"}); function liste(){ clr(list); BAU.all().sort(function(a,b){ return a.due-b.due; }).forEach(function(e){ var d=e.due<=Date.now();
+    list.append(h("li",{class:d?"due":""},h("b",{},GEN[e.k].name),h("span",{},(K2U[e.k]?K2U[e.k].t+" · ":"")+(d?"heute fällig":"ab morgen")+(e.n>1?" · "+e.n+"-mal danebengegangen":"")))); }); }
+  liste();
   view.append(list,host);
   if(!due.length){ host.append(h("p",{class:"t2l"},"Heute ist nichts fällig. Die Baustellen öffnen sich morgen.")); return; }
-  var i=0; function next(){ clr(host); due=BAU.due(); if(!due.length){ host.append(h("section",{class:"exend"},h("b",{},"Alle fälligen Baustellen geschlossen."),h("a",{class:"btn prim",href:"#start"},"Zur Übersicht"))); return; }
+  var i=0; function next(){ clr(host); liste(); due=BAU.due(); if(!due.length){ host.append(h("section",{class:"exend"},h("b",{},"Alle fälligen Baustellen geschlossen."),h("a",{class:"btn prim",href:"#start"},"Zur Übersicht"))); return; }
     var k=due[0], g=GEN[k];
     host.append(taskCard(trainMake(k),{lv:g.lv,kind:k,bau:true,title:g.name,count:"Baustelle · noch "+due.length+" fällig · 10 hm",
       onDone:function(ok){ return ok?award(10):0; },
@@ -31950,9 +31964,9 @@ function klasseView(){
         open&&tot?h("div",{class:"bar"},h("i",{style:"width:"+(votes[i]/tot*100).toFixed(0)+"%"})):null,
         open&&it.w?h("div",{class:"w",html:it.w}):null);
         grid.append(c); });
-      host.append(h("p",{class:"exkhint"},sp.pick>1?"Hier sind "+sp.pick+" Antworten richtig.":"Genau eine Antwort ist richtig. Stimmen mit + zählen, dann auflösen."),grid);
-    } else if(sp.fields){ var fl=h("div",{class:"exkfields"});
-      sp.fields.forEach(function(fd){ var ans=fd.show!=null?fd.show:fd.kind==="iv"?ivM(fd.r):fd.kind==="menge"?mM(fd.r):fd.kind==="term"?M(fd.r):M(num(fd.r));
+      host.append(h("p",{class:"exkhint"},sp.pick==="x"?"Es können mehrere Antworten richtig sein. Stimmen mit + zählen, dann auflösen.":sp.pick>1?"Hier sind "+sp.pick+" Antworten richtig.":"Genau eine Antwort ist richtig. Stimmen mit + zählen, dann auflösen."),grid);
+    } else if(sp.fields&&sp.fmt==="input"){ var fl=h("div",{class:"exkfields"});
+      sp.fields.forEach(function(fd){ var ans=fd.show!=null?fd.show:fd.kind==="mi"?(fd.iv?ivM(fd.iv):mM(fd.menge)):fd.kind==="iv"?ivM(fd.r):fd.kind==="menge"?mM(fd.r):fd.kind==="term"?M(fd.r):M(num(fd.r));
         fl.append(h("div",{class:"exkf"},h("span",{html:fd.l||""}),h("b",{html:open?ans+(fd.u?" "+fd.u:""):"?"}))); });
       host.append(fl); }
     else { kR=kR||FMT[sp.fmt](sp); host.append(h("div",{class:"exkw"},kR.el)); if(open) kR.solve(); }
@@ -32380,7 +32394,7 @@ const nm = (v, d = 2) => fmt(v, d);
 /* Spaltenvektor und Zeilenschreibweise */
 const vc = (x, y, d = 2, col) => `<span class="vcol"${col ? ` style="color:${col}"` : ''}><span>${typeof x === 'number' ? nm(x, d) : x}</span><span>${typeof y === 'number' ? nm(y, d) : y}</span></span>`;
 const vc3 = (a, d = 2) => `<span class="vcol">${a.map(v => `<span>${typeof v === 'number' ? nm(v, d) : v}</span>`).join('')}</span>`;
-const vr = (x, y, d = 2) => `(${typeof x === 'number' ? nm(x, d) : x} | ${typeof y === 'number' ? nm(y, d) : y})`;
+const vr = (x, y, d = 2) => `(${typeof x === 'number' ? nm(x, d) : x}\u202f|\u2060\u202f${typeof y === 'number' ? nm(y, d) : y})`;
 /* Vektorname mit Pfeil darüber */
 const vn = (n, col) => `<span class="vn"${col ? ` style="color:${col}"` : ''}>${n}</span>`;
 const VA = vn('a', VC.a), VB = vn('b', VC.b);
@@ -34085,7 +34099,76 @@ body:not(.stu) .sp:has(.sp-kind.frage) .predict .pl{display:none}
 .fwsol{font-size:.8rem}
 /* Duell */
 .fwduel{--pc:#C2410C}
+.fwst.duel{display:block;padding:0}
 .fwst.duel .fwinbox{--acc:var(--pc)}
+/* ===== Die Burgen ===== */
+.burg{display:grid;gap:12px;margin-top:12px}
+.bpbar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 18px}
+.bpick{display:flex;flex-wrap:wrap;gap:10px 18px}
+.bw small{display:block;font:600 .72rem var(--ui);letter-spacing:.04em;color:var(--ink-3);margin-bottom:5px}
+.bwr{display:flex;gap:5px}
+.blb{display:flex;flex-direction:column;align-items:center;min-width:46px;padding:5px 6px;border-radius:0;border:1.5px solid var(--line);background:var(--panel);font:650 .86rem var(--ui);color:var(--ink);cursor:pointer}
+.blb small{font-size:.62rem;color:var(--gold);letter-spacing:.02em;margin:0}
+.blb.cur{border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 12%,transparent)}
+.blb.lock{opacity:.6}.blb.lock small{color:var(--ink-3)}
+.bcoin{display:inline-flex;align-items:center;gap:8px;font:600 .9rem var(--ui);color:var(--ink-2);padding:8px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+.bcoin i{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF1A8,#E0A21A 60%,#A0720C);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.bstage{position:relative;border-radius:0;overflow:hidden;box-shadow:0 20px 44px -26px rgba(15,30,46,.55);line-height:0;user-select:none;-webkit-user-select:none;touch-action:none}
+.bgcv{display:block;width:100%;cursor:grab}
+.bh{position:absolute;line-height:1.3;font-family:var(--ui);pointer-events:none}
+.bh.tl{left:14px;top:12px;display:flex;flex-direction:column;gap:3px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);max-width:55%}
+.bh.tl small{font:600 .72rem var(--ui);opacity:.85}
+.bh.tl b{font:700 1.15rem var(--ui)}
+.btask{align-self:flex-start;margin-top:4px;padding:5px 10px;border-radius:999px;background:rgba(15,30,46,.55);font:600 .78rem var(--ui);text-shadow:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.btask .m{color:#FFE27A}
+.bh.tr{right:14px;top:12px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.bscore{font:800 1.5rem var(--ui);color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.4);font-variant-numeric:tabular-nums}
+.bbirds{display:flex;gap:4px}.bbirds i{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE27A,#E9B21F);box-shadow:inset -3px -3px 0 rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.3)}
+.bbirds i.used{opacity:.25;filter:grayscale(1)}
+.bh.eq{left:50%;top:12px;transform:translateX(-50%);padding:9px 16px 8px;border-radius:0;background:rgba(15,30,46,.82);color:#F2F6F8;font:400 clamp(1.05rem,2vw,1.35rem)/1.3 var(--serif);text-align:center;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);white-space:nowrap}
+.bh.eq .m{color:inherit}.bh.eq .ka{color:#F7A6C8}.bh.eq .kb{color:#7FD3E3}.bh.eq .kc{color:#FFD36B}
+.bh.eq small{display:block;font:500 .72rem var(--ui);color:#AFC2CE;margin-top:2px}
+.bh.eq.hidepts small{display:none}
+.bh.br{right:12px;bottom:12px;display:flex;gap:8px;pointer-events:auto}
+.bh.br .btn{min-height:36px;font-size:.82rem;background:rgba(255,255,255,.9)}
+.bov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(10,20,32,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);line-height:1.4;padding:16px;overflow:auto}
+.bcard{width:min(560px,100%);max-height:100%;overflow:auto;padding:20px 22px;border-radius:0;background:var(--panel);box-shadow:0 24px 60px -20px rgba(0,0,0,.6);animation:clIn .4s both;display:flex;flex-direction:column;gap:8px}
+.bcard>small{font:600 .74rem var(--ui);letter-spacing:.05em;color:var(--gold)}
+.bcard h3{font:700 1.5rem/1.15 var(--ui);margin:0}
+.bcard p{margin:0;font:400 1rem/1.5 var(--serif);color:var(--ink-2)}
+.bst3{display:flex;flex-direction:column;gap:3px}.bst3 span{font:500 .88rem var(--ui);color:var(--ink-2)}
+.bhow{font-size:.92rem !important}
+.bbtns{display:flex;gap:8px;justify-content:flex-end;margin-top:6px;flex-wrap:wrap}
+.bstars{display:flex;gap:6px;justify-content:center;margin:4px 0}
+.bstars i{font-style:normal;font-size:2.6rem;line-height:1;color:var(--line);animation:popIn .5s cubic-bezier(.2,1.6,.4,1) both;animation-delay:var(--d)}
+.bstars i.on{color:#F2B705;text-shadow:0 2px 10px rgba(242,183,5,.45)}
+.bsc{text-align:center;font:600 .95rem var(--ui) !important}
+.bmiss{font-size:.88rem !important;color:var(--ink-3) !important;text-align:center}
+.bfc{margin-top:6px;padding:12px 14px;border-radius:0;background:var(--panel-2);display:flex;flex-direction:column;gap:8px}
+.bfc small{font:600 .72rem var(--ui);color:var(--ink-3);letter-spacing:.03em}
+.bopts{display:grid;gap:6px}
+.bopt{text-align:left;padding:10px 12px;border-radius:0;border:1.5px solid var(--line);background:var(--panel);font:400 .98rem/1.4 var(--serif);color:var(--ink);cursor:pointer}
+.bopt:hover{border-color:var(--ink-3)}
+.bopt.ok{border-color:#2C7A52;background:color-mix(in srgb,#2C7A52 12%,var(--panel))}
+.bopt.no{border-color:#AB2B69;background:color-mix(in srgb,#AB2B69 10%,var(--panel))}
+.bopt.mc.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.bwhy{font-size:.92rem !important}
+@media (max-width:700px){.bh.tl{max-width:70%}.bh.tl b{font-size:.95rem}.btask{font-size:.68rem}.bscore{font-size:1.1rem}.bh.eq{font-size:.95rem;top:auto;bottom:56px;white-space:normal;width:86%}}
+
+.bcard.win{width:min(880px,100%);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:14px 20px;align-items:start}
+.bwl{display:flex;flex-direction:column;gap:6px}
+.bwl .bbtns{justify-content:flex-start}
+.bcard.win .bfc{margin-top:0}
+.bcard.win .bopt{padding:7px 11px;font-size:.92rem}
+.bcard.win .bstars i{font-size:2.2rem}
+@media (max-width:700px){.bcard.win{grid-template-columns:1fr}}
+
+.bwl>small{font:600 .74rem var(--ui);letter-spacing:.05em;color:var(--gold)}
+.bcard.gate{width:min(820px,100%)}
+.bcard.gate .bopts{grid-template-columns:1fr 1fr}
+.bcard.gate .bopt{padding:8px 11px;font-size:.92rem}
+@media (max-width:700px){.bcard.gate .bopts{grid-template-columns:1fr}}
+
 .fwdtop{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:14px 20px 0}
 .fwdtop .sp{flex:1}
 .fwnames{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:500 .85rem var(--ui);color:var(--ink-3)}
@@ -34360,8 +34443,8 @@ var IK5 = (function () {
     var a = (o.r[id] || []).slice(-MAXN), n = a.length, s = 0; a.forEach(function (e) { s += e[1]; });
     var stDone = it.st.filter(function (x) { return o.st[it.kap + ':' + x]; }).length, rate = n ? s / n : 0, c;
     if (!n) c = stDone ? 'y' : '0'; else if (n >= 3 && rate >= .8) c = 'g'; else if (n >= 2 && rate < .5) c = 'r'; else c = 'y';
-    var S = stationen(o.r[id] || []), vorl = false; if (S.weg && c === 'g') c = 'y'; if (S.b) c = 'g'; else if (S.v && c !== 'g') { c = 'g'; vorl = true; }
-    var txt = vorl ? 'Station ohne Hilfe geschafft. Nach drei Tagen kommt eine Frage dazu, dann ist es fix' : !n ? (stDone ? 'Erklärt, noch nicht geübt' : 'Noch offen') : (n === 1 ? '1 Aufgabe' : n + ' Aufgaben') + ', ' + Math.round(rate * 100) + ' % richtig';
+    var S = stationen(o.r[id] || []), vorl = false; var dan = S.weg && c === 'g'; if (dan) c = 'y'; if (S.b) c = 'g'; else if (S.v && c !== 'g') { c = 'g'; vorl = true; }
+    var txt = vorl ? 'Station ohne Hilfe geschafft. Nach drei Tagen kommt eine Frage dazu, dann ist es fix' : !n ? (stDone ? 'Erklärt, noch nicht geübt' : 'Noch offen') : (n === 1 ? '1 Aufgabe' : n + ' Aufgaben') + ', ' + Math.round(rate * 100) + ' % richtig' + (dan && c === 'y' ? '. Die Frage nach der Pause ging daneben, sie kommt noch einmal' : '');
     return { c: c, v: vorl, n: n, rate: rate, st: stDone, stN: it.st.length, txt: txt };
   }
   function summary(kap) { var o = load(), r = { g: 0, y: 0, r: 0, '0': 0, n: 0 }; (kap ? byKap[kap] || [] : LIST).forEach(function (it) { r[status(it.id, o).c]++; r.n++; }); return r; }
@@ -36160,6 +36243,7 @@ input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90de
 /* Gemeinsames Aussehen mit der Panoramatafel (23.12.2026): Himmelblau, Tinte, Wegweisergelb, gerade Kanten, Overpass und STIX Two.
    Steht am Ende jedes Kapitels und von Höhenmeter. Das dunkle Farbschema behält seine Farben. */
 :root{--ui:"Overpass","OM Zeichen",system-ui,sans-serif!important;--serif:"STIX Two Text","OM Zeichen","STIX Two Math",Georgia,serif!important;--ff-ui:var(--ui)!important;--ff-serif:var(--serif)!important}
+*{font-variant-ligatures:none!important}
 body,button,input,select,textarea{font-family:var(--ui)}
 html:not([data-theme="dark"]),html:not([data-theme="dark"]) body,html:not([data-theme="dark"]) body.berg{--bg:#fff;--panel:#fff;--panel-2:#EAF4FB;--ink:#14275A;--ink-2:#2F4175;--ink-3:#46557F;--line:#8FAFCB;--line-2:#D3E4F0;--gold:#8A5A00;--teal:#0A7C93;--topo:none;--shadow:none;--hair:#D3E4F0;--halo:#fff;--himmel:#8CC6EA;--schild:#FFC91F}
 html:not([data-theme="dark"]) body.berg,html:not([data-theme="dark"]) body{background:#fff!important}
@@ -38214,8 +38298,8 @@ var IK5 = (function () {
     var a = (o.r[id] || []).slice(-MAXN), n = a.length, s = 0; a.forEach(function (e) { s += e[1]; });
     var stDone = it.st.filter(function (x) { return o.st[it.kap + ':' + x]; }).length, rate = n ? s / n : 0, c;
     if (!n) c = stDone ? 'y' : '0'; else if (n >= 3 && rate >= .8) c = 'g'; else if (n >= 2 && rate < .5) c = 'r'; else c = 'y';
-    var S = stationen(o.r[id] || []), vorl = false; if (S.weg && c === 'g') c = 'y'; if (S.b) c = 'g'; else if (S.v && c !== 'g') { c = 'g'; vorl = true; }
-    var txt = vorl ? 'Station ohne Hilfe geschafft. Nach drei Tagen kommt eine Frage dazu, dann ist es fix' : !n ? (stDone ? 'Erklärt, noch nicht geübt' : 'Noch offen') : (n === 1 ? '1 Aufgabe' : n + ' Aufgaben') + ', ' + Math.round(rate * 100) + ' % richtig';
+    var S = stationen(o.r[id] || []), vorl = false; var dan = S.weg && c === 'g'; if (dan) c = 'y'; if (S.b) c = 'g'; else if (S.v && c !== 'g') { c = 'g'; vorl = true; }
+    var txt = vorl ? 'Station ohne Hilfe geschafft. Nach drei Tagen kommt eine Frage dazu, dann ist es fix' : !n ? (stDone ? 'Erklärt, noch nicht geübt' : 'Noch offen') : (n === 1 ? '1 Aufgabe' : n + ' Aufgaben') + ', ' + Math.round(rate * 100) + ' % richtig' + (dan && c === 'y' ? '. Die Frage nach der Pause ging daneben, sie kommt noch einmal' : '');
     return { c: c, v: vorl, n: n, rate: rate, st: stDone, stN: it.st.length, txt: txt };
   }
   function summary(kap) { var o = load(), r = { g: 0, y: 0, r: 0, '0': 0, n: 0 }; (kap ? byKap[kap] || [] : LIST).forEach(function (it) { r[status(it.id, o).c]++; r.n++; }); return r; }
@@ -38386,7 +38470,7 @@ function termurteil(s, w) {
   const p = kurzform(s), q = kurzform(w.term);
   if (/\(/.test(p) && !/\(/.test(q)) return 'Der Wert stimmt schon. Lös noch die Klammer auf.';
   if (!/\(/.test(p) && /\(/.test(q)) return 'Der Wert stimmt schon, gefragt ist aber die Form mit Klammer.';
-  if (p.length > q.length) return /(^|[^\d,])1[a-z]/.test(p) ? 'Stimmt fast: 1x schreibt man einfach x.' : 'Der Wert stimmt schon. Es geht noch kürzer.';
+  if (p.replace(/^-/, '').length > q.replace(/^-/, '').length) return /(^|[^\d,])1[a-z]/.test(p) ? 'Stimmt fast: 1x schreibt man einfach x.' : 'Der Wert stimmt schon. Es geht noch kürzer.';
   return '';
 }
 const schoenT = s => M(String(s).replace(/-/g, '−').replace(/\s*([+−])\s*(?=[^)]*)/g, (m, z, i) => i ? ' ' + z + ' ' : z).replace(/\( ?([+−]) /g, '($1').replace(/\s*[*·]\s*/g, ' · ').replace(/\s*:\s*/g, ' : ').replace(/([·:/]) ([−]) /g, '$1 $2'));
@@ -38407,7 +38491,7 @@ function richte(a) {
   return a;
 }
 const NAM = (a, id) => (a.n && a.n[id]) || (id.length < 3 ? id.replace(/(\D)(\d)/, (m, b, z) => b + '₁₂₃₄'[z - 1]) : 'das Ergebnis');
-const anzeige = (a, id) => { const w = a.W[id], t = typ(w); return t === 'wahl' ? [].concat(w.r).map(i => w.wahl[i]).join(', ') : t === 'term' ? schoenT(w.zeig || w.term) : t === 'me' ? (w.me.length ? w.me.map(f).join('; ') : '') : t === 'iv' ? ivt(w.iv) : t === 'wort' ? w.wort[0] : wz(w) === null ? w.keine : w.zeig || f(wz(w)); };
+const anzeige = (a, id) => { const w = a.W[id], t = typ(w); return t === 'wahl' ? [].concat(w.r).map(i => w.wahl[i]).join(', ') : t === 'term' ? schoenT(w.zeig || w.term) : t === 'me' ? (w.me.length ? w.me.map(f).join('; ') : '') : t === 'iv' ? ivt(w.iv) : t === 'wort' ? w.wort[0] : wz(w) === null ? w.keine : w.zeig ? String(w.zeig).replace(/-/g, '−') : f(wz(w)); };
 function kasten(id, klein) {
   const a = S.a, w = a.W[id], t = typ(w), c = (a.c && a.c[id]) || '';
   if (S.ok[id]) return '<span class="wert ' + (c ? 'c' + c : '') + '">' + anzeige(a, id) + '</span>';
@@ -38436,6 +38520,7 @@ function befund(a, id) {
   const n = v === 'keine' ? null : zahl(v), z = wz(w), tol = (w && w.tol) || .0051; if (Number.isNaN(n)) return '„' + sauber(v) + '“ ist keine Zahl. Brüche gehen so: 1/2.';
   if (w && w.ok) { const m = n === null ? 'Rechne hier mit einer Zahl.' : w.ok(n, k => zahl(S.v[k])); return m ? M(m) : ''; }
   if (a.paar && a.paar.includes(id)) { const an = a.paar.find(x => x !== id); if (!S.ok[an] && n !== null && wz(a.W[an]) !== null && !nah(n, z, tol) && nah(n, wz(a.W[an]), tol)) { [a.W[id], a.W[an]] = [a.W[an], a.W[id]]; return ''; } }
+  if (a.paar && a.paar.includes(id) && n !== null && !nah(n, z, tol)) { const an = a.paar.find(x => x !== id), y = wz(a.W[an]); if (S.ok[an] && y !== null && nah(n, y, tol)) return M('Die ' + f(n) + ' steht schon da. Gesucht ist noch eine zweite, andere Zahl.'); }
   if (n === null || z === null) return n === z ? '' : M((n === null ? (F.find(y => Array.isArray(y) && y[0] === null) || [])[1] : aus1(n, (q, r) => q !== null && nah(q, r, tol))) || sonst || 'Schau noch einmal genau hin.');
   if (nah(n, z, tol)) return '';
   const m = aus1(n, (q, r) => q !== null && nah(q, r, tol)); if (m) return m;
@@ -38445,9 +38530,10 @@ function befund(a, id) {
   return M(sonst || 'Das ist es noch nicht. Klapp eine Hilfe auf, wenn du feststeckst.');
 }
 const belegt = (a, id) => { const t = typ(a.W[id]), v = S.v[id]; return t === 'pt' ? !!S.gez[id] : t === 'fl' ? !!(S.fl && S.fl.size) : t === 'wahl' ? [].concat(v ?? []).length > 0 : !!String(v ?? '').trim(); };
+const glatt = s => s.replace(/([+−]) (<(?:span class="wert|b)[^>]*>)−/g, (m, v, t) => (v === '+' ? '−' : '+') + ' ' + t);
 SPEC.frei = { frei: 1, farbe: {}, braucht: {}, name: {},
-  kopf: a => { const z = a.k.filter(Boolean); return z.length > 1 ? '<div class="zeilen' + (z.length > 2 ? ' zwei' : '') + '">' + z.map(x => { let s = setzein(x); if (!/<input/.test(s) && /keine Lösung.* oder .*keine Lösung/.test(s)) s = '<b>keine Lösung</b>'; return '<div' + (s.split('<input').length > 2 ? ' class="quer"' : '') + '>' + s.replace(/ oder (.*)$/, ' <span class="nb">oder $1</span>') + '</div>'; }).join('') + '</div>' : '<span class="zl">' + setzein(z[0] || '') + '</span>'; },
-  loesung: a => a.l ? M(a.l) : a.k.filter(Boolean).slice(0, 2).map(x => x.replace(/<f (\w+)>/g, (m, id) => '<b>' + anzeige(a, id) + '</b>')).join('<br>'),
+  kopf: a => { const z = a.k.filter(Boolean); return z.length > 1 ? '<div class="zeilen' + (z.length > 2 ? ' zwei' : '') + '">' + z.map(x => { let s = setzein(x); if (S.fertig) s = glatt(s); if (!/<input/.test(s) && /keine Lösung.* oder .*keine Lösung/.test(s)) s = '<b>keine Lösung</b>'; return '<div' + (s.split('<input').length > 2 ? ' class="quer"' : '') + '>' + s.replace(/ oder (.*)$/, ' <span class="nb">oder $1</span>') + '</div>'; }).join('') + '</div>' : '<span class="zl">' + (S.fertig ? glatt(setzein(z[0] || '')) : setzein(z[0] || '')) + '</span>'; },
+  loesung: a => a.l ? M(a.l) : a.k.filter(Boolean).slice(0, 2).map(x => glatt(x.replace(/<f (\w+)>/g, (m, id) => '<b>' + anzeige(a, id) + '</b>'))).join('<br>'),
   hilfe(a, q, n) { const L = a.h[q], x = L[Math.min(n, L.length) - 1].split('||'); return x.length > 1 ? ['<span>' + setzein(x[0], 1) + '</span>', setzein(x[1], 1)] : ['', setzein(x[0], 1)]; },
   hilfen: a => a.hoch.filter(id => id === '*' ? true : !S.ok[id]), frage: x => x === '*' ? S.a.hn || 'Wie fange ich an?' : (S.a.hn && S.a.hn[x]) || 'Wie komme ich auf ' + M(NAM(S.a, x)) + '?',
   zwischen: a => { const o = a.H.filter(id => !S.ok[id]); return o.length < a.H.length ? 'Das stimmt. ' + (o.length === 1 ? 'Jetzt fehlt noch ' + (a.n && a.n[o[0]] ? M(a.n[o[0]]) : 'der Rest') + '.' : 'Jetzt weiter mit dem Rest.') : 'Stimmt, damit geht es weiter.'; },
@@ -38739,7 +38825,7 @@ st('funktionen', 'stelle', [stelle1, stelle2, stelle3]);
 const IND = [['Pumpen', 'leeren einen überfluteten Keller in # Stunden.', 'Stunden', 'Pumpen'], ['Leute', 'räumen den Turnsaal in # Minuten auf.', 'Minuten', 'Leuten'], ['Pferde', 'kommen mit dem Heu im Stall # Tage lang aus.', 'Tage', 'Pferden'], ['Busse', 'bringen alle zum Schikurs, mit je # Personen.', 'Personen', 'Bussen']];
 const indirekt1 = () => { const [n, v, e, nd] = aus(IND), [a, b, c] = aus([[4, 6, 8], [3, 8, 6], [6, 4, 3], [5, 12, 6], [2, 18, 3], [8, 3, 4], [6, 10, 4], [4, 15, 10], [3, 20, 5]]), g = a * b, x = g / c, k = e === 'Personen' ? 4 : e === 'Minuten' ? 5 : 1;
   return { t: a + ' ' + n + ' ' + v.replace('#', b * k) + ' Wie ist das bei ' + c + ' ' + nd + '?', k: c + ' ' + n + ': [x] ' + e, W: { x: x * k, g: g * k }, n: { x: 'die Antwort' }, h: ['Wie viel wäre es bei nur einem?', a + ' · ' + b * k + ' = [g]||So viel ist es insgesamt. Das ändert sich nicht, es wird nur anders aufgeteilt.'],
-    f: { x: [[b * k * c / a, c > a ? 'Mehr ' + n + ', und trotzdem mehr ' + e + '? Es müsste weniger werden.' : 'Weniger ' + n + ', und trotzdem weniger ' + e + '? Es müsste mehr werden.'], [b * k - (c - a), 'Du hast den Unterschied abgezogen. Hier wird aber geteilt und vervielfacht.'], [b * k + (a - c), 'Du hast den Unterschied dazugezählt. Hier wird aber geteilt und vervielfacht.'], [g * k, 'Das ist die Gesamtmenge. Teil sie noch auf ' + c + ' auf.'], n1 => 'Mach die Probe: ' + c + ' · ' + f(n1) + ' = ' + f(c * n1) + '. Es soll dasselbe herauskommen wie ' + a + ' · ' + b * k + '.'], g: 'Multiplizier ' + a + ' mit ' + b * k + '.' },
+    f: { x: [[b * k * c / a, c > a ? 'Mehr ' + n + ', und trotzdem mehr ' + e + '? Es müsste weniger werden.' : 'Weniger ' + n + ', und trotzdem weniger ' + e + '? Es müsste mehr werden.'], [b * k - Math.abs(c - a), 'Du hast den Unterschied abgezogen. Hier wird aber geteilt und vervielfacht.'], [b * k + Math.abs(c - a), 'Du hast den Unterschied dazugezählt. Hier wird aber geteilt und vervielfacht.'], [g * k, 'Das ist die Gesamtmenge. Teil sie noch auf ' + c + ' auf.'], n1 => 'Mach die Probe: ' + c + ' · ' + f(n1) + ' = ' + f(c * n1) + '. Es soll dasselbe herauskommen wie ' + a + ' · ' + b * k + '.'], g: 'Multiplizier ' + a + ' mit ' + b * k + '.' },
     s: 'Beide Rechtecke sind gleich groß: ' + a + ' · ' + b * k + ' = ' + c + ' · ' + x * k + '.', weg: [[a + ' · ' + b * k + ' = ' + g * k, 'So viel ist es insgesamt.'], [g * k + ' : ' + c + ' = ' + x * k, 'Dieselbe Menge auf ' + c + ' aufgeteilt.'], [c > a ? 'Mehr ' + n + ', weniger ' + e : 'Weniger ' + n + ', mehr ' + e, 'So sieht eine indirekt proportionale Zuordnung aus.']],
     b: z => { const m = Math.max(a, c) + 1, h = Math.max(b, x) * 1.12, f2 = z.fertig || z.bsp > 0; return { X: [0, m], Y: [0, h], l: 74, u: 44, el: [bRe(0, 0, a, b, 'l', 'k', 3), f2 ? bRe(0, 0, c, x, 's', 'x', 3, .5) : bLi(c, 0, c, h * .94, 'x', 3, 1), bMa(0, 0, a, 0, a + ' ' + n, 'k', 13), bMa(0, 0, 0, b, b * k, 'k', -13), bTx(c, f2 ? x : h * .6, c + ' ' + n + (f2 ? ', ' + x * k + ' ' + e : ': ?'), 'x', f2 ? 'or' : 'l')] }; } }; };
 const SORTE = [['Seite eines Quadrats → Umfang', 0, 'Doppelte Seite, doppelter Umfang.'], ['Liter Milch → Preis', 0, 'Doppelt so viel Milch, doppelter Preis.'], ['Geschwindigkeit → Fahrzeit für 60 km', 1, 'Doppelt so schnell, halbe Zeit.'], ['Zahl der Kinder → Tortenstück für jedes', 1, 'Doppelt so viele Kinder, halbes Stück.'], ['Alter → Körpergröße', 2, 'Mit 30 ist niemand doppelt so groß wie mit 15.'], ['Seite eines Quadrats → Fläche', 2, 'Doppelte Seite, vierfache Fläche.'], ['Zahl der Bagger → Zeit für eine Baugrube', 1, 'Doppelt so viele Bagger, halbe Zeit.'], ['gefahrene Kilometer → Taxipreis mit Grundgebühr', 2, 'Die Grundgebühr verdoppelt sich nicht mit.'], ['Meter Stoff → Gewicht', 0, 'Doppelt so lang, doppelt so schwer.'], ['Breite eines Rechtecks mit 24 cm² → Länge', 1, 'Doppelte Breite, halbe Länge.']];
@@ -38817,7 +38903,7 @@ const bruch2 = () => { const v = zz1(1, 7), k = zz1(2, 5), leer = Math.random() 
   return { t: 'Löse ' + T + ' und prüf, ob das Ergebnis erlaubt ist.', k: ['Verboten: x = [v]', 'Lösung: x = [x]'], W: { v, x: { z: leer ? null : x, keine: 'keine Lösung' } }, n: { v: 'die verbotene Zahl', x: 'die Lösung' }, br: { x: 'v' }, h: { v: ['Wann wird der Nenner null?', 'x - ' + v + ' = 0||Diese Zahl ist verboten.'], x: ['Beide Seiten mal den Nenner. Was bleibt übrig?', 'x = ' + x + '||Vergleich das mit der verbotenen Zahl.'] }, f: { v: [[-v, 'Setz ' + -v + ' ein: Der Nenner wird ' + -2 * v + ', nicht 0.']], x: leer ? [[v, 'So kommt es beim Rechnen heraus. Setz es ein: Der Nenner wird 0. Was heißt das für die Lösung?'], 'Multiplizier beide Seiten mit x − ' + v + '.'] : [[null, 'Der Nenner wird bei x = ' + x + ' nicht null. Die Lösung ist also erlaubt.'], [v, 'Das ist die verbotene Zahl.'], 'Multiplizier beide Seiten mit x − ' + v + '.'] },
     s: leer ? 'Die einzige Zahl, die herauskommt, ist verboten.' : f(x) + ' ist erlaubt, denn verboten ist nur ' + v + '.', weg: [['x ≠ ' + v, 'Sonst wäre der Nenner null.'], ['x = ' + x, 'Beide Seiten mal den Nenner.'], leer ? ['keine Lösung', v + ' ist verboten. Also bleibt nichts übrig.'] : ['x = ' + x + ' ist erlaubt', 'Verboten ist nur ' + v + '.']] }; };
 const bruch3 = () => { const [a, b, c1, x] = (() => { for (;;) { const x = zz1(1, 9), c1 = zz1(1, 6), m = zz1(1, 4), g = ggt(x, x + c1), a = m * x / g, b = m * (x + c1) / g; if (a !== b && a < 20 && b < 25) return [a, b, c1, x]; } })();
-  return { t: 'Löse ' + fr(a, 'x') + ' = ' + fr(b, 'x + ' + c1) + '. Welche zwei Zahlen sind verboten?', k: ['Verboten: x = [v] und x = [w]', 'Lösung: x = [x]'], W: { v: 0, w: -c1, x }, paar: ['v', 'w'], n: { v: 'die erste verbotene Zahl', w: 'die zweite verbotene Zahl', x: 'die Lösung' }, h: { v: ['Zwei Nenner, zwei Verbote. Wann wird jeder null?', 'x = 0 und x + ' + c1 + ' = 0||Beide darf man nicht einsetzen.'], x: ['Multiplizier mit beiden Nennern. Dann verschwinden die Brüche.', a + ' · (x + ' + c1 + ') = ' + b + 'x||Links ausmultiplizieren, dann x auf eine Seite.'] }, f: { v: [[c1, 'Setz ' + c1 + ' ein: Der Nenner wird ' + 2 * c1 + ', nicht 0.']], w: [[c1, 'Setz ' + c1 + ' ein: Der Nenner wird ' + 2 * c1 + ', nicht 0.']], x: n => 'Probe: links ' + f(ru(a / n)) + ', rechts ' + f(ru(b / (n + c1))) + '.' }, s: 'Probe: ' + a + ' : ' + x + ' = ' + b + ' : ' + (x + c1) + '.', bruch: 1,
+  return { t: 'Löse ' + fr(a, 'x') + ' = ' + fr(b, 'x + ' + c1) + '. Welche zwei Zahlen sind verboten?', k: ['Verboten: x = [v] und x = [w]', 'Lösung: x = [x]'], W: { v: 0, w: -c1, x }, paar: ['v', 'w'], n: { v: 'die erste verbotene Zahl', w: 'die zweite verbotene Zahl', x: 'die Lösung' }, h: { v: ['Zwei Nenner, zwei Verbote. Wann wird jeder null?', 'x = 0 und x + ' + c1 + ' = 0||Beide darf man nicht einsetzen.'], x: ['Multiplizier mit beiden Nennern. Dann verschwinden die Brüche.', a + ' · (x + ' + c1 + ') = ' + b + 'x||Links ausmultiplizieren, dann x auf eine Seite.'] }, f: { v: [[c1, 'Setz ' + c1 + ' ein: Der Nenner wird ' + 2 * c1 + ', nicht 0.']], w: [[c1, 'Setz ' + c1 + ' ein: Der Nenner wird ' + 2 * c1 + ', nicht 0.']], x: n => nah(n, 0, 1e-9) || nah(n, -c1, 1e-9) ? 'Das ist eine verbotene Zahl. Dort wird ein Nenner null.' : 'Probe: links ' + f(ru(a / n)) + ', rechts ' + f(ru(b / (n + c1))) + '.' }, s: 'Probe: ' + a + ' : ' + x + ' = ' + b + ' : ' + (x + c1) + '.', bruch: 1,
     weg: [['x ≠ 0 und x ≠ -' + c1, 'Beide Nenner dürfen nicht null sein.'], [a + ' · (x + ' + c1 + ') = ' + b + 'x', 'Mit beiden Nennern multiplizieren.'], [a + 'x + ' + a * c1 + ' = ' + b + 'x', 'Ausmultiplizieren.'], [a * c1 + ' = ' + (b - a) + 'x', a + 'x abziehen.'], ['x = ' + x, b - a > 1 ? 'Durch ' + (b - a) + ' dividieren.' : 'Fertig.']] }; };
 st('gleichungen', 'bruch', [bruch1, bruch2, bruch3]);
 
@@ -38862,8 +38948,8 @@ const lgstext1 = () => { const x = aus([40, 50, 60, 80, 100, 120]), p = aus([.05
     b: z => { const m = x * 2, h = q * m, s = h > 40 ? 10 : h > 15 ? 5 : 2; return { X: [0, m, x / 2], Y: [0, Math.ceil(h / s) * s, s], ax: 1, zb: 3.2, ex: 'Minuten', ey: 'Euro', el: [bKu(t => p * t + d, 'k', 4), bKu(t => q * t, 'd', 4), bTx(m * .97, p * m * .97 + d, 'A', 'k', 'u'), bTx(m * .82, q * m * .82, 'B', 'd', 'o'), z.fertig || z.bsp === 3 ? bPu(x, q * x, x + ' | ' + f(ru(q * x)), 'r', 'ol', 8) : ''] }; } }; };
 const TX = [['# Leute gehen ins Kino. Erwachsene zahlen P €, Kinder Q €, zusammen S €.', 'Erwachsene', 'Kinder', 'e', 'k', 12, 8], ['Auf dem Parkplatz stehen # Fahrzeuge, Autos und Motorräder, mit zusammen S Rädern.', 'Autos', 'Motorräder', 'a', 'm', 4, 2], ['In der Kassa liegen # Scheine zu P € und Q €, zusammen S €.', 'Zehner', 'Fünfer', 'z', 'f', 10, 5], ['Eine Jugendherberge hat # Zimmer mit P oder Q Betten, zusammen S Betten.', 'große Zimmer', 'kleine Zimmer', 'g', 'k', 6, 4]];
 const lgstext2 = () => { const [t, A, B1, u, v, p, q] = aus(TX), a = zz1(2, 9), b = zz1(2, 9), n = a + b, S1 = p * a + q * b; if (a === b) return lgstext2();
-  return { t: t.replace('#', n).replace('P', p).replace('Q', q).replace('S ', S1 + ' ') + ' Wie viele von jeder Sorte sind es?', k: [u + ' + ' + v + ' = [n]', '[p]' + u + ' + [q]' + v + ' = [s]', A + ': [a], ' + B1 + ': [b]'], W: { n, p, q, s: S1, a, b }, n: { n: 'die Gesamtzahl', p: 'die erste Zahl', q: 'die zweite Zahl', s: 'die Summe', a: A, b: B1 }, hn: 'Wie stelle ich das System auf?', h: [u + ' steht für ' + A + ', ' + v + ' für ' + B1 + '. Eine Gleichung zählt die Stück, die andere zählt ' + (p === 4 && q === 2 ? 'die Räder.' : p === 6 ? 'die Betten.' : 'das Geld.'), u + ' = ' + n + ' - ' + v + '||Aus der ersten Gleichung, dann in die zweite einsetzen.'],
-    f: { n: 'Wie viele sind es insgesamt?', p: [[q, 'Vertauscht. ' + u + ' steht für ' + A + '.'], 'Wie viel zählt jeweils eines von ' + A + '?'], q: [[p, 'Vertauscht. ' + v + ' steht für ' + B1 + '.'], 'Wie viel zählt jeweils eines von ' + B1 + '?'], s: 'Das steht am Ende des ersten Satzes.', a: [[b, 'Vertauscht.'], x => f(x) + ' ' + A + ' und ' + f(n - x) + ' ' + B1 + ' ergeben ' + f(p * x + q * (n - x)) + ', nicht ' + S1 + '.'], b: [[a, 'Vertauscht.'], x => f(n - x) + ' ' + A + ' und ' + f(x) + ' ' + B1 + ' ergeben ' + f(p * (n - x) + q * x) + ', nicht ' + S1 + '.'] },
+  return { t: t.replace('#', n).replace(/\bP\b/, p).replace(/\bQ\b/, q).replace('S ', S1 + ' ') + ' Wie viele von jeder Sorte sind es?', k: [u + ' + ' + v + ' = [n]', '[p]' + u + ' + [q]' + v + ' = [s]', A + ': [a], ' + B1 + ': [b]'], W: { n, p, q, s: S1, a, b }, n: { n: 'die Gesamtzahl', p: 'die erste Zahl', q: 'die zweite Zahl', s: 'die Summe', a: A, b: B1 }, hn: 'Wie stelle ich das System auf?', h: [u + ' steht für ' + A + ', ' + v + ' für ' + B1 + '. Eine Gleichung zählt die Stück, die andere zählt ' + (p === 4 && q === 2 ? 'die Räder.' : p === 6 ? 'die Betten.' : 'das Geld.'), u + ' = ' + n + ' - ' + v + '||Aus der ersten Gleichung, dann in die zweite einsetzen.'],
+    f: { n: 'Wie viele sind es insgesamt?', p: [[q, 'Vertauscht. ' + u + ' steht für ' + A + '.'], ({ Erwachsene: 'Wie viel zahlt eine erwachsene Person?', Kinder: 'Wie viel zahlt ein Kind?', Autos: 'Wie viele Räder hat ein Auto?', Motorräder: 'Wie viele Räder hat ein Motorrad?', Zehner: 'Wie viel ist ein Zehner wert?', Fünfer: 'Wie viel ist ein Fünfer wert?', 'große Zimmer': 'Wie viele Betten hat ein großes Zimmer?', 'kleine Zimmer': 'Wie viele Betten hat ein kleines Zimmer?' })[A]], q: [[p, 'Vertauscht. ' + v + ' steht für ' + B1 + '.'], ({ Erwachsene: 'Wie viel zahlt eine erwachsene Person?', Kinder: 'Wie viel zahlt ein Kind?', Autos: 'Wie viele Räder hat ein Auto?', Motorräder: 'Wie viele Räder hat ein Motorrad?', Zehner: 'Wie viel ist ein Zehner wert?', Fünfer: 'Wie viel ist ein Fünfer wert?', 'große Zimmer': 'Wie viele Betten hat ein großes Zimmer?', 'kleine Zimmer': 'Wie viele Betten hat ein kleines Zimmer?' })[B1]], s: 'Das steht am Ende des ersten Satzes.', a: [[b, 'Vertauscht.'], x => f(x) + ' ' + A + ' und ' + f(n - x) + ' ' + B1 + ' ergeben ' + f(p * x + q * (n - x)) + ', nicht ' + S1 + '.'], b: [[a, 'Vertauscht.'], x => f(n - x) + ' ' + A + ' und ' + f(x) + ' ' + B1 + ' ergeben ' + f(p * (n - x) + q * x) + ', nicht ' + S1 + '.'] },
     s: 'Probe: ' + p + ' · ' + a + ' + ' + q + ' · ' + b + ' = ' + S1 + '.', l: A + ': ' + a + ', ' + B1 + ': ' + b, weg: [[u + ' + ' + v + ' = ' + n, 'Die Anzahl.'], [p + u + ' + ' + q + v + ' = ' + S1, 'Was sie zusammen ergeben.'], [p + ' · (' + n + ' - ' + v + ') + ' + q + v + ' = ' + S1, u + ' = ' + n + ' − ' + v + ' einsetzen.'], [p * n + ' - ' + (p - q) + v + ' = ' + S1, 'Zusammenfassen.'], [v + ' = ' + b + ', ' + u + ' = ' + a, 'Ausrechnen.']] }; };
 st('gleichungen', 'lgstext', [lgstext1, lgstext2]);
 }
@@ -39036,7 +39122,7 @@ const KL = { keine: 'keine Lösung' }, L2 = (x, y) => ({ x: x === null ? { z: nu
 const probe = (a, b, c1, r = 0) => n => 'Probe: Mit x = ' + f(n) + ' kommt links ' + f(ru(a * n * n + b * n + c1)) + ' heraus. Es soll ' + f(r) + ' sein.';
 const kurz1 = () => { const a = aus([1, 2, 3, 5]), n = zz1(2, 9), leer = Math.random() < .3, d = aus([0, 0, zz1(1, 9)]), r = leer ? -zz1(1, 9) * a : a * n * n, L = d ? qt(a, 0, d) + ' = ' + (r + d) : qt(a, 0, -r) + ' = 0';
   return { t: 'Löse ' + L + '.', k: ['x² = [q]', 'x = [x] oder x = [y]'], W: { q: r / a, ...L2(leer ? null : -n, n) }, paar: ['x', 'y'], n: { q: 'x²', x: 'die erste Lösung', y: 'die zweite Lösung' }, h: { q: ['Hier kommt nur x² vor. Bring alles andere auf die rechte Seite.', vs([[a, 'x²']]) + ' = ' + r + (a > 1 ? '||Jetzt noch durch ' + a + ' dividieren.' : '||Fertig.')], x: ['Welche Zahlen ergeben quadriert ' + f(r / a) + '?', leer ? 'Ein Quadrat ist nie negativ.' : 'Es gibt immer zwei: eine positive und eine negative.'] },
-    f: { q: [[r, 'Dividier noch durch ' + a + '.'], [-r / a, 'Beim Hinüberbringen dreht sich das Vorzeichen um.']], x: leer ? n1 => f(n1) + '² = ' + f(ru(n1 * n1)) + ', nicht ' + f(r / a) + '. Kann ein Quadrat negativ sein?' : [[null, 'x² ist hier positiv, also gibt es Lösungen.'], [r / a / 2, 'Nicht halbieren, sondern die Wurzel ziehen.'], n1 => f(n1) + '² = ' + f(ru(n1 * n1)) + '. Es soll ' + r / a + ' sein.'], ...(leer ? { y: n1 => f(n1) + '² = ' + f(ru(n1 * n1)) + ', nicht ' + f(r / a) + '. Kann ein Quadrat negativ sein?' } : { y: [[null, 'x² ist hier positiv, also gibt es zwei Lösungen.'], n1 => f(n1) + '² = ' + f(ru(n1 * n1)) + '. Es soll ' + r / a + ' sein.'] }) }, s: leer ? 'Ein Quadrat ist nie negativ, also gibt es keine Lösung.' : 'Ohne Formel, einfach die Wurzel ziehen.', l: L + ': ' + (leer ? 'keine Lösung' : loes(-n, n)),
+    f: { q: [[r, 'Dividier noch durch ' + a + '.'], [-r / a, 'Beim Hinüberbringen dreht sich das Vorzeichen um.']], x: leer ? n1 => kl(n1) + '² = ' + f(ru(n1 * n1)) + ', nicht ' + f(r / a) + '. Kann ein Quadrat negativ sein?' : [[null, 'x² ist hier positiv, also gibt es Lösungen.'], [r / a / 2, 'Nicht halbieren, sondern die Wurzel ziehen.'], n1 => kl(n1) + '² = ' + f(ru(n1 * n1)) + '. Es soll ' + r / a + ' sein.'], ...(leer ? { y: n1 => kl(n1) + '² = ' + f(ru(n1 * n1)) + ', nicht ' + f(r / a) + '. Kann ein Quadrat negativ sein?' } : { y: [[null, 'x² ist hier positiv, also gibt es zwei Lösungen.'], n1 => kl(n1) + '² = ' + f(ru(n1 * n1)) + '. Es soll ' + r / a + ' sein.'] }) }, s: leer ? 'Ein Quadrat ist nie negativ, also gibt es keine Lösung.' : 'Ohne Formel, einfach die Wurzel ziehen.', l: L + ': ' + (leer ? 'keine Lösung' : loes(-n, n)),
     weg: [[vs([[a, 'x²']]) + ' = ' + r, 'Zahlen auf die rechte Seite.'], ...(a > 1 ? [['x² = ' + r / a, 'Durch ' + a + ' dividieren.']] : []), leer ? ['keine Lösung', 'Ein Quadrat ist nie negativ.'] : ['x = -' + n + ' oder x = ' + n, 'Beide ergeben quadriert ' + n * n + '.']] }; };
 const kurz2 = () => { const a = aus([1, 1, 2, 3]), u = zz1(-8, 8); if (!u) return kurz2(); const b = -a * u;
   return { t: 'Löse ' + qt(a, b, 0) + ' = 0 durch Herausheben.', k: ['x · ([tm]) = 0', 'x = [x] oder x = [y]'], W: { tm: { term: vt([[a, 'x'], [b, '']]) }, x: 0, y: u }, paar: ['x', 'y'], n: { tm: 'die Klammer', x: 'die erste Lösung', y: 'die zweite Lösung' }, h: { tm: ['Was steckt in beiden Teilen?', 'Ein x. Was bleibt in der Klammer übrig, wenn du es heraushebst?'], x: ['Ein Produkt ist null, wenn einer der Faktoren null ist.', 'x = 0 oder ' + vs([[a, 'x'], [b, '']]) + ' = 0||Zwei kleine Gleichungen.'] }, f: { tm: [[qv(a, b, 0), 'Ein x steht schon vor der Klammer.'], 'Mal x muss wieder ' + qt(a, b, 0) + ' herauskommen.'], x: probe(a, b, 0), y: probe(a, b, 0) }, s: 'Die 0 ist immer dabei, wenn die Zahl ohne x fehlt.', l: qt(a, b, 0) + ' = 0: ' + loes(0, u), weg: [['x · (' + vs([[a, 'x'], [b, '']]) + ') = 0', 'x herausheben.'], ['x = 0', 'Der erste Faktor ist null.'], ['x = ' + u, 'Der zweite Faktor ist null.']] }; };
@@ -39457,11 +39543,11 @@ const ger1 = () => { const P = [zz1(-4, 3), zz1(-4, 3)], v = [ga0(-3, 3), ga0(-3
   return { t: 'Eine Billardkugel liegt in A' + V(...P) + ' und ist nach 1 Sekunde in B' + V(...B1) + '. Sie rollt gleichmäßig weiter. Beschreib die Bahn und sag, wo sie nach ' + t + ' Sekunden ist.', k: ['X = ' + V(...P) + ' + t · ([u] | [v])', 'nach ' + t + ' s: ([x] | [y])'], W: { u: v[0], v: v[1], x: X1[0], y: X1[1] }, br: { x: 'u', y: 'v' }, n: { u: 'die Richtung, erste Zahl', v: 'die Richtung, zweite Zahl', x: 'die x-Koordinate', y: 'die y-Koordinate' }, hn: 'Wie beschreibt man eine Bahn?', h: ['Wie weit kommt die Kugel in einer Sekunde? Das ist der Vektor von A nach B.', V(...P) + ' + ' + t + ' · ' + V(...v) + '||Anfang plus ' + t + '-mal der Weg einer Sekunde.'], f: { u: [[B1[0], 'Das ist der Punkt B. Die Richtung ist B minus A.'], [-v[0], 'Ziel minus Anfang: B minus A.']], v: [[B1[1], 'Das ist der Punkt B. Die Richtung ist B minus A.'], [-v[1], 'Ziel minus Anfang: B minus A.']], x: [[t * v[0], 'Der Anfangspunkt A fehlt noch.'], [B1[0] + t * v[0], 'Von A aus zählen, nicht von B aus.']], y: [[t * v[1], 'Der Anfangspunkt A fehlt noch.'], [B1[1] + t * v[1], 'Von A aus zählen, nicht von B aus.']] },
     s: 'Punkt plus t mal Richtung.', l: parf(P, v), weg: [[vp('AB') + ' = ' + V(...v), 'Der Weg in einer Sekunde.'], [parf(P, v), 'Anfang plus t-mal dieser Weg.'], ['t = ' + t + ': ' + V(...X1), 'Einsetzen.']], b: z => netz([P, B1, X1], [z.fertig || z.bsp > 0 ? bGer(P, v, 'z', 2, 1) : '', bPf(...P, ...B1, 'k'), bPu(...P, 'A', 't', 'ul'), bPu(...B1, 'B', 't', 'or', 6), z.fertig || z.bsp === 2 ? bPu(...X1, 't = ' + t, 'r', 'o', 9) : ''], { zb: 2.4 }) }; };
 const ger2 = () => { const P = [zz1(-5, 5), zz1(-5, 5)], v = [ga0(-4, 4), ga0(-4, 4)], t = aus([-2, -1, 2, 3, 4]), ja = Math.random() < .5, Q = [P[0] + t * v[0], P[1] + t * v[1] + (ja ? 0 : aus([1, -1, 2]))], t2 = (Q[1] - P[1]) / v[1];
-  return { t: 'Liegt Q' + V(...Q) + ' auf der Geraden ' + parf(P, v) + '?', k: ['aus x: t = [a]', 'aus y: t = [b]', 'liegt darauf: [w]'], W: { a: t, b: { z: t2, tol: .0051, zeig: nah(t2 * 100, Math.round(t2 * 100), 1e-6) ? f(t2) : f(Q[1] - P[1]) + '/' + f(v[1]) }, w: { wahl: ['ja', 'nein'], r: ja ? 0 : 1 } }, bruch: 1, n: { a: 't aus der ersten Zeile', b: 't aus der zweiten Zeile', w: 'die Antwort' }, h: ['Setz Q für X ein. Dann stehen zwei kleine Gleichungen da, eine für x und eine für y.', Q[0] + ' = ' + P[0] + ' ' + pm(v[0]) + 't und ' + Q[1] + ' = ' + P[1] + ' ' + pm(v[1]) + 't||Kommt bei beiden dasselbe t heraus?'], f: { a: [[-t, 'Q minus Anfangspunkt, dann durch die Richtung.'], [Q[0] - P[0], 'Noch durch ' + kl(v[0]) + ' dividieren.']], b: [[Q[1] - P[1], 'Noch durch ' + kl(v[1]) + ' dividieren.']], w: 'Vergleich die beiden Werte von t.' }, s: ja ? 'Beide Male t = ' + t + ', also liegt Q auf der Geraden.' : 'Zwei verschiedene Werte für t, also liegt Q daneben.', weg: [[Q[0] + ' = ' + P[0] + ' ' + pm(v[0]) + 't, also t = ' + t, 'Aus den x-Koordinaten.'], [Q[1] + ' = ' + P[1] + ' ' + pm(v[1]) + 't, also t ' + (ja ? '= ' + t2 : (nah(t2 * 100, Math.round(t2 * 100), 1e-6) ? '= ' : '≈ ') + f(ru(t2))), 'Aus den y-Koordinaten.'], [ja ? 'Q liegt auf der Geraden' : 'Q liegt nicht darauf', ja ? 'Beide Male dasselbe t.' : 'Verschiedene t.']], b: z => netz([P, Q], [z.fertig || z.bsp === 2 ? [bGer(P, v, 'k'), bPu(...Q, 'Q', 'r', 'or', 8)] : ''], { zb: 2.6 }) }; };
+  return { t: 'Liegt Q' + V(...Q) + ' auf der Geraden ' + parf(P, v) + '?', k: ['aus x: t = [a]', 'aus y: t = [b]', 'liegt darauf: [w]'], W: { a: t, b: { z: t2, tol: .0051, zeig: nah(t2 * 100, Math.round(t2 * 100), 1e-6) ? f(t2) : f((Q[1] - P[1]) * Math.sign(v[1])) + '/' + f(Math.abs(v[1])) }, w: { wahl: ['ja', 'nein'], r: ja ? 0 : 1 } }, bruch: 1, n: { a: 't aus der ersten Zeile', b: 't aus der zweiten Zeile', w: 'die Antwort' }, h: ['Setz Q für X ein. Dann stehen zwei kleine Gleichungen da, eine für x und eine für y.', Q[0] + ' = ' + P[0] + ' ' + pm(v[0]) + 't und ' + Q[1] + ' = ' + P[1] + ' ' + pm(v[1]) + 't||Kommt bei beiden dasselbe t heraus?'], f: { a: [[-t, 'Q minus Anfangspunkt, dann durch die Richtung.'], [Q[0] - P[0], 'Noch durch ' + kl(v[0]) + ' dividieren.']], b: [[Q[1] - P[1], 'Noch durch ' + kl(v[1]) + ' dividieren.']], w: 'Vergleich die beiden Werte von t.' }, s: ja ? 'Beide Male t = ' + t + ', also liegt Q auf der Geraden.' : 'Zwei verschiedene Werte für t, also liegt Q daneben.', weg: [[Q[0] + ' = ' + P[0] + ' ' + pm(v[0]) + 't, also t = ' + t, 'Aus den x-Koordinaten.'], [Q[1] + ' = ' + P[1] + ' ' + pm(v[1]) + 't, also t ' + (ja ? '= ' + t2 : (nah(t2 * 100, Math.round(t2 * 100), 1e-6) ? '= ' : '≈ ') + f(ru(t2))), 'Aus den y-Koordinaten.'], [ja ? 'Q liegt auf der Geraden' : 'Q liegt nicht darauf', ja ? 'Beide Male dasselbe t.' : 'Verschiedene t.']], b: z => netz([P, Q], [z.fertig || z.bsp === 2 ? [bGer(P, v, 'k'), bPu(...Q, 'Q', 'r', 'or', 8)] : ''], { zb: 2.6 }) }; };
 st('vek', 'gerade', [ger1, ger2]);
 
 const lage1v = () => { const S1 = [zz1(-3, 4), zz1(-3, 4)], u = [ga0(-3, 3), ga0(-3, 3)], v = [ga0(-3, 3), ga0(-3, 3)], s = aus([1, 2, -1, 3]), t = aus([1, 2, -1, -2]), P = [S1[0] - s * u[0], S1[1] - s * u[1]], Q = [S1[0] - t * v[0], S1[1] - t * v[1]]; if (u[0] * v[1] === u[1] * v[0] || [...P, ...Q].some(x => Math.abs(x) > 9)) return lage1v();
-  return { t: 'Wo schneiden einander die Bahnen g: ' + parf(P, u, 's') + ' und h: ' + parf(Q, v) + '?', k: ['s = [s], t = [t]', 'S([x] | [y])'], W: { s, t, x: S1[0], y: S1[1] }, n: { s: 's', t: 't', x: 'die x-Koordinate', y: 'die y-Koordinate' }, br: { x: 's', y: 's' }, hn: 'Wie finde ich den Schnittpunkt?', h: ['Im Schnittpunkt sind beide X gleich. Schreib das für x und für y getrennt auf.', P[0] + ' ' + pm(u[0]) + 's = ' + Q[0] + ' ' + pm(v[0]) + 't und ' + P[1] + ' ' + pm(u[1]) + 's = ' + Q[1] + ' ' + pm(v[1]) + 't||Zwei Gleichungen, zwei Unbekannte.'], f: { s: n => 'Mit s = ' + f(n) + ' ist man auf g in ' + V(ru(P[0] + n * u[0]), ru(P[1] + n * u[1])) + '. Liegt der Punkt auch auf h?', t: n => 'Mit t = ' + f(n) + ' ist man auf h in ' + V(ru(Q[0] + n * v[0]), ru(Q[1] + n * v[1])) + '. Liegt der Punkt auch auf g?', x: 'Setz s = ' + s + ' in g ein.', y: 'Setz s = ' + s + ' in g ein.' }, s: s === t ? 'Gleiche Zeit, gleicher Ort: Hier stoßen die Kugeln wirklich zusammen.' : 'Die Bahnen kreuzen einander. Die Kugeln sind aber zu verschiedenen Zeiten dort.', weg: [[P[0] + ' ' + pm(u[0]) + 's = ' + Q[0] + ' ' + pm(v[0]) + 't', 'Die x-Koordinaten gleichsetzen.'], [P[1] + ' ' + pm(u[1]) + 's = ' + Q[1] + ' ' + pm(v[1]) + 't', 'Die y-Koordinaten gleichsetzen.'], ['s = ' + s + ', t = ' + t, 'Das Gleichungssystem lösen.'], ['S' + V(...S1), 's in g einsetzen. Probe mit t in h.']], b: z => netz([P, Q, S1, [P[0] + u[0], P[1] + u[1]], [Q[0] + v[0], Q[1] + v[1]]], [z.n > 0 || z.fertig || z.bsp != null ? [bGer(P, u, 'k', 2.6), bGer(Q, v, 'd', 2.6)] : '', pf1(P, u, 'k'), pf1(Q, v, 'd'), bPu(...P, 'g', 'k', 'ul', 5), bPu(...Q, 'h', 'd', 'ur', 5), z.fertig || z.bsp === 3 ? bPu(...S1, 'S', 'r', 'o', 9) : ''], { zb: 2.6 }) }; };
+  return { t: 'Wo schneiden einander die Bahnen g: ' + parf(P, u, 's') + ' und h: ' + parf(Q, v) + '?', k: ['s = [s], t = [t]', 'S([x] | [y])'], W: { s, t, x: S1[0], y: S1[1] }, n: { s: 's', t: 't', x: 'die x-Koordinate', y: 'die y-Koordinate' }, br: { x: 's', y: 's' }, hn: 'Wie finde ich den Schnittpunkt?', h: ['Im Schnittpunkt sind beide X gleich. Schreib das für x und für y getrennt auf.', P[0] + ' ' + pm(u[0]) + 's = ' + Q[0] + ' ' + pm(v[0]) + 't und ' + P[1] + ' ' + pm(u[1]) + 's = ' + Q[1] + ' ' + pm(v[1]) + 't||Zwei Gleichungen, zwei Unbekannte.'], f: { s: n => 'Mit s = ' + f(n) + ' ist man auf g in ' + V(ru(P[0] + n * u[0]), ru(P[1] + n * u[1])) + '. Liegt der Punkt auch auf h?', t: n => 'Mit t = ' + f(n) + ' ist man auf h in ' + V(ru(Q[0] + n * v[0]), ru(Q[1] + n * v[1])) + '. Liegt der Punkt auch auf g?', x: 'Setz s = ' + s + ' in g ein.', y: 'Setz s = ' + s + ' in g ein.' }, s: s === t && s < 0 ? 'Die Bahnen kreuzen einander, aber bei ' + s + ' Sekunden, also vor dem Start. Die Kugeln stoßen nicht zusammen.' : s === t ? 'Gleiche Zeit, gleicher Ort: Hier stoßen die Kugeln wirklich zusammen.' : 'Die Bahnen kreuzen einander. Die Kugeln sind aber zu verschiedenen Zeiten dort.', weg: [[P[0] + ' ' + pm(u[0]) + 's = ' + Q[0] + ' ' + pm(v[0]) + 't', 'Die x-Koordinaten gleichsetzen.'], [P[1] + ' ' + pm(u[1]) + 's = ' + Q[1] + ' ' + pm(v[1]) + 't', 'Die y-Koordinaten gleichsetzen.'], ['s = ' + s + ', t = ' + t, 'Das Gleichungssystem lösen.'], ['S' + V(...S1), 's in g einsetzen. Probe mit t in h.']], b: z => netz([P, Q, S1, [P[0] + u[0], P[1] + u[1]], [Q[0] + v[0], Q[1] + v[1]]], [z.n > 0 || z.fertig || z.bsp != null ? [bGer(P, u, 'k', 2.6), bGer(Q, v, 'd', 2.6)] : '', pf1(P, u, 'k'), pf1(Q, v, 'd'), bPu(...P, 'g', 'k', 'ul', 5), bPu(...Q, 'h', 'd', 'ur', 5), z.fertig || z.bsp === 3 ? bPu(...S1, 'S', 'r', 'o', 9) : ''], { zb: 2.6 }) }; };
 const lage2v = () => { const u = [ga0(-3, 3), ga0(-3, 3)], P = [zz1(-4, 4), zz1(-4, 4)], k = aus([2, -1, -2, 3]), ku = [k * u[0], k * u[1]], m = aus([1, 2, -1]), Q = [P[0] + m * u[0], P[1] + m * u[1]], R = [Q[0], Q[1] + aus([1, -1, 2])], w = [u[0] + aus([1, -1]), u[1]]; if (!w[0]) return lage2v(); const Z = mische([['h: ' + parf(R, ku), 1, 'Die Richtungen sind Vielfache, aber der Punkt ' + V(...R) + ' liegt nicht auf g.'], ['h: ' + parf(Q, ku), 2, 'Die Richtungen sind Vielfache, und der Punkt ' + V(...Q) + ' liegt auf g.'], ['h: ' + parf(P.map(x => x + 1), w), 0, 'Die Richtungen sind keine Vielfachen voneinander.']]);
   return { t: 'g: ' + parf(P, u, 's') + '. Wie liegt h jeweils zu g?', ...reihe(Z, ['schneidend', 'parallel', 'identisch'], { h: ['Vergleich zuerst die Richtungen: Ist die eine ein Vielfaches der anderen?', 'Kein Vielfaches: schneidend. Vielfaches: Dann prüf, ob der Punkt von h auch auf g liegt. Ja: identisch, nein: parallel.'], s: 'Erst die Richtung prüfen, dann einen Punkt.' }) }; };
 st('vek', 'lage', [lage1v, lage2v], { key: 'vlage' });
@@ -39559,7 +39645,7 @@ const betrag1 = () => { const m = zz1(-4, 5), r = zz1(2, 5), o = Math.random() <
     b: z => { const s = strecke(m, r, z); if (z.fertig || z.bsp > 1) s.el.push(bIv(m - r, m + r, o, o)); return s; } }; };
 const betrag2 = () => { const m = zz1(-4, 5), r = zz1(2, 6); if (!m) return betrag2(); 
   return { t: 'Welche Zahlen erfüllen |x ' + pm(-m) + '| = ' + r + '?', k: 'x = [x] oder x = [y]', W: { x: m - r, y: m + r }, paar: ['x', 'y'], n: { x: 'die erste Lösung', y: 'die zweite Lösung' }, h: ['Gesucht sind alle Zahlen, die von ' + m + ' genau ' + r + ' entfernt sind.', 'x ' + pm(-m) + ' = ' + r + ' oder x ' + pm(-m) + ' = -' + r + '||Zwischen den Strichen darf beides stehen.'], f: { x: [[-m - r, 'Die Mitte ist ' + m + ', nicht ' + -m + '.'], [r, 'Setz ein: |' + r + ' ' + pm(-m) + '| = ' + Math.abs(r - m) + '.'], n => 'Setz ein: |' + f(n) + ' ' + pm(-m) + '| = ' + f(Math.abs(n - m)) + '. Es soll ' + r + ' sein.'], y: n => 'Setz ein: |' + f(n) + ' ' + pm(-m) + '| = ' + f(Math.abs(n - m)) + '. Es soll ' + r + ' sein.' },
-    s: 'Einmal nach links, einmal nach rechts, jeweils ' + r + ' von ' + m + ' weg.', weg: [['|x ' + pm(-m) + '| = ' + r, 'Der Abstand von ' + m + ' ist ' + r + '.'], ['x = ' + m + ' - ' + r + ' = ' + (m - r), 'Nach links.'], ['x = ' + m + ' + ' + r + ' = ' + (m + r), 'Nach rechts.']], b: z => { const s = strecke(m, r, z); if (z.fertig || z.bsp > 0) s.el.push(bPu(m - r, 0, f(m - r), 'g', 'u'), z.fertig || z.bsp > 1 ? bPu(m + r, 0, f(m + r), 'g', 'u') : ''); return s; } }; };
+    s: 'Einmal nach links, einmal nach rechts, jeweils ' + r + ' von ' + m + ' weg.', weg: [['|x ' + pm(-m) + '| = ' + r, 'Der Abstand von ' + m + ' ist ' + r + '.'], ['x = ' + m + ' - ' + r + ' = ' + (m - r), 'Nach links.'], ['x = ' + m + ' + ' + r + ' = ' + (m + r), 'Nach rechts.']], b: z => { const s = strecke(m, r, z); if (z.fertig || z.bsp > 0) s.el.push(bPu(m - r, 0, '', 'g', 'u'), z.fertig || z.bsp > 1 ? bPu(m + r, 0, '', 'g', 'u') : ''); return s; } }; };
 const betrag3 = () => { const u = zz1(-6, 2), r = zz1(2, 5), o = u + 2 * r, m = u + r; if (!m) return betrag3(); const S1 = aus([['Ein Bohrloch ist auf ' + (m + 40) + ' mm eingestellt', 0]]);
   return { t: 'Das Bild zeigt alle Zahlen einer Betragsungleichung. Wie lautet sie?', k: '|x - [m]| ≤ [r]', W: { m, r }, n: { m: 'die Mitte', r: 'den Abstand' }, c: { m: 'x' }, bn: 1, h: ['Welche Zahl liegt genau in der Mitte des Intervalls?', '(' + u + ' + ' + (o < 0 ? '(' + o + ')' : o) + ') : 2 ist die Mitte. Der Abstand geht von dort bis zu einem Ende.'], f: { m: [[-m, 'Nach x steht schon ein Minus. Setz die Mitte so ein, wie sie ist.'], [u, 'Das ist das linke Ende. Gesucht ist die Mitte.'], [o, 'Das ist das rechte Ende. Gesucht ist die Mitte.']], r: [[2 * r, 'Das ist die ganze Länge. Gefragt ist der Abstand von der Mitte bis zum Ende.'], [o, 'Das ist das rechte Ende, nicht der Abstand.']] },
     s: 'Alle Zahlen, die von ' + m + ' höchstens ' + r + ' entfernt sind.', weg: [['Mitte: ' + m, 'Sie liegt gleich weit von ' + u + ' und von ' + o + '.'], ['Abstand: ' + r, 'Von der Mitte bis zu einem Ende.'], ['|x ' + pm(-m) + '| ≤ ' + r, m < 0 ? 'Minus minus ' + -m + ' wird zu plus ' + -m + '.' : 'Höchstens, weil die Enden dazugehören.']], l: '|x ' + pm(-m) + '| ≤ ' + r,
@@ -39756,9 +39842,10 @@ tisch.addEventListener('pointerdown', e => {
   if (!S || S.ende || $('blatt').hidden || e.target.closest('button,input,.zettel,.geraet,.griff,.fl')) return;
   if (e.pointerType === 'pen') PEN = true; if (e.pointerType === 'touch' && PEN) return; /* Handballen */ if (zuBlatt()) return;
   if (e.pointerType !== 'pen' && !e.target.closest('.blatt')) return;
-  e.preventDefault(); tisch.setPointerCapture(e.pointerId); const p = ort(e); if (RAD) { Z0 = 'rad'; wisch(p); return; } Z0 = [p, [p[0] + .2, p[1], p[2]]]; S.str.push(Z0); zug(K, Z0); $('wort').hidden = true; einAus(); });
+  e.preventDefault(); tisch.setPointerCapture(e.pointerId); const p = ort(e); vorher(); if (RAD) { Z0 = 'rad'; wisch(p); return; } Z0 = [p, [p[0] + .2, p[1], p[2]]]; S.str.push(Z0); zug(K, Z0); $('wort').hidden = true; einAus(); });
 tisch.addEventListener('pointermove', e => { if (!Z0) return; if (Z0 === 'rad') return wisch(ort(e)); (e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).forEach(c => { const p = ort(c); Z0.push(p); zug(K, Z0.slice(-2)); }); });
-const aufhoeren = () => { Z0 = null; sichere(); }; tisch.addEventListener('pointerup', aufhoeren); tisch.addEventListener('pointercancel', aufhoeren);
+const vorher = () => { (S.alt = S.alt || []).push(S.str.slice()); if (S.alt.length > 80) S.alt.shift(); };
+const aufhoeren = () => { if (Z0 === 'rad' && S.alt && S.alt.length && S.alt[S.alt.length - 1].length === S.str.length) S.alt.pop(); Z0 = null; sichere(); }; tisch.addEventListener('pointerup', aufhoeren); tisch.addEventListener('pointercancel', aufhoeren);
 $('blatt').addEventListener('touchmove', e => { if (!zuBlatt()) e.preventDefault(); }, { passive: false });
 
 /* Flächen im Bild antippen */
@@ -39787,7 +39874,7 @@ let letzt = null; const feld = () => letzt && letzt.isConnected ? letzt : $('pla
 const tipp = i => { einAus(); sichere(); S.v[i.id] = i.value; if (S.falsch[i.id]) { delete S.falsch[i.id]; i.classList.remove('nein'); } const k = $('streifen').querySelector('[data-w=keine],[data-kein="' + i.id + '"]'); if (k) k.setAttribute('aria-pressed', false); };
 const WAS = { pruef, weg() { const i = feld(); if (i) { i.value = i.value.slice(0, -1); tipp(i); } }, mehr() { S.auf[S.offen]++; S.tief = Math.max(S.tief, S.auf[S.offen]); S.sagt = null; zeige(); }, zu() { S.offen = null; zeige(); },
   bsp() { const { id, zahl } = WEG[S.weg], l = lauf(id); l.spur.push({ tief: 3, z: false }); l.serie = 0; l.naechste = zahl ? 0 : S.nr + (WEG[id].n || 1); location.hash = 'station/' + id + '-beispiel'; }, jetztdu() { location.hash = 'station/' + SICHT.split('-')[0]; }, keine() { S.v.x = S.v.x === 'keine' ? '' : 'keine'; S.falsch = {}; zeige(); }, zeile() { B.an = B.z++; beispiel(); $('liste').scrollTop = 1e4; },
-  bild() { S.ohne = !S.ohne; zeige(); }, rad() { RAD = !RAD; zeige(); }, auf() { AUF = !AUF; zeige(); }, rueck() { if (!S.str.length && S.weg0) { S.str = S.weg0; S.weg0 = null; } else S.str.pop(); male(); sichere(); }, leer() { if (S.str.length) S.weg0 = S.str; S.str = []; male(); sichere(); },
+  bild() { S.ohne = !S.ohne; zeige(); }, rad() { RAD = !RAD; zeige(); }, auf() { AUF = !AUF; zeige(); }, rueck() { if (S.alt && S.alt.length) S.str = S.alt.pop(); else S.str.pop(); male(); sichere(); }, leer() { if (S.str.length) vorher(); S.str = []; male(); sichere(); },
   weiter() { const Z = WEG[S.weg], l = lauf(S.weg); if (l.serie >= Z.ziel || S.nr + 1 >= Z.zahl) S.ende = true; else S = frisch(S.weg, S.nr + 1); zeige(); }, nochmal() { const l = lauf(S.weg); l.serie = 0; l.spur = []; l.fertig = []; S = frisch(S.weg, S.nr + 1); zeige(); } };
 $('platz').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.t) { const i = feld(); if (i) { i.value += b.dataset.t; tipp(i); } return; }
@@ -40171,6 +40258,17 @@ function docOf(mod, mode, kopf) {
 }
 /* Über http als blob:. Per Doppelklick geöffnet hätte ein blob: in Chrome keinen Zugriff auf Speicher und Startseite,
    darum dort als srcdoc. Dessen Adresse ist about:srcdoc, die Basis macht #-Verweise und replaceState möglich. */
+/* Wer doppelt auf „Prüfen“ oder „Nächste Aufgabe“ tippt, meint es einmal. Tastatur und Skript (detail 0) sind nicht betroffen */
+function tippschutz(w) {
+  var t0 = 0, x0 = 0, y0 = 0;
+  function zuFrueh(e) { return Date.now() - t0 < 450 && Math.hypot(e.clientX - x0, e.clientY - y0) < 40; }
+  w.addEventListener("pointerdown", function (e) { if (zuFrueh(e)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  w.addEventListener("click", function (e) {
+    if (!e.detail) return; if (zuFrueh(e)) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    var b = e.target.closest && e.target.closest("button"); if (b && /^(Prüfen|Noch einmal prüfen|Nächste Aufgabe|Nächste Baustelle|Seil weitergeben)$/.test(b.textContent.trim())) { t0 = Date.now(); x0 = e.clientX; y0 = e.clientY; }
+  }, true);
+}
+tippschutz(window);
 function lade(mod, mode, inner) {
   var key = mod + "|" + (mode || "");
   if (location.protocol === "file:") {
@@ -40245,7 +40343,7 @@ function showModule(mod, mode, inner) {
   var key = mod + "|" + (mode || "");
   if (CURK === key) { try { var fl = frame.contentWindow.location; if (fl.hash.slice(1) !== inner) if (location.protocol === "file:") fl.hash = inner; else fl.replace(fl.href.split("#")[0] + "#" + inner); } catch (e) { } return; }
   CURK = key; load.hidden = false; load.textContent = "Wird geladen …"; frame.onload = null; frame.remove(); frame.removeAttribute("src"); frame.removeAttribute("srcdoc"); view.prepend(frame);
-  setTimeout(function () { if (CURK !== key) return; frame.onload = function () { load.hidden = true; }; if (!lade(mod, mode, inner)) load.textContent = "Dieses Modul fehlt in der Datei."; }, 30);
+  setTimeout(function () { if (CURK !== key) return; frame.onload = function () { load.hidden = true; try { tippschutz(frame.contentWindow); } catch (e) { } }; if (!lade(mod, mode, inner)) load.textContent = "Dieses Modul fehlt in der Datei."; }, 30);
 }
 function route() {
   if (quiet) return;
